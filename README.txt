@@ -23,7 +23,7 @@ Open cmd/PowerShell and run:
 [Start]
 Double-click start-demo.cmd
 - Picks a Python that has the backend deps, in order:
-  LAB_PYTHON env var > %USERPROFILE%naconda3 / miniconda3 > python on PATH
+  LAB_PYTHON env var > %USERPROFILE%\anaconda3 / miniconda3 > python on PATH
 - Check which Python will be used: start-demo.cmd --check
 - Backend auto-starts (port 5001)
 - Frontend auto-installs deps and starts (port 5000)
