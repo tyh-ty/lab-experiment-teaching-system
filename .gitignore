@@ -1,0 +1,44 @@
+# ---- Python 环境 / 缓存 ----
+.conda-yolo/
+.venv*/
+tools/mediapipe-venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/
+.playwright-cli/
+
+# ---- 模型权重（体积大，单独分发；见 model-package-*/README.md）----
+*.pt
+*.pth
+*.onnx
+*.task
+/*.ts
+*.safetensors
+
+# ---- 数据集 / 训练产物 / 实验输出 ----
+datasets/
+output/
+ml/output/
+ml/runs/
+ml/cache/
+ml/data/
+ml/artifacts/
+ml/manual_labels_*/
+ml/laboratory_monitoring/
+*.log
+
+# ---- 打包与备份 ----
+*.zip
+model-package-*/
+projects_backup_*/
+
+# ---- 运行时数据 ----
+backend/experiments.db
+backend/output/
+frontend/public/uploads/
+
+# ---- 系统 ----
+Thumbs.db
+Desktop.ini
+.DS_Store

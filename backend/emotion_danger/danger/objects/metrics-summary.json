@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-08-22T14:49:01.870187+00:00",
+  "task": "laboratory-safety-object-detection",
+  "classes": [
+    "protective laboratory gloves",
+    "personal drinking cup, mug, or beverage bottle"
+  ],
+  "smoke": false,
+  "validationSplitIndependentFromTraining": true,
+  "independentLaboratoryEvaluation": false,
+  "requestedEpochs": 50,
+  "effectiveEpochs": 50,
+  "data": "D:\\project_20260718_102644\\ml\\data\\lab_monitor\\safety-ppe-seed\\data.yaml",
+  "datasetAudit": {
+    "data_yaml": "D:\\project_20260718_102644\\ml\\data\\lab_monitor\\safety-ppe-seed\\data.yaml",
+    "dataset_root": "D:\\project_20260718_102644\\ml\\data\\lab_monitor\\safety-ppe-seed",
+    "classes": [
+      "protective laboratory gloves",
+      "personal drinking cup, mug, or beverage bottle"
+    ],
+    "train": {
+      "images": 529,
+      "label_files": 529,
+      "negative_images": 215,
+      "instances": {
+        "protective laboratory gloves": 463,
+        "personal drinking cup, mug, or beverage bottle": 145
+      }
+    },
+    "val": {
+      "images": 90,
+      "label_files": 90,
+      "negative_images": 34,
+      "instances": {
+        "protective laboratory gloves": 112,
+        "personal drinking cup, mug, or beverage bottle": 20
+      }
+    },
+    "train_val_overlap": 0
+  },
+  "trainMetrics": {
+    "metrics/precision(B)": 0.7350214520249752,
+    "metrics/recall(B)": 0.6982142857142857,
+    "metrics/mAP50(B)": 0.7179915350419361,
+    "metrics/mAP50-95(B)": 0.4900262234816347,
+    "fitness": 0.4900262234816347
+  },
+  "validationMetrics": {
+    "metrics/precision(B)": 0.7377317719748863,
+    "metrics/recall(B)": 0.6982142857142857,
+    "metrics/mAP50(B)": 0.7172430742713608,
+    "metrics/mAP50-95(B)": 0.4929430306340839,
+    "fitness": 0.4929430306340839
+  },
+  "artifacts": {
+    "bestPt": {
+      "path": "best.pt",
+      "sha256": "6f441a15c46267d181f22d118d4f98d54afab7b251f2e1f57b8a6e4edbc7d572"
+    },
+    "onnx": {
+      "path": "detector.onnx",
+      "sha256": "a8e33fd544c44d755b9f7bb7e8e05cec5e98e7b75c0e341da0192a857925d8ab"
+    },
+    "detectorConfig": "detector-config.json"
+  },
+  "warning": "Public-dataset validation metrics are not independent laboratory-camera accuracy."
+}

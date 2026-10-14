@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-09-03T11:53:34.347831+00:00",
+  "task": "emotion-candidate-classification",
+  "modelType": "standardized-mlp-classifier",
+  "sourceFeatures": "D:\\project_20260718_102644\\ml\\data\\lab_monitor\\emotion-fer2013-features.csv",
+  "seed": 42,
+  "hiddenSize": 64,
+  "acceptedAccuracyFloor": 0.8,
+  "bestEpoch": 120,
+  "bestValidationLoss": 1.024559736251831,
+  "effectiveEpochs": 180,
+  "counts": {
+    "train": {
+      "calm": 968,
+      "happy": 966,
+      "surprised": 961,
+      "tense": 928,
+      "uncomfortable": 902
+    },
+    "val": {
+      "calm": 248,
+      "happy": 243,
+      "surprised": 241,
+      "tense": 235,
+      "uncomfortable": 203
+    }
+  },
+  "trainMetrics": {
+    "accuracy": 0.6325925925925926,
+    "macroF1": 0.6226287424840639,
+    "perClass": {
+      "calm": {
+        "precision": 0.5299500831946755,
+        "recall": 0.6580578512396694,
+        "f1": 0.5870967741935483,
+        "support": 968
+      },
+      "happy": {
+        "precision": 0.7783300198807157,
+        "recall": 0.8105590062111802,
+        "f1": 0.7941176470588236,
+        "support": 966
+      },
+      "surprised": {
+        "precision": 0.7546798029556651,
+        "recall": 0.7970863683662851,
+        "f1": 0.7753036437246963,
+        "support": 961
+      },
+      "tense": {
+        "precision": 0.532258064516129,
+        "recall": 0.35560344827586204,
+        "f1": 0.4263565891472868,
+        "support": 928
+      },
+      "uncomfortable": {
+        "precision": 0.536281179138322,
+        "recall": 0.524390243902439,
+        "f1": 0.5302690582959642,
+        "support": 902
+      }
+    },
+    "confusionMatrix": {
+      "labels": [
+        "calm",
+        "happy",
+        "surprised",
+        "tense",
+        "uncomfortable"
+      ],
+      "values": [
+        [
+          637,
+          55,
+          45,
+          71,
+          160
+        ],
+        [
+          60,
+          783,
+          41,
+          46,
+          36
+        ],
+        [
+          70,
+          52,
+          766,
+          58,
+          15
+        ],
+        [
+          208,
+          62,
+          130,
+          330,
+          198
+        ],
+        [
+          227,
+          54,
+          33,
+          115,
+          473
+        ]
+      ]
+    }
+  },
+  "validationMetrics": {
+    "accuracy": 0.5871794871794872,
+    "macroF1": 0.5760390244436756,
+    "perClass": {
+      "calm": {
+        "precision": 0.5,
+        "recall": 0.5766129032258065,
+        "f1": 0.5355805243445693,
+        "support": 248
+      },
+      "happy": {
+        "precision": 0.7735042735042735,
+        "recall": 0.7448559670781894,
+        "f1": 0.7589098532494759,
+        "support": 243
+      },
+      "surprised": {
+        "precision": 0.7148148148148148,
+        "recall": 0.8008298755186722,
+        "f1": 0.7553816046966733,
+        "support": 241
+      },
+      "tense": {
+        "precision": 0.43529411764705883,
+        "recall": 0.3148936170212766,
+        "f1": 0.3654320987654321,
+        "support": 235
+      },
+      "uncomfortable": {
+        "precision": 0.45714285714285713,
+        "recall": 0.4729064039408867,
+        "f1": 0.4648910411622275,
+        "support": 203
+      }
+    },
+    "confusionMatrix": {
+      "labels": [
+        "calm",
+        "happy",
+        "surprised",
+        "tense",
+        "uncomfortable"
+      ],
+      "values": [
+        [
+          143,
+          19,
+          15,
+          36,
+          35
+        ],
+        [
+          21,
+          181,
+          11,
+          17,
+          13
+        ],
+        [
+          17,
+          9,
+          193,
+          15,
+          7
+        ],
+        [
+          49,
+          14,
+          39,
+          74,
+          59
+        ],
+        [
+          56,
+          11,
+          12,
+          28,
+          96
+        ]
+      ]
+    }
+  },
+  "confidencePolicy": {
+    "threshold": 0.6,
+    "accuracy": 0.8074534161490683,
+    "coverage": 0.4128205128205128,
+    "accepted": 483
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "trainingLoss": 1.642003059387207,
+      "validationLoss": 1.5995984077453613
+    },
+    {
+      "epoch": 10,
+      "trainingLoss": 1.3929051160812378,
+      "validationLoss": 1.3630139827728271
+    },
+    {
+      "epoch": 20,
+      "trainingLoss": 1.208682894706726,
+      "validationLoss": 1.187538504600525
+    },
+    {
+      "epoch": 30,
+      "trainingLoss": 1.10915207862854,
+      "validationLoss": 1.1046903133392334
+    },
+    {
+      "epoch": 40,
+      "trainingLoss": 1.0619416236877441,
+      "validationLoss": 1.0741767883300781
+    },
+    {
+      "epoch": 50,
+      "trainingLoss": 1.0328346490859985,
+      "validationLoss": 1.0577008724212646
+    },
+    {
+      "epoch": 60,
+      "trainingLoss": 1.0144716501235962,
+      "validationLoss": 1.0456714630126953
+    },
+    {
+      "epoch": 70,
+      "trainingLoss": 0.9964463710784912,
+      "validationLoss": 1.0376465320587158
+    },
+    {
+      "epoch": 80,
+      "trainingLoss": 0.9840638637542725,
+      "validationLoss": 1.0322364568710327
+    },
+    {
+      "epoch": 90,
+      "trainingLoss": 0.9741458892822266,
+      "validationLoss": 1.028875708580017
+    },
+    {
+      "epoch": 100,
+      "trainingLoss": 0.9645206928253174,
+      "validationLoss": 1.0268288850784302
+    },
+    {
+      "epoch": 110,
+      "trainingLoss": 0.9513197541236877,
+      "validationLoss": 1.0255769491195679
+    },
+    {
+      "epoch": 120,
+      "trainingLoss": 0.94585782289505,
+      "validationLoss": 1.024559736251831
+    },
+    {
+      "epoch": 130,
+      "trainingLoss": 0.944352388381958,
+      "validationLoss": 1.0252867937088013
+    },
+    {
+      "epoch": 140,
+      "trainingLoss": 0.9321404099464417,
+      "validationLoss": 1.026737928390503
+    },
+    {
+      "epoch": 150,
+      "trainingLoss": 0.9221948385238647,
+      "validationLoss": 1.0282355546951294
+    },
+    {
+      "epoch": 160,
+      "trainingLoss": 0.9201241135597229,
+      "validationLoss": 1.0292197465896606
+    },
+    {
+      "epoch": 170,
+      "trainingLoss": 0.9119024872779846,
+      "validationLoss": 1.0321937799453735
+    },
+    {
+      "epoch": 180,
+      "trainingLoss": 0.9037327766418457,
+      "validationLoss": 1.0346660614013672
+    }
+  ],
+  "artifact": {
+    "path": "emotion-model.json",
+    "bytes": 135830,
+    "sha256": "607101d7fcde9b379fb0059bda2dc57413cd4cbf43a4b2192a9a98ff5aad090e"
+  },
+  "independentLaboratoryEvaluation": false,
+  "warning": "FER2013 metrics are a public facial-expression baseline, not laboratory-camera accuracy."
+}

@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "benchmarkId": "simple-pendulum-v1",
+  "frozenAt": "2026-08-18",
+  "description": "Frozen public-video baseline for the deployed simple-pendulum action and action-boundary models.",
+  "targetFps": 10,
+  "featureSchema": "pendulum-person-pose-hand-hybrid-v3",
+  "labels": [
+    "静止/准备",
+    "测量摆长",
+    "测量摆球直径",
+    "释放并开始计时",
+    "观察并累计计时",
+    "记录数据"
+  ],
+  "models": {
+    "model1": {
+      "path": "projects/public/models/action/action.onnx",
+      "sha256": "a5d88edecd7843ec977e039dfa374b8d0f2725502f1f2e63ff9e91f36a6d8355",
+      "configPath": "projects/public/models/action/action-config.json",
+      "configSha256": "d947304a1a52d0d532be4f31dccb846d3dde30604e462bfd4e4250e35fa7df6e",
+      "sequenceLength": 12,
+      "minimumConfidence": 0.75
+    },
+    "model2": {
+      "path": "projects/public/models/action-boundary/action-boundary.onnx",
+      "sha256": "e873202461238c36583894dbd2cda2c6f52f59cfed5609f29f1c7af0bb2eefa4",
+      "configPath": "projects/public/models/action-boundary/action-boundary-config.json",
+      "configSha256": "de2c3763b49db781a2531fd45efd3420444060377cfd2ec5e160493175fd08c3",
+      "sequenceLength": 16,
+      "minimumActionConfidence": 0.5,
+      "modelActionWeight": 1.0,
+      "minimumBoundaryConfidence": 0.95,
+      "minimumStepDurationMs": 800,
+      "stableActionCount": 2,
+      "boundaryToleranceMs": 1000,
+      "segmentIouThreshold": 0.3
+    }
+  },
+  "datasets": [
+    {
+      "id": "BV16Q7wzTEHB-independent",
+      "sourceId": "BV16Q7wzTEHB",
+      "directory": "datasets/simple-pendulum/BV16Q7wzTEHB-independent",
+      "mediaDirectory": "mediapipe_action_lite_hands",
+      "framesDirectory": "frames_5fps",
+      "segmentsFile": "action_segments.csv",
+      "annotationSha256": "9c6c2bd4f02a76fa119f5578b40be39e4662463ad5a99d9c2a8ae8ff8c04cc4c",
+      "roles": {
+        "model1": "independent-test",
+        "model2": "seen-training"
+      }
+    },
+    {
+      "id": "BV13HmhBxELP-independent",
+      "sourceId": "BV13HmhBxELP",
+      "directory": "datasets/simple-pendulum/BV13HmhBxELP-independent",
+      "mediaDirectory": "mediapipe_action_lite_hands",
+      "framesDirectory": "frames_5fps",
+      "segmentsFile": "action_segments.csv",
+      "annotationSha256": "b876923f41de6885dc6e4baffafe065a18ff85f0bd282d2dd9f8d45731436f9d",
+      "roles": {
+        "model1": "independent-test",
+        "model2": "seen-training"
+      }
+    },
+    {
+      "id": "BV1Bx4y1r7dk-independent",
+      "sourceId": "BV1Bx4y1r7dk",
+      "directory": "datasets/simple-pendulum/BV1Bx4y1r7dk-independent",
+      "mediaDirectory": "mediapipe_action_lite_hands",
+      "framesDirectory": "frames_5fps",
+      "segmentsFile": "action_segments.csv",
+      "annotationSha256": "88cef2b8ac165fc724e42ddc89daade10392b290cef34c918f756ff57cf9ffbe",
+      "roles": {
+        "model1": "independent-test",
+        "model2": "independent-test"
+      }
+    },
+    {
+      "id": "BV1xp421S7U5-independent",
+      "sourceId": "BV1xp421S7U5",
+      "directory": "datasets/simple-pendulum/BV1xp421S7U5-independent",
+      "mediaDirectory": "mediapipe_action_lite_hands",
+      "framesDirectory": "frames_5fps",
+      "segmentsFile": "action_segments.csv",
+      "annotationSha256": "7d583cb6dd52128c8a10ec760433dee7dd750d6973a9bccec16bc182ae6cf832",
+      "roles": {
+        "model1": "independent-test",
+        "model2": "independent-test"
+      }
+    },
+    {
+      "id": "BV1ox4y1j7QQ-classroom-prepare-independent",
+      "sourceId": "BV1ox4y1j7QQ",
+      "directory": "datasets/simple-pendulum/BV1ox4y1j7QQ-classroom-prepare-independent",
+      "mediaDirectory": "mediapipe_action_lite_hands",
+      "framesDirectory": "frames_5fps",
+      "segmentsFile": "action_segments.csv",
+      "annotationSha256": "e563402fd473981d7e3a1e4e6238b8e19ce09ca1446a81b125ad1469ce4770ee",
+      "roles": {
+        "model1": "seen-source-test",
+        "model2": "seen-source-test"
+      }
+    },
+    {
+      "id": "BV1e8411P7Tf-independent-round5",
+      "sourceId": "BV1e8411P7Tf",
+      "directory": "datasets/simple-pendulum/BV1e8411P7Tf-independent-round5",
+      "mediaDirectory": "mediapipe_action_lite_hands",
+      "framesDirectory": "frames_5fps",
+      "segmentsFile": "action_segments.csv",
+      "annotationSha256": "9113ba9becb4040c949dd7e66c6e86f436dbfbe039c7d6b6786e5c2419fa8e55",
+      "roles": {
+        "model1": "independent-test",
+        "model2": "independent-test"
+      }
+    },
+    {
+      "id": "BV1No4y1x7Sj-independent-round7",
+      "sourceId": "BV1No4y1x7Sj",
+      "directory": "datasets/simple-pendulum/BV1No4y1x7Sj-independent-round7",
+      "mediaDirectory": "mediapipe_action_lite_hands",
+      "framesDirectory": "frames_5fps",
+      "segmentsFile": "action_segments.csv",
+      "annotationSha256": "84a67cb734b44674b70aa679fb1f4720ee2efdeb16f4176d4a3cfb085fbc1e5a",
+      "roles": {
+        "model1": "independent-test",
+        "model2": "independent-test"
+      }
+    }
+  ]
+}

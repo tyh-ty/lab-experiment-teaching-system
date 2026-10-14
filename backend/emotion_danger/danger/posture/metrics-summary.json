@@ -1,0 +1,498 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-08-24T12:05:56.291134+00:00",
+  "task": "posture-classification",
+  "modelType": "standardized-mlp-classifier",
+  "sourceFeatures": "D:\\project_20260718_102644\\ml\\data\\lab_monitor\\posture-ccby\\posture-features.csv",
+  "seed": 42,
+  "selectedHiddenSize": 64,
+  "bestEpoch": 6,
+  "bestValidationLoss": 0.9545056819915771,
+  "counts": {
+    "trainRows": {
+      "upright": 176,
+      "operational-bend": 40,
+      "posture-risk": 102
+    },
+    "validationSources": {
+      "upright": 7,
+      "operational-bend": 2,
+      "posture-risk": 6
+    }
+  },
+  "sourceLeakage": [],
+  "candidateComparison": [
+    {
+      "hiddenSize": 16,
+      "bestEpoch": 8,
+      "bestValidationLoss": 1.069705843925476,
+      "effectiveEpochs": 98,
+      "trainMetrics": {
+        "accuracy": 0.5408805031446541,
+        "macroF1": 0.5242648132137123,
+        "perClass": {
+          "upright": {
+            "precision": 0.75,
+            "recall": 0.5113636363636364,
+            "f1": 0.6081081081081082,
+            "support": 176
+          },
+          "operational-bend": {
+            "precision": 0.31746031746031744,
+            "recall": 1.0,
+            "f1": 0.4819277108433735,
+            "support": 40
+          },
+          "posture-risk": {
+            "precision": 0.5833333333333334,
+            "recall": 0.4117647058823529,
+            "f1": 0.4827586206896552,
+            "support": 102
+          }
+        },
+        "confusionMatrix": {
+          "labels": [
+            "upright",
+            "operational-bend",
+            "posture-risk"
+          ],
+          "values": [
+            [
+              90,
+              56,
+              30
+            ],
+            [
+              0,
+              40,
+              0
+            ],
+            [
+              30,
+              30,
+              42
+            ]
+          ]
+        }
+      },
+      "validationMetrics": {
+        "accuracy": 0.5333333333333333,
+        "macroF1": 0.49444444444444446,
+        "perClass": {
+          "upright": {
+            "precision": 1.0,
+            "recall": 0.7142857142857143,
+            "f1": 0.8333333333333333,
+            "support": 7
+          },
+          "operational-bend": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "f1": 0.4,
+            "support": 2
+          },
+          "posture-risk": {
+            "precision": 0.5,
+            "recall": 0.16666666666666666,
+            "f1": 0.25,
+            "support": 6
+          }
+        },
+        "confusionMatrix": {
+          "labels": [
+            "upright",
+            "operational-bend",
+            "posture-risk"
+          ],
+          "values": [
+            [
+              5,
+              1,
+              1
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              5,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "hiddenSize": 32,
+      "bestEpoch": 11,
+      "bestValidationLoss": 0.9540504813194275,
+      "effectiveEpochs": 101,
+      "trainMetrics": {
+        "accuracy": 0.8238993710691824,
+        "macroF1": 0.7968336315260557,
+        "perClass": {
+          "upright": {
+            "precision": 0.9064327485380117,
+            "recall": 0.8806818181818182,
+            "f1": 0.893371757925072,
+            "support": 176
+          },
+          "operational-bend": {
+            "precision": 0.6349206349206349,
+            "recall": 1.0,
+            "f1": 0.7766990291262136,
+            "support": 40
+          },
+          "posture-risk": {
+            "precision": 0.7976190476190477,
+            "recall": 0.6568627450980392,
+            "f1": 0.7204301075268816,
+            "support": 102
+          }
+        },
+        "confusionMatrix": {
+          "labels": [
+            "upright",
+            "operational-bend",
+            "posture-risk"
+          ],
+          "values": [
+            [
+              155,
+              4,
+              17
+            ],
+            [
+              0,
+              40,
+              0
+            ],
+            [
+              16,
+              19,
+              67
+            ]
+          ]
+        }
+      },
+      "validationMetrics": {
+        "accuracy": 0.5333333333333333,
+        "macroF1": 0.45502645502645506,
+        "perClass": {
+          "upright": {
+            "precision": 0.8571428571428571,
+            "recall": 0.8571428571428571,
+            "f1": 0.8571428571428571,
+            "support": 7
+          },
+          "operational-bend": {
+            "precision": 0.2,
+            "recall": 0.5,
+            "f1": 0.28571428571428575,
+            "support": 2
+          },
+          "posture-risk": {
+            "precision": 0.3333333333333333,
+            "recall": 0.16666666666666666,
+            "f1": 0.2222222222222222,
+            "support": 6
+          }
+        },
+        "confusionMatrix": {
+          "labels": [
+            "upright",
+            "operational-bend",
+            "posture-risk"
+          ],
+          "values": [
+            [
+              6,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              4,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "hiddenSize": 64,
+      "bestEpoch": 6,
+      "bestValidationLoss": 0.9545056819915771,
+      "effectiveEpochs": 96,
+      "trainMetrics": {
+        "accuracy": 0.8144654088050315,
+        "macroF1": 0.809987708445333,
+        "perClass": {
+          "upright": {
+            "precision": 0.9225806451612903,
+            "recall": 0.8125,
+            "f1": 0.8640483383685801,
+            "support": 176
+          },
+          "operational-bend": {
+            "precision": 0.7272727272727273,
+            "recall": 1.0,
+            "f1": 0.8421052631578948,
+            "support": 40
+          },
+          "posture-risk": {
+            "precision": 0.7037037037037037,
+            "recall": 0.7450980392156863,
+            "f1": 0.7238095238095239,
+            "support": 102
+          }
+        },
+        "confusionMatrix": {
+          "labels": [
+            "upright",
+            "operational-bend",
+            "posture-risk"
+          ],
+          "values": [
+            [
+              143,
+              1,
+              32
+            ],
+            [
+              0,
+              40,
+              0
+            ],
+            [
+              12,
+              14,
+              76
+            ]
+          ]
+        }
+      },
+      "validationMetrics": {
+        "accuracy": 0.6666666666666666,
+        "macroF1": 0.5767195767195767,
+        "perClass": {
+          "upright": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 7
+          },
+          "operational-bend": {
+            "precision": 0.2,
+            "recall": 0.5,
+            "f1": 0.28571428571428575,
+            "support": 2
+          },
+          "posture-risk": {
+            "precision": 0.6666666666666666,
+            "recall": 0.3333333333333333,
+            "f1": 0.4444444444444444,
+            "support": 6
+          }
+        },
+        "confusionMatrix": {
+          "labels": [
+            "upright",
+            "operational-bend",
+            "posture-risk"
+          ],
+          "values": [
+            [
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              4,
+              2
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "trainMetrics": {
+    "accuracy": 0.8144654088050315,
+    "macroF1": 0.809987708445333,
+    "perClass": {
+      "upright": {
+        "precision": 0.9225806451612903,
+        "recall": 0.8125,
+        "f1": 0.8640483383685801,
+        "support": 176
+      },
+      "operational-bend": {
+        "precision": 0.7272727272727273,
+        "recall": 1.0,
+        "f1": 0.8421052631578948,
+        "support": 40
+      },
+      "posture-risk": {
+        "precision": 0.7037037037037037,
+        "recall": 0.7450980392156863,
+        "f1": 0.7238095238095239,
+        "support": 102
+      }
+    },
+    "confusionMatrix": {
+      "labels": [
+        "upright",
+        "operational-bend",
+        "posture-risk"
+      ],
+      "values": [
+        [
+          143,
+          1,
+          32
+        ],
+        [
+          0,
+          40,
+          0
+        ],
+        [
+          12,
+          14,
+          76
+        ]
+      ]
+    }
+  },
+  "validationMetrics": {
+    "accuracy": 0.6666666666666666,
+    "macroF1": 0.5767195767195767,
+    "perClass": {
+      "upright": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 7
+      },
+      "operational-bend": {
+        "precision": 0.2,
+        "recall": 0.5,
+        "f1": 0.28571428571428575,
+        "support": 2
+      },
+      "posture-risk": {
+        "precision": 0.6666666666666666,
+        "recall": 0.3333333333333333,
+        "f1": 0.4444444444444444,
+        "support": 6
+      }
+    },
+    "confusionMatrix": {
+      "labels": [
+        "upright",
+        "operational-bend",
+        "posture-risk"
+      ],
+      "values": [
+        [
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          4,
+          2
+        ]
+      ]
+    }
+  },
+  "validationPostureDeviationMetrics": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "truePositive": 8,
+    "falsePositive": 0,
+    "falseNegative": 0,
+    "trueNegative": 7
+  },
+  "confidencePolicy": {
+    "acceptedPrediction": {
+      "threshold": 0.56,
+      "accuracy": 1.0,
+      "coverage": 0.06666666666666667,
+      "accepted": 1
+    },
+    "riskPrediction": {
+      "threshold": 0.39,
+      "accuracy": 0.7333333333333333,
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "truePositive": 2,
+      "falsePositive": 0,
+      "falseNegative": 4,
+      "trueNegative": 9
+    },
+    "safeSuppression": {
+      "threshold": 0.56,
+      "accuracy": 1.0,
+      "coverage": 0.06666666666666667,
+      "accepted": 1
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "trainingLoss": 1.1269627809524536,
+      "validationLoss": 1.0452251434326172
+    },
+    {
+      "epoch": 20,
+      "trainingLoss": 0.4343763291835785,
+      "validationLoss": 1.2002007961273193
+    },
+    {
+      "epoch": 40,
+      "trainingLoss": 0.18595409393310547,
+      "validationLoss": 1.4428104162216187
+    },
+    {
+      "epoch": 60,
+      "trainingLoss": 0.07974151521921158,
+      "validationLoss": 1.8271948099136353
+    },
+    {
+      "epoch": 80,
+      "trainingLoss": 0.04381033405661583,
+      "validationLoss": 2.1003763675689697
+    }
+  ],
+  "artifact": {
+    "path": "posture-model.json",
+    "bytes": 170184,
+    "sha256": "d8cf3cc24e6c77704d37b7e42d91595be395270435876b336c4d8468deae5fd8"
+  },
+  "independentPersonEvaluation": false,
+  "independentLaboratoryEvaluation": false,
+  "warning": "This public baseline contains one consenting subject and only 15 source-disjoint validation images. It is not an independent-person or laboratory-camera accuracy estimate."
+}

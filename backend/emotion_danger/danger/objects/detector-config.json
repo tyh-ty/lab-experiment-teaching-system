@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "architecture": "yolo11n-lab-safety",
+  "model": "detector.onnx?v=a8e33fd544c4",
+  "input": {
+    "name": "images",
+    "size": 640,
+    "layout": "NCHW",
+    "dtype": "float32",
+    "letterbox": true,
+    "padValue": 114
+  },
+  "output": {
+    "name": "output0",
+    "layout": "BCN",
+    "boxFormat": "cxcywh",
+    "coordinates": "pixels"
+  },
+  "defaultConfidenceThreshold": 0.25,
+  "nms": {
+    "iouThreshold": 0.45,
+    "maxDetections": 12
+  },
+  "classes": [
+    {
+      "id": 0,
+      "prompt": "protective laboratory gloves",
+      "minimumConfidence": 0.7,
+      "geometry": {
+        "minAreaRatio": 0.0005,
+        "maxAreaRatio": 0.65,
+        "minAspectRatio": 0.15,
+        "maxAspectRatio": 7.0,
+        "maxElongation": 8.0
+      },
+      "enabled": true
+    },
+    {
+      "id": 1,
+      "prompt": "personal drinking cup, mug, or beverage bottle",
+      "minimumConfidence": 0.8,
+      "geometry": {
+        "minAreaRatio": 0.0005,
+        "maxAreaRatio": 0.55,
+        "minAspectRatio": 0.2,
+        "maxAspectRatio": 5.0,
+        "maxElongation": 5.0
+      },
+      "enabled": true
+    }
+  ],
+  "thresholdCalibration": {
+    "source": "threshold-evaluation.json",
+    "iou": 0.5,
+    "policy": "per-class precision and recall floors plus <=5% false-positive negative images",
+    "disabledClassesFallBackToGenericDetector": true
+  }
+}

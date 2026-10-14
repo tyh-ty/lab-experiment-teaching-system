@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "task": "temporal-safety-behavior-classification",
+  "modelType": "standardized-temporal-mlp-classifier",
+  "source": "synthetic-motion-baseline",
+  "classes": [
+    "normal",
+    "fight",
+    "push",
+    "fall",
+    "run"
+  ],
+  "trainMetrics": {
+    "accuracy": 0.9939583333333334,
+    "macroRecall": 0.9939583333333333,
+    "perClass": {
+      "normal": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 960
+      },
+      "fight": {
+        "precision": 0.9894847528916929,
+        "recall": 0.9802083333333333,
+        "f1": 0.9848246991104134,
+        "support": 960
+      },
+      "push": {
+        "precision": 0.9803921568627451,
+        "recall": 0.9895833333333334,
+        "f1": 0.9849663037843442,
+        "support": 960
+      },
+      "fall": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 960
+      },
+      "run": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 960
+      }
+    },
+    "confusionMatrix": {
+      "labels": [
+        "normal",
+        "fight",
+        "push",
+        "fall",
+        "run"
+      ],
+      "values": [
+        [
+          960,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          941,
+          19,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          950,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          960,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          960
+        ]
+      ]
+    }
+  },
+  "validationMetrics": {
+    "accuracy": 0.9933333333333333,
+    "macroRecall": 0.9933333333333334,
+    "perClass": {
+      "normal": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 240
+      },
+      "fight": {
+        "precision": 0.9957264957264957,
+        "recall": 0.9708333333333333,
+        "f1": 0.9831223628691983,
+        "support": 240
+      },
+      "push": {
+        "precision": 0.9715447154471545,
+        "recall": 0.9958333333333333,
+        "f1": 0.9835390946502058,
+        "support": 240
+      },
+      "fall": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 240
+      },
+      "run": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 240
+      }
+    },
+    "confusionMatrix": {
+      "labels": [
+        "normal",
+        "fight",
+        "push",
+        "fall",
+        "run"
+      ],
+      "values": [
+        [
+          240,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          233,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          239,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          240,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          240
+        ]
+      ]
+    }
+  },
+  "artifact": {
+    "path": "behavior-model.json",
+    "bytes": 27378,
+    "sha256": "c758cb05f76575f17eb8c871658e0c9320514fb26f0109acd4fdf4407394f8bf"
+  },
+  "warning": "The initial artifact is trained on feature-level synthetic motion fixtures. Annotated multi-person camera clips are required before claiming real laboratory behavior accuracy."
+}

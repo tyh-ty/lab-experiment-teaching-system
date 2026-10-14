@@ -1,0 +1,66 @@
+{
+  "package": "emotion-and-danger-detection-models",
+  "createdAt": "2026-09-22",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2121,
+      "sha256": "9100d279dfdb237e28b778925b03dc6b6cc5e13cefe41ca5759d16dfb67d260"
+    },
+    {
+      "path": "danger/behavior/behavior-model.json",
+      "bytes": 27378,
+      "sha256": "c758cb05f76575f17eb8c871658e0c9320514fb26f0109acd4fdf4407394f8bf"
+    },
+    {
+      "path": "danger/behavior/metrics-summary.json",
+      "bytes": 3584,
+      "sha256": "3906b4ce9399bb9759d78a3216bef59c6808ddcaf3d1d0612c8defbdfe3f6852"
+    },
+    {
+      "path": "danger/objects/detector-config.json",
+      "bytes": 1431,
+      "sha256": "b0ae2349071c46dee78ed141ed5a71d69b9a247630561f78bc7e9c2faa98ecaa"
+    },
+    {
+      "path": "danger/objects/detector.onnx",
+      "bytes": 10605024,
+      "sha256": "a8e33fd544c44d755b9f7bb7e8e05cec5e98e7b75c0e341da0192a857925d8ab"
+    },
+    {
+      "path": "danger/objects/metrics-summary.json",
+      "bytes": 2297,
+      "sha256": "69a5db158a053ca3c492ed8b26b7446f0fb5d1282d95567058a8b7cf3eb8cc53"
+    },
+    {
+      "path": "danger/posture/metrics-summary.json",
+      "bytes": 11850,
+      "sha256": "be7fd5e6a4250b9befaff85abb2c0aa53a48007c8452a19a3b8d2da30ab7ec1a"
+    },
+    {
+      "path": "danger/posture/posture-model.json",
+      "bytes": 170184,
+      "sha256": "d8cf3cc24e6c77704d37b7e42d91595be395270435876b336c4d8468deae5fd8"
+    },
+    {
+      "path": "emotion/emotion-model.json",
+      "bytes": 135830,
+      "sha256": "607101d7fcde9b379fb0059bda2dc57413cd4cbf43a4b2192a9a98ff5aad090e"
+    },
+    {
+      "path": "emotion/metrics-summary.json",
+      "bytes": 6838,
+      "sha256": "ca453dae474f12a6418026144cc732dbdb3927edb5ef210312edf81e1b42fd40"
+    },
+    {
+      "path": "emotion/vit_emotion_seven.json",
+      "bytes": 3341,
+      "sha256": "fa1dff358f8b0ee4bbcf8992df1c29cd24e0b92fc004edea974c0cb4d8a273d8"
+    },
+    {
+      "path": "emotion/vit_emotion_seven_int8.onnx",
+      "bytes": 23210040,
+      "sha256": "76b13e8a0256736450fa006d4dabb59166a26596abe8bb164d0e27f3fd2e26dc"
+    }
+  ]
+}

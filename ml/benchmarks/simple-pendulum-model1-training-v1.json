@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "trainingId": "simple-pendulum-model1-training-v1",
+  "benchmark": "ml/benchmarks/simple-pendulum-v1.json",
+  "featureSchema": "pendulum-person-pose-hand-hybrid-v3",
+  "initialState": {
+    "path": "output/action-model/model1-v3-round9-qy-w20-s20260817/action-baseline.pt",
+    "sha256": "5c5ff32c70cc0a5cd71af283c3b7dd75478db58c0a2429ac4dbc53a6f9674a3c"
+  },
+  "hyperparameters": {
+    "epochs": 60,
+    "batchSize": 64,
+    "learningRate": 0.00005,
+    "sequenceLength": 12,
+    "seed": 20260818,
+    "hardClassFactor": 2.0,
+    "oodLossWeight": 0.02,
+    "oodDatasetDir": "datasets/simple-pendulum/BV1RbLxzpEBr-ood-train",
+    "architecture": "motion",
+    "freezeBackbone": true,
+    "selectionMetric": "macro_recall"
+  },
+  "builtInDatasets": [
+    {
+      "id": "BV14hNhzcEFi",
+      "directory": "datasets/simple-pendulum/BV14hNhzcEFi",
+      "annotationSha256": "d0b0e807c140ef5431a13c6ca59746d3fe6e6cc342a4046560bdef26982e703e"
+    },
+    {
+      "id": "BV1Zo4y1d7qV",
+      "directory": "datasets/simple-pendulum/BV1Zo4y1d7qV",
+      "annotationSha256": "8ab86ea0b1be35b52ea83434255bfeaad8270c2811b1db24aede189c9ea0ce20"
+    },
+    {
+      "id": "BV1Zo4y1d7qV-late",
+      "directory": "datasets/simple-pendulum/BV1Zo4y1d7qV-late",
+      "annotationSha256": "8e58aa3a6b05447f5f9c2dcda82f8795021dec55b2b57321774a114afa736da3"
+    }
+  ],
+  "extraDatasets": [
+    {
+      "name": "lab-multi",
+      "directory": "datasets/simple-pendulum/BV16t4y1i7cb-train",
+      "role": "train",
+      "weight": 1.0,
+      "annotationSha256": "90d76d18a911738c5dcc63cbfa4ba743ba24248b376d1789cf6ca6a05aaf53b9"
+    },
+    {
+      "name": "public-dm",
+      "directory": "datasets/simple-pendulum/BV1DM4y1i78L-train",
+      "role": "train",
+      "weight": 1.0,
+      "annotationSha256": "c14482c0dd2b93ee564c32d28613315a3a9fc9fbb7034924014185fd6849483c"
+    },
+    {
+      "name": "public-jt",
+      "directory": "datasets/simple-pendulum/BV1JT4y1Y75v-train",
+      "role": "train",
+      "weight": 1.0,
+      "annotationSha256": "61eb66c080caab65dde720d4893836be58ddc02b2552b163671b33e468c1a52c"
+    },
+    {
+      "name": "teacher-measure",
+      "directory": "datasets/simple-pendulum/BV1Lt411f71Q-measure-train",
+      "role": "train",
+      "weight": 1.0,
+      "annotationSha256": "3d9f5de87df82d7d331d746bd8aa608fd11cf3ffe9c87d3df26a3d06cbb1a15f"
+    },
+    {
+      "name": "teacher-motion",
+      "directory": "datasets/simple-pendulum/BV1Lt411f71Q-motion-train",
+      "role": "train",
+      "weight": 1.0,
+      "annotationSha256": "d9efc7e710a2e9650056fe0fcb72db11dd90c0eca0b3f10d0ce4340b96e2fe07"
+    },
+    {
+      "name": "classroom-observe",
+      "directory": "datasets/simple-pendulum/BV1ox4y1j7QQ-classroom-observe-train",
+      "role": "train",
+      "weight": 1.0,
+      "annotationSha256": "482d2bf0dd6d2e4cd7fe378fc78613bd345d47155439efc6d04bf321e0a85918"
+    },
+    {
+      "name": "classroom-record",
+      "directory": "datasets/simple-pendulum/BV1ox4y1j7QQ-classroom-record-train",
+      "role": "train",
+      "weight": 1.0,
+      "annotationSha256": "90ff31df7b6e85e2587c440f40067e275445dfa31ebecc24cebb05aea0fdde32"
+    },
+    {
+      "name": "classroom-prepare",
+      "directory": "datasets/simple-pendulum/BV1ox4y1j7QQ-classroom-prepare-train",
+      "role": "train",
+      "weight": 1.0,
+      "annotationSha256": "63291af150aa470e124c43d984d16ce6c83ece864dce6894e4f7ac49f00dfcc8"
+    },
+    {
+      "name": "round7-handtiming",
+      "directory": "datasets/simple-pendulum/BV1Gi4y1U7pm-independent-round7",
+      "role": "train",
+      "weight": 0.2,
+      "annotationSha256": "df5606354e9e3950020f5cd7a51e5528df49e0d7d1bf7d1116e53b47a6f6044e"
+    },
+    {
+      "name": "round8-studio",
+      "directory": "datasets/simple-pendulum/BV1WmUHYcEtt-independent-round8",
+      "role": "train",
+      "weight": 0.2,
+      "annotationSha256": "dbe4718cfc17c52019d7dc80e63721c8abe2605bdaed5a34e842e5a7e36721fc"
+    },
+    {
+      "name": "round9-qy",
+      "directory": "datasets/simple-pendulum/BV1Qy421q75E-release-train-round9",
+      "role": "train",
+      "weight": 2.0,
+      "annotationSha256": "9bb51b5f45e99a9a79a9752db57aa6c7bfeba18a2c57f69d673fc52e9fc94729"
+    },
+    {
+      "name": "round9-bt",
+      "directory": "datasets/simple-pendulum/BV1Bt411Z7ck-release-train-round9",
+      "role": "train",
+      "weight": 1.0,
+      "annotationSha256": "be2b4117d9ecf3dbc72e4a757ec7ae7b08308a6f6f35fd4f07b53133375b4fe5"
+    },
+    {
+      "name": "dev-round6",
+      "directory": "datasets/simple-pendulum/BV1dHo6BUEQG-train-round6",
+      "role": "validation",
+      "weight": 1.0,
+      "annotationSha256": "ab3152bb47b9efa0823563424431f1425396b265b89dd04446bec3cf71995396"
+    },
+    {
+      "name": "dev-motion",
+      "directory": "datasets/simple-pendulum/BV1c44y117AF-independent",
+      "role": "validation",
+      "weight": 1.0,
+      "annotationSha256": "f174c7385678bcbda81988c652bc5cda9b36d869b8449e079c2c0ded1cefa3ef"
+    }
+  ]
+}
