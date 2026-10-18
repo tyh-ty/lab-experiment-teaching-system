@@ -9,7 +9,8 @@ import {
   SystemSettings,
   toAnalysisRuntimeSettings,
 } from '@/lib/system-settings';
-import { EmotionTimelineChart, StepItem } from './emotion-timeline-chart';
+import { EmotionTimelineChart, StepItem, EmotionAnalysisData } from './emotion-timeline-chart';
+import type { AnalysisReport } from '@/lib/analysis-report';
 import {
   Upload,
   Camera,
@@ -30,29 +31,6 @@ import {
 interface FrameData {
   url: string;
   timestamp: number;
-}
-
-interface ActionItem {
-  time: string;
-  action: string;
-  status: 'correct' | 'warning' | 'error';
-  detail: string;
-}
-
-interface AnalysisReport {
-  overallScore: number;
-  completenessScore: number;
-  complianceScore: number;
-  operationScore: number;
-  safetyScore: number;
-  recognizedActions: ActionItem[];
-  completedSteps: string[];
-  missingSteps: string[];
-  issues: string[];
-  suggestions: string[];
-  summary: string;
-  scoreDetails?: { name: string; score: number; detail: string }[];
-  rawSteps?: StepItem[];
 }
 
 type Phase = 'select-type' | 'select-mode' | 'analyzing' | 'result';
@@ -128,6 +106,16 @@ export function AnalysisPanel({ subject, initialTypeId, initialCustom }: {
   }, [subject]);
 
   const selectedType = config.types.find((t) => t.id === selectedTypeId);
+  const [supportedExperiments, setSupportedExperiments] = useState<string[] | null>(null);
+  useEffect(() => {
+    let mounted = true;
+    fetch('/api/analyze').then(async response => {
+      if (!response.ok) return;
+      const data = await response.json() as { experiments?: { experimentId: string; available: boolean }[] };
+      if (mounted) setSupportedExperiments((data.experiments ?? []).filter(item => item.available).map(item => item.experimentId));
+    }).catch(() => { /* Submission displays the backend connection error. */ });
+    return () => { mounted = false; };
+  }, []);
 
   // File upload handler
   const handleFileUpload = useCallback(async (file: File) => {
@@ -672,10 +660,16 @@ export function AnalysisPanel({ subject, initialTypeId, initialCustom }: {
           )}
 
           {/* Start evaluation button */}
+          <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+            {supportedExperiments !== null && !supportedExperiments.includes(selectedTypeId ?? '')
+              ? '当前实验尚无配套的语义动作模型，暂不能自动评分。请先选择“单摆周期测量”验证动作、步骤和评分链路。'
+              : '当前为语义动作模型试用：先识别动作，再聚合步骤并给出完成与顺序候选分。角度、周期次数、数据正确性及安全性需分别复核。视频需至少 10 FPS。'}
+          </div>
           {videoUrl && (
             <button
               onClick={startAnalysis}
-              className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-all hover:opacity-90 hover:shadow-lg animate-fade-in-up"
+              disabled={supportedExperiments !== null && !supportedExperiments.includes(selectedTypeId ?? '')}
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-all hover:opacity-90 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50 animate-fade-in-up"
             >
               <ScanEye className="h-5 w-5" />
               开始评估
@@ -764,6 +758,7 @@ export function AnalysisPanel({ subject, initialTypeId, initialCustom }: {
             <>
               <AnalysisReportView
                 report={report}
+                videoUrl={videoUrl}
                 subject={subject}
                 onReset={reset}
                 emotionAnalysis={emotionAnalysis}
@@ -827,15 +822,15 @@ function ModeButton({ active, onClick, icon: Icon, label, desc }: {
   );
 }
 
-function ScoreCard({ label, score, icon: Icon }: { label: string; score: number; icon: typeof TrendingUp }) {
-  const colorClass = score >= 90 ? 'text-green-600' : score >= 80 ? 'text-blue-600' : score >= 60 ? 'text-orange-500' : 'text-red-500';
-  const bgClass = score >= 90 ? 'bg-green-50' : score >= 80 ? 'bg-blue-50' : score >= 60 ? 'bg-orange-50' : 'bg-red-50';
+function ScoreCard({ label, score, icon: Icon }: { label: string; score: number | null; icon: typeof TrendingUp }) {
+  const colorClass = score === null ? 'text-slate-500' : score >= 90 ? 'text-green-600' : score >= 80 ? 'text-blue-600' : score >= 60 ? 'text-orange-500' : 'text-red-500';
+  const bgClass = score === null ? 'bg-slate-50' : score >= 90 ? 'bg-green-50' : score >= 80 ? 'bg-blue-50' : score >= 60 ? 'bg-orange-50' : 'bg-red-50';
 
   return (
     <div className={`rounded-lg border border-slate-200 p-4 ${bgClass}`}>
       <div className="flex items-center justify-between">
         <Icon className="h-4 w-4 text-slate-400" />
-        <span className={`text-2xl font-bold font-mono tabular-nums ${colorClass}`}>{score}</span>
+        <span className={`text-2xl font-bold font-mono tabular-nums ${colorClass}`}>{score ?? '待复核'}</span>
       </div>
       <p className="mt-1.5 text-xs text-slate-500">{label}</p>
     </div>
@@ -849,6 +844,7 @@ function AnalysisReportView({
   emotionAnalysis,
   safetyAnalysis,
   steps = [],
+  videoUrl,
 }: {
   report: AnalysisReport;
   subject: SubjectId;
@@ -856,11 +852,22 @@ function AnalysisReportView({
   emotionAnalysis?: Record<string, unknown> | null;
   safetyAnalysis?: Record<string, unknown> | null;
   steps?: StepItem[];
+  videoUrl: string | null;
 }) {
   const config = SUBJECT_CONFIGS[subject as SubjectId];
+  const evidenceVideo = useRef<HTMLVideoElement>(null);
+  const [selectedEvidence, setSelectedEvidence] = useState<{ start: number; end: number } | null>(null);
+  const seekEvidence = (start: number, end?: number) => {
+    const player = evidenceVideo.current;
+    if (!player) return;
+    setSelectedEvidence({ start, end: end ?? start + 1 });
+    player.currentTime = start;
+    player.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    void player.play().catch(() => { /* Native controls remain available if autoplay is blocked. */ });
+  };
   const statusConfig = {
     correct: { color: 'text-green-600 bg-green-50 border-green-200', icon: CheckCircle2, label: '正确' },
-    warning: { color: 'text-orange-600 bg-orange-50 border-orange-200', icon: AlertCircle, label: '有瑕疵' },
+    warning: { color: 'text-orange-600 bg-orange-50 border-orange-200', icon: AlertCircle, label: '待复核' },
     error: { color: 'text-red-600 bg-red-50 border-red-200', icon: X, label: '错误' },
   };
 
@@ -875,14 +882,15 @@ function AnalysisReportView({
           </div>
           <div className="text-right">
             <div className={`text-4xl font-bold font-mono tabular-nums ${
-              report.overallScore >= 90 ? 'text-green-600'
+              report.overallScore === null ? 'text-slate-500'
+              : report.overallScore >= 90 ? 'text-green-600'
               : report.overallScore >= 80 ? 'text-blue-600'
               : report.overallScore >= 60 ? 'text-orange-500'
               : 'text-red-500'
             }`}>
-              {report.overallScore}
+              {report.overallScore ?? '待复核'}
             </div>
-            <p className="text-xs text-slate-400">综合评分 / 100</p>
+            <p className="text-xs text-slate-400">步骤完成与顺序候选分 / 100</p>
           </div>
         </div>
         {report.summary && (
@@ -894,11 +902,25 @@ function AnalysisReportView({
 
       {/* Score breakdown */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <ScoreCard label="完整性" score={report.completenessScore || 0} icon={ClipboardList} />
-        <ScoreCard label="规范性" score={report.complianceScore || 0} icon={CheckCircle2} />
-        <ScoreCard label="操作熟练度" score={report.operationScore || 0} icon={TrendingUp} />
-        <ScoreCard label="安全性" score={report.safetyScore || 0} icon={ShieldAlert} />
+        <ScoreCard label="完整性" score={report.completenessScore} icon={ClipboardList} />
+        <ScoreCard label="规范性" score={report.complianceScore} icon={CheckCircle2} />
+        <ScoreCard label="操作熟练度" score={report.operationScore} icon={TrendingUp} />
+        <ScoreCard label="安全性" score={report.safetyScore} icon={ShieldAlert} />
       </div>
+
+      {videoUrl && (
+        <div className="rounded-xl border border-slate-200 bg-white p-5">
+          <h4 className="mb-3 text-sm font-semibold text-slate-900">视频证据回看</h4>
+          <video ref={evidenceVideo} src={videoUrl} controls preload="metadata" className="max-h-96 w-full rounded-lg bg-black"
+            onTimeUpdate={() => {
+              if (selectedEvidence && evidenceVideo.current && evidenceVideo.current.currentTime >= selectedEvidence.end) {
+                evidenceVideo.current.pause();
+                setSelectedEvidence(null);
+              }
+            }} />
+          <p className="mt-2 text-xs text-slate-500">点击动作或步骤下的时间片段，回看评分依据。当前模型为原型，所有分数均需教师复核。</p>
+        </div>
+      )}
 
       {/* Action recognition timeline */}
       {report.recognizedActions && report.recognizedActions.length > 0 && (
@@ -923,6 +945,7 @@ function AnalysisReportView({
                     {action.detail && (
                       <p className="mt-0.5 text-xs text-slate-600">{action.detail}</p>
                     )}
+                    {action.start !== undefined && <button className="mt-1 text-xs underline" onClick={() => seekEvidence(action.start ?? 0, action.end)}>回看片段</button>}
                   </div>
                 </div>
               );
@@ -945,16 +968,26 @@ function AnalysisReportView({
                   <span className="text-sm font-medium text-slate-700">
                     {i + 1}. {sd.name}
                   </span>
-                  <span className="text-sm font-bold text-slate-900">{sd.score} 分</span>
+                  <span className="text-sm font-bold text-slate-900">{sd.score === null ? '待复核' : `${sd.score}${sd.maxScore === null ? '' : ` / ${sd.maxScore}`} 分`}</span>
                 </div>
                 {sd.detail && (
                   <p className="mt-1 text-xs leading-5 text-slate-500">{sd.detail}</p>
                 )}
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {sd.evidence.map((item, index) => <button key={index} onClick={() => seekEvidence(item.start, item.end)} className="text-xs text-primary underline">
+                    {item.label ?? '动作证据'} {item.start.toFixed(1)}–{item.end.toFixed(1)}s
+                  </button>)}
+                </div>
               </div>
             ))}
           </div>
         </div>
       )}
+
+      {report.deductions.length > 0 && <div className="rounded-xl border border-orange-200 bg-orange-50 p-5">
+        <h4 className="text-sm font-semibold text-orange-800">总分扣分明细</h4>
+        {report.deductions.map((item, index) => <p key={index} className="mt-2 text-sm text-orange-800">−{item.points} 分：{item.reason}</p>)}
+      </div>}
 
       {/* Steps completion */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -962,7 +995,7 @@ function AnalysisReportView({
           <div className="rounded-xl border border-green-200 bg-green-50/50 p-5">
             <h4 className="text-sm font-semibold text-green-700 mb-3 flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4" />
-              已完成步骤
+              已识别的步骤候选
             </h4>
             <ul className="space-y-1.5">
               {report.completedSteps.map((step, i) => (
@@ -978,7 +1011,7 @@ function AnalysisReportView({
           <div className="rounded-xl border border-orange-200 bg-orange-50/50 p-5">
             <h4 className="text-sm font-semibold text-orange-700 mb-3 flex items-center gap-2">
               <AlertCircle className="h-4 w-4" />
-              未完成步骤
+              尚未确认完成的步骤
             </h4>
             <ul className="space-y-1.5">
               {report.missingSteps.map((step, i) => (
@@ -1033,7 +1066,7 @@ function AnalysisReportView({
       {/* 实验各步骤情绪变化折线图与诊断 */}
       {emotionAnalysis && (
         <EmotionTimelineChart
-          emotionAnalysis={emotionAnalysis as any}
+          emotionAnalysis={emotionAnalysis as EmotionAnalysisData}
           steps={steps}
         />
       )}

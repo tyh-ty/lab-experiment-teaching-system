@@ -1,6 +1,8 @@
 import unittest
+import tempfile
 from pathlib import Path
 
+import cv2
 import numpy as np
 
 from action_recognition import ActionRecognizer, capabilities, encode_landmarks
@@ -43,6 +45,18 @@ class ActionRecognitionTests(unittest.TestCase):
     def test_missing_video_is_an_error_not_an_empty_success(self):
         with self.assertRaises(ValueError):
             ActionRecognizer('mechanics').analyze_video(Path('missing-test-video.mp4'))
+
+    def test_actual_blank_video_has_no_action_evidence_or_grade(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'blank.mp4'
+            writer = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*'mp4v'), 10, (320, 240))
+            for _ in range(30):
+                writer.write(np.zeros((240, 320, 3), np.uint8))
+            writer.release()
+            result = ActionRecognizer('mechanics').analyze_video(path)
+            self.assertEqual(result['actionSegments'], [])
+            self.assertIsNone(result['overallScore'])
+            self.assertEqual(result['scoringStatus'], 'insufficient_evidence')
 
 
 if __name__ == '__main__':

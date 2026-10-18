@@ -80,6 +80,7 @@ remain visible. One observed segment can support at most one completed step.
         detected = len(best) == len(requirements)
         if detected:
             used.update(segment["id"] for segment in best)
+        action_names = [rubric.get("actionLabels", {}).get(action, action) for action in requirements]
         steps.append({
             "id": definition["id"], "name": definition["name"], "detected": detected,
             "status": "correct" if detected else ("partial" if best else "not_observed"),
@@ -90,8 +91,9 @@ remain visible. One observed segment can support at most one completed step.
             "duration": round(sum(item["duration"] for item in best), 3),
             "confidence": round(sum(item["confidence"] for item in best) / len(best), 4) if best else None,
             "issue": None if detected else "尚无完整动作证据，需复核视频；不等于确认漏做",
-            "scoreDetail": (f"关键动作证据完整，步骤完成分 {definition['points']}"
-                            if detected else "动作证据不足，暂不计步骤完成分"),
+            "scoreDetail": (f"要求：{' → '.join(action_names)}；已确认 {len(best)}/{len(requirements)}。"
+                            + (f"关键动作证据完整，步骤完成分 {definition['points']}"
+                               if detected else "动作证据不足，暂不计步骤完成分")),
         })
     return steps
 

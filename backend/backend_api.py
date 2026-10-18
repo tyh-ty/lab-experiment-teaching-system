@@ -42,7 +42,7 @@ print("Loading models...")
 # MediaPipe Pose + Hands
 from mediapipe.tasks.python import vision as mp_vision
 from mediapipe.tasks.python import BaseOptions
-from mediapipe.tasks.python.vision.core.image import Image as MPImage, ImageFormat as MPImageFormat
+from mediapipe import Image as MPImage, ImageFormat as MPImageFormat
 from mediapipe.tasks.python.vision.core.vision_task_running_mode import VisionTaskRunningMode
 
 pose_opt = mp_vision.PoseLandmarkerOptions(
@@ -366,7 +366,7 @@ def _merge_actions(action_frames, fps, gap_threshold=2.0):
 # 语义关键帧 API
 # ============================================================
 
-@app.route('/api/analyze/semantic-keyframes', methods=['POST'])
+@app.route('/api/analyze/legacy-semantic-keyframes', methods=['POST'])
 def semantic_keyframes():
     """提交语义关键帧分析（异步），返回 taskId
     body: {
@@ -604,7 +604,7 @@ def _run_semantic_keyframes(task_id, video_path, experiment="spring"):
             has_hands = False
             if experiment == "parallelogram" and processed % 3 == 0:
                 try:
-                    from mediapipe.tasks.python.vision.core.image import Image as MI2, ImageFormat as MIF2
+                    from mediapipe import Image as MI2, ImageFormat as MIF2
                     mp_img2 = MI2(image_format=MIF2.SRGB, data=cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
                     hr2 = hand_lm.detect(mp_img2)
                     has_hands = bool(hr2.hand_landmarks)
@@ -1324,7 +1324,7 @@ def run_emotion_safety_analysis(video_path, steps=None, max_samples=60):
                         break
 
         # Pose
-        from mediapipe.tasks.python.vision.core.image import Image as EI, ImageFormat as EIF
+        from mediapipe import Image as EI, ImageFormat as EIF
         mp_img = EI(image_format=EIF.SRGB, data=cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
         pr = pose_lm.detect(mp_img)
         pose_lms = pr.pose_landmarks[0] if pr.pose_landmarks else None
@@ -1593,7 +1593,7 @@ def _run_generic_analysis(task_id, video_path, custom_steps, analysis_config=Non
             objs = []
             if processed % 4 == 0:
                 try:
-                    from mediapipe.tasks.python.vision.core.image import Image as GI, ImageFormat as GIF
+                    from mediapipe import Image as GI, ImageFormat as GIF
                     mp_img = GI(image_format=GIF.SRGB, data=cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
                     hr = hand_lm.detect(mp_img)
                     has_hands = bool(hr.hand_landmarks)
@@ -1905,6 +1905,11 @@ def frame_perception_full():
 
     except Exception as e:
         return jsonify({"error": str(e)}), 500
+
+
+from action_service import create_action_blueprint
+
+app.register_blueprint(create_action_blueprint(tasks, extra_analysis=run_emotion_safety_analysis))
 
 
 if __name__ == "__main__":

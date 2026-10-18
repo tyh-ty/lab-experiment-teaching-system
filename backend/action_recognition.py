@@ -18,10 +18,19 @@ MODEL_ROOT = Path(__file__).parent / "models"
 REGISTRY = MODEL_ROOT / "actions" / "registry.json"
 
 
+def _session_options(ort):
+    # Bound small-model inference threads so they do not starve MediaPipe.
+    options = ort.SessionOptions()
+    options.intra_op_num_threads = 2
+    options.inter_op_num_threads = 1
+    return options
+
+
 def capabilities():
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
     return [{"experimentId": key, "name": item["name"], "status": "provisional",
-             "available": (MODEL_ROOT / item["directory"] / "action.onnx").is_file(),
+             "available": all((MODEL_ROOT / item["directory"] / name).is_file()
+                              for name in ("action.onnx", "detector.onnx", "detector-config.json")),
              "note": "本地候选模型，分数需复核；仅评价步骤完成与顺序"}
             for key, item in registry.items()]
 
@@ -53,7 +62,7 @@ class ObjectFeatures:
     def __init__(self, directory):
         import onnxruntime as ort
         self.config = json.loads((directory / "detector-config.json").read_text(encoding="utf-8"))
-        self.session = ort.InferenceSession(str(directory / "detector.onnx"), providers=["CPUExecutionProvider"])
+        self.session = ort.InferenceSession(str(directory / "detector.onnx"), sess_options=_session_options(ort), providers=["CPUExecutionProvider"])
         self.input_name = self.session.get_inputs()[0].name
 
     def encode(self, image):
@@ -118,9 +127,15 @@ class ActionRecognizer:
         model = self.directory / "action.onnx"
         if not model.is_file():
             raise ValueError("缺少动作模型，请先运行 tools/install_action_models.py")
-        if hashlib.sha256(model.read_bytes()).hexdigest() != self.config["sha256"]:
-            raise ValueError("动作模型校验失败，请重新安装配套模型")
-        session = ort.InferenceSession(str(model), providers=["CPUExecutionProvider"])
+        for filename, asset in self.config["assets"].items():
+            installed = self.directory / filename
+            if not installed.is_file() or hashlib.sha256(installed.read_bytes()).hexdigest() != asset["sha256"]:
+                raise ValueError("动作或器材模型校验失败，请重新安装配套模型")
+        if (len(self.config["actionIds"]) != len(self.config["labels"])
+                or len(set(self.config["actionIds"])) != len(self.config["actionIds"])
+                or any(label.startswith("实验步骤") for label in self.config["labels"])):
+            raise ValueError("动作模型必须提供独立的语义动作标签")
+        session = ort.InferenceSession(str(model), sess_options=_session_options(ort), providers=["CPUExecutionProvider"])
         expected = [1, 285, self.config["input"]["sequenceLength"]]
         if session.get_inputs()[0].shape != expected or session.get_outputs()[0].shape != [1, len(self.config["labels"])]:
             raise ValueError("动作模型输入输出与语义标签配置不匹配")
@@ -128,6 +143,8 @@ class ActionRecognizer:
 
     def predict(self, window, timestamp):
         self.load()
+        if window.shape != (self.config["input"]["sequenceLength"], 285) or not np.isfinite(window).all():
+            raise ValueError("动作特征维度错误或包含无效数值")
         transformed = apply_feature_schema(window, self.config["featureSchema"])
         tensor = transformed.T.astype(np.float32, copy=False)[None]
         logits = self.session.run(None, {self.session.get_inputs()[0].name: tensor})[0][0]

@@ -65,7 +65,7 @@ export interface StepItem {
   start?: number;
   end?: number;
   duration?: number;
-  score?: number;
+  score?: number | null;
   status?: string;
 }
 

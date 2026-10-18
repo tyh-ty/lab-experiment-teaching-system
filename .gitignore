@@ -6,6 +6,7 @@ __pycache__/
 *.pyc
 .ruff_cache/
 .pytest_cache/
+.coverage*
 .playwright-cli/
 
 # ---- 模型权重（体积大，单独分发；见 model-package-*/README.md）----

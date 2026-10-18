@@ -1,186 +1,93 @@
 import { NextRequest } from 'next/server';
+import path from 'node:path';
+import { createAnalysisReport } from '@/lib/analysis-report';
 
 export const runtime = 'nodejs';
-export const maxDuration = 300;
+export const maxDuration = 1800;
+const BACKEND_URL = 'http://127.0.0.1:5001';
 
-const BACKEND_URL = 'http://localhost:5001';
+function asRecord(value: unknown): Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+    ? value as Record<string, unknown> : {};
+}
 
-function sendSSE(controller: ReadableStreamDefaultController, event: string, data: unknown) {
-  controller.enqueue(new TextEncoder().encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`));
+export async function GET() {
+  try {
+    const response = await fetch(`${BACKEND_URL}/api/actions/capabilities`, {
+      signal: AbortSignal.timeout(5000), cache: 'no-store',
+    });
+    return Response.json(await response.json(), { status: response.status });
+  } catch {
+    return Response.json({ error: '无法连接动作分析后端', experiments: [] }, { status: 503 });
+  }
 }
 
 export async function POST(request: NextRequest) {
-  const body = await request.json();
-  const { videoUrl, videoPath, typeId, customSteps, keySteps, analysisConfig } = body;
-
-  // 判断分析模式：
-  // 1. keySteps（预置实验步骤）→ 后端自动映射动作类型，通用分析器打分
-  // 2. customSteps（自定义实验）→ 通用分析器
-  // 3. 都没有 → 内置状态机（spring/parallelogram）
-  let experiment = 'spring';
-  if (keySteps && Array.isArray(keySteps) && keySteps.length >= 2) {
-    experiment = 'key-steps';
-  } else if (customSteps && Array.isArray(customSteps) && customSteps.length >= 2) {
-    experiment = 'custom';
-  } else if (typeId && typeof typeId === 'string') {
-    const t = typeId.toLowerCase();
-    if (t.includes('parallelogram')) experiment = 'parallelogram';
-    else if (t.includes('hooke') || t.includes('spring')) experiment = 'spring';
+  let body: Record<string, unknown>;
+  try {
+    body = asRecord(await request.json());
+  } catch {
+    return Response.json({ error: '请求必须为有效 JSON' }, { status: 400 });
+  }
+  const { typeId, videoUrl, videoPath, keySteps, customSteps } = body;
+  const uploads = path.resolve(process.cwd(), 'public', 'uploads');
+  let resolvedPath = typeof videoPath === 'string' ? path.resolve(videoPath) : '';
+  if (!resolvedPath && typeof videoUrl === 'string' && videoUrl.startsWith('/uploads/')) {
+    resolvedPath = path.resolve(process.cwd(), 'public', videoUrl.slice(1));
+  }
+  const relative = path.relative(uploads, resolvedPath);
+  if (!resolvedPath || relative.startsWith('..') || path.isAbsolute(relative) || typeof typeId !== 'string') {
+    return Response.json({ error: '请提供上传目录中的视频和实验类型' }, { status: 400 });
   }
 
-  // 路径解析
-  let resolvedPath = videoPath;
-  if (!resolvedPath && videoUrl) {
-    const { resolve } = await import('path');
-    resolvedPath = resolve(process.cwd(), 'public', videoUrl.replace(/^\//, ''));
-    resolvedPath = resolvedPath.replace(/\\/g, '/');
-  }
-
-  if (!resolvedPath) {
-    return new Response(JSON.stringify({ error: '缺少视频路径' }), {
-      status: 400, headers: { 'Content-Type': 'application/json' }
-    });
-  }
-
-  const stream = new ReadableStream({
+  let active = true;
+  const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
+      const send = (event: string, data: unknown) => {
+        if (active) controller.enqueue(new TextEncoder().encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`));
+      };
       try {
-        // Step 1: 提交检测任务
-        sendSSE(controller, 'status', { step: 'submitting', message: '正在提交分析任务...', progress: 5 });
-
-        const submitRes = await fetch(`${BACKEND_URL}/api/analyze/semantic-keyframes`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            videoPath: resolvedPath,
-            experiment,
-            keySteps: experiment === 'key-steps' ? keySteps : undefined,
-            customSteps: experiment === 'custom' ? customSteps : undefined,
-            analysisConfig,
-          }),
+        send('status', { progress: 1, message: '正在提交语义动作识别任务...' });
+        const submit = await fetch(`${BACKEND_URL}/api/analyze/action-steps`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ videoPath: resolvedPath, typeId, keySteps, customSteps }),
+          signal: request.signal,
         });
-
-        if (!submitRes.ok) {
-          const err = await submitRes.json();
-          sendSSE(controller, 'error', { message: err.error || '提交失败' });
-          controller.close();
-          return;
+        const submitted = asRecord(await submit.json());
+        if (!submit.ok || typeof submitted.taskId !== 'string') {
+          throw new Error(typeof submitted.error === 'string' ? submitted.error : '分析任务提交失败');
         }
-
-        const { taskId } = await submitRes.json();
-        sendSSE(controller, 'status', { step: 'processing', message: '模型已启动，正在检测关键帧...', progress: 10 });
-
-        // Step 2: 轮询结果（最多480秒=8分钟，适应长视频）
-        let lastProgress = 10;
-        for (let i = 0; i < 240; i++) {
-          await new Promise(r => setTimeout(r, 2000));
-
-          const pollRes = await fetch(`${BACKEND_URL}/api/analyze/async/${taskId}`);
-          const pollData = await pollRes.json();
-
-          if (pollData.status === 'completed') {
-            const result = pollData.result;
-            sendSSE(controller, 'status', { step: 'done', message: '分析完成', progress: 100 });
-
-            // 转换为前端期望的格式
-            const keyframes = result.keyframes || [];
-            const steps = result.steps || [];
-            const dims = result.dimensionScores || null;
-            const violations = result.violations || [];
-
-            // 步骤分类规则：
-            //   检测到 (score>0)      → 计入完整性
-            //   完全未检测到 (score=0) → 未完成步骤
-            //   issue 字段非空          → 发现的问题（时长合理不计入问题）
-            const detectedSteps = steps.filter((s: any) => (s.score ?? 0) > 0);
-            const correctSteps = steps.filter((s: any) => s.status === 'correct');
-            const missingSteps = steps.filter((s: any) => (s.score ?? 0) === 0);
-            const issueSteps = steps.filter((s: any) => s.issue);
-
-            const report = {
-              overallScore: result.overallScore || 70,
-              // 完整性 = 检测到的步骤比例（关键动作都识别到即满分）
-              completenessScore: Math.round(
-                detectedSteps.length / Math.max(1, steps.length) * 100
-              ),
-              complianceScore: dims ? dims.normativity : (issueSteps.length === 0 ? 95 : 80),
-              operationScore: dims ? dims.fluency : (result.cycleCount >= 2 ? 90 : 70),
-              safetyScore: dims ? dims.precision : 90,
-              recognizedActions: keyframes.map((kf: any) => ({
-                time: `${kf.time}s`,
-                action: kf.label || kf.state,
-                status: ((kf.state === 'S3_LOADING' || kf.state === 'S4_SOLO_PULL') ? 'warning' : 'correct') as 'correct' | 'warning' | 'error',
-                detail: `状态: ${kf.state}`,
-              })),
-              completedSteps: correctSteps.map((s: any) =>
-                `${s.name} (${s.score}分${s.comment && !s.comment.startsWith('时长合理') ? ' - ' + s.comment : ''})`),
-              missingSteps: missingSteps.map((s: any) => s.name),
-              scoreDetails: steps.map((s: any) => ({
-                name: s.name,
-                score: s.score ?? 0,
-                detail: s.scoreDetail || (s.issue ? `问题: ${s.issue}` : ''),
-              })),
-              issues: [
-                ...issueSteps.map((s: any) =>
-                  `${s.name} (${s.score}分): ${s.issue}`),
-                ...violations.map((v: any) => `${v.name} (检测到${v.count}次)`),
-              ],
-              suggestions: dims ? [
-                `动作质量5维评分: 规范性${dims.normativity} | 精度${dims.precision} | 角度${dims.angle_control} | 描点${dims.marking} | 流畅度${dims.fluency}`,
-                '系统已完成自动检测，请人工复核关键帧标注和步骤评分',
-              ] : ['系统已完成自动检测，请人工复核关键帧标注和步骤评分'],
-              summary: result.summary || `检测到 ${result.keyframeCount} 个语义关键帧。`,
-              rawSteps: steps,
-            };
-
-            sendSSE(controller, 'result', {
-              report,
-              emotionAnalysis: result.emotionAnalysis || null,
-              safetyAnalysis: result.safetyAnalysis || null,
-              steps,
+        send('status', { progress: 2, message: '开始识别视频中的实际动作...', taskId: submitted.taskId });
+        for (let attempt = 0; attempt < 900 && active && !request.signal.aborted; attempt++) {
+          const response = await fetch(`${BACKEND_URL}/api/analyze/async/${submitted.taskId}`, {
+            signal: request.signal, cache: 'no-store',
+          });
+          if (!response.ok) throw new Error('读取分析任务失败');
+          const task = asRecord(await response.json());
+          if (task.status === 'completed') {
+            const result = asRecord(task.result);
+            send('status', { progress: 100, message: '动作识别、步骤聚合与评分完成' });
+            send('result', {
+              report: createAnalysisReport(result), steps: result.steps ?? [],
+              emotionAnalysis: result.emotionAnalysis ?? null, safetyAnalysis: result.safetyAnalysis ?? null,
             });
-            sendSSE(controller, 'done', {});
-            controller.close();
+            send('done', {});
             return;
           }
-
-          if (pollData.status === 'error') {
-            sendSSE(controller, 'error', { message: pollData.message || '分析失败' });
-            controller.close();
-            return;
-          }
-
-          // 进度推送
-          const progress = 10 + Math.floor((pollData.progress || 0) * 0.9);
-          if (progress > lastProgress) {
-            lastProgress = progress;
-            sendSSE(controller, 'status', {
-              step: 'processing',
-              message: pollData.message || '检测中...',
-              progress,
-            });
-          }
+          if (task.status === 'error') throw new Error(typeof task.message === 'string' ? task.message : '分析失败');
+          send('status', { progress: task.progress ?? 2, message: task.message ?? '动作分析中...' });
+          await new Promise<void>(resolve => setTimeout(resolve, 2000));
         }
-
-        // 超时
-        sendSSE(controller, 'error', { message: '分析超时，请重试' });
-        controller.close();
-
-      } catch (error) {
-        console.error('[analyze] Error:', error);
-        sendSSE(controller, 'error', {
-          message: error instanceof Error ? error.message : '分析失败'
-        });
-        controller.close();
+        if (active && !request.signal.aborted) throw new Error('分析等待超时，任务结果仍保存在后端');
+      } catch (error: unknown) {
+        if (!request.signal.aborted) send('error', { message: error instanceof Error ? error.message : '分析失败' });
+      } finally {
+        if (active) { active = false; controller.close(); }
       }
-    }
-  });
-
-  return new Response(stream, {
-    headers: {
-      'Content-Type': 'text/event-stream',
-      'Cache-Control': 'no-cache, no-transform',
-      Connection: 'keep-alive',
     },
+    cancel() { active = false; },
   });
+  return new Response(stream, { headers: {
+    'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache, no-transform', Connection: 'keep-alive',
+  } });
 }

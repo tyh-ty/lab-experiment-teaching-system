@@ -11,6 +11,15 @@ AI-powered lab experiment scoring system:
 - Lab safety detection (gloves, beverage alerts, posture risk, dangerous behavior)
 - Equipment recognition: 23 classes (physics + chemistry + biology)
 
+[Action scoring implementation]
+The main analysis flow now recognizes semantic action segments first, then
+assembles evidence-backed experiment steps and computes a provisional score.
+The initial supported scoring experiment is the simple pendulum. Other
+templates require their own compatible semantic action model and rubric.
+Low evidence produces no grade; missing dimensions are marked for review.
+The installed action model is a prototype and requires teacher review.
+See backend/ACTION_SCORING.md for the rubric, limitations and validation.
+
 [Requirements]
 1. Windows 10/11
 2. Python 3.10+ (installed)

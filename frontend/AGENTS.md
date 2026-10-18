@@ -53,7 +53,7 @@
 - 输出：`{ success, videoUrl, videoPath, fileName, fileSize }`
 
 ### POST /api/analyze
-- 功能：SSE 流式视频分析，提交到 Flask 后端 `/api/analyze/semantic-keyframes` 并轮询进度
+- 功能：SSE 流式视频分析，提交到 Flask 后端 `/api/analyze/action-steps` 并轮询进度；先识别动作，再聚合步骤、评分
 - 输入：`{ videoUrl | videoPath, typeId, keySteps?, customSteps?, analysisConfig? }`
 - 输出：SSE 事件流
   - `status` — 进度更新 (progress, message)
@@ -65,6 +65,7 @@
 
 - **分析后端**: `../backend/backend_api.py`（Flask，端口 5001）— MediaPipe 姿态/手部 + YOLO 器材检测（23 类）+ 情绪/安全模型
 - **存储**: 上传视频存于 `public/uploads/`；自定义实验存于后端 SQLite `experiments.db`
+- **动作评分**: 规则与范围见 `../backend/ACTION_SCORING.md`。当前仅单摆有匹配的语义模型与评分草案；其他实验禁止回退为按预设顺序命名的通用信号评分。`null` 分数必须显示待复核，禁止补默认高分。
 
 ## 包管理规范
 

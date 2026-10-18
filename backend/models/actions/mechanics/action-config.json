@@ -46,28 +46,13 @@
     "sequencePenalty": 5,
     "steps": [
       {
-        "id": "prepare",
-        "name": "进入实验准备状态",
+        "id": "measure_geometry",
+        "name": "测量摆长与摆球直径",
         "actions": [
-          "prepare"
-        ],
-        "points": 10
-      },
-      {
-        "id": "length",
-        "name": "测量摆长",
-        "actions": [
-          "measure_length"
-        ],
-        "points": 25
-      },
-      {
-        "id": "diameter",
-        "name": "测量摆球直径",
-        "actions": [
+          "measure_length",
           "measure_diameter"
         ],
-        "points": 15
+        "points": 50
       },
       {
         "id": "release",
@@ -93,7 +78,15 @@
         ],
         "points": 10
       }
-    ]
+    ],
+    "actionLabels": {
+      "prepare": "静止/准备",
+      "measure_length": "测量摆长",
+      "measure_diameter": "测量摆球直径",
+      "release_timing": "释放并开始计时",
+      "observe_timing": "观察并累计计时",
+      "record": "记录数据"
+    }
   },
   "assets": {
     "action.onnx": {
@@ -103,10 +96,6 @@
     "detector.onnx": {
       "source": "projects_backup_20260907/public/models/lab-yolo/detector-legacy.onnx",
       "sha256": "81fcfb4dc20c1a6baaf1e005126fb2aef4234ab4a865cf700d5fcba59e0ab315"
-    },
-    "detector-config.json": {
-      "source": "projects_backup_20260907/public/models/lab-yolo/detector-legacy-config.json",
-      "sha256": "add563f6c13e1970e553103e4e5ea57c4a3bd88e56380dda17d3b0ac8d96757a"
     }
   }
 }

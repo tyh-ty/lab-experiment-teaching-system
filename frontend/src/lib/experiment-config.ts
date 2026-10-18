@@ -52,7 +52,7 @@ export const SUBJECT_CONFIGS: Record<SubjectId, SubjectConfig> = {
         id: 'mechanics',
         name: '力学实验 - 单摆周期测量',
         description: '测量单摆周期并验证周期与摆长的关系',
-        keySteps: ['固定支架并悬挂摆球', '测量摆线长度', '将摆球拉至小角度 (<5°)', '释放摆球并计时', '记录30次以上周期', '计算重力加速度'],
+        keySteps: ['测量摆长与摆球直径', '释放摆球并开始计时', '观察摆动并累计计时', '记录实验数据'],
       },
       {
         id: 'electricity',
