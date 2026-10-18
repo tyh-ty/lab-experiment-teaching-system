@@ -74,8 +74,8 @@ def main():
     output = ROOT / 'output/action-step-ui'
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as directory, sync_playwright() as playwright:
-        video = Path(directory) / 'browser-test.mp4'
-        writer = cv2.VideoWriter(str(video), cv2.VideoWriter_fourcc(*'mp4v'), 10, (320, 240))
+        video = Path(directory) / 'browser-test.webm'
+        writer = cv2.VideoWriter(str(video), cv2.VideoWriter_fourcc(*'VP80'), 10, (320, 240))
         for _ in range(50):
             writer.write(np.zeros((240, 320, 3), np.uint8))
         writer.release()

@@ -20,7 +20,7 @@ test('upload analysis calls the semantic action pipeline and carries actual acti
   };
   try {
     const response = await POST(new NextRequest('http://localhost/api/analyze', {
-      method: 'POST', body: JSON.stringify({ videoUrl: '/uploads/clip.mp4', typeId: 'mechanics' }),
+      method: 'POST', body: JSON.stringify({ videoUrl: '/api/videos/clip.mp4', typeId: 'mechanics' }),
     }));
     const output = await response.text();
     assert.ok(submittedUrl.endsWith('/api/analyze/action-steps'));

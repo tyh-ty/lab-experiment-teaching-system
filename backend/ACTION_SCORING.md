@@ -15,6 +15,8 @@
    同一段完整动作证据最多用于一个步骤，并保留视频中的实际步骤顺序。
 5. 根据步骤完成和顺序生成候选分。报告列出逐项证据、起止时间及总分扣分，
    用户可点击时间片段回看视频。
+   上传返回 `/api/videos/<fileName>` 地址，由支持 HTTP Range 的接口读取，
+   确保生产模式下新上传的视频立即可播放和拖动。
 
 ## 当前覆盖范围
 
@@ -64,6 +66,7 @@ python -m unittest discover -s backend -v
 python tools/verify_action_video.py path/to/video.mp4 --output output/action-step-check.json
 cd frontend
 pnpm exec tsx --test src/lib/analysis-report.test.ts src/app/api/analyze/route.test.ts
+pnpm exec tsx "src/app/api/videos/[fileName]/route.test.ts"
 pnpm exec tsc --noEmit
 pnpm exec next build
 ```

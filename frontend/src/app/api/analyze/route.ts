@@ -35,6 +35,9 @@ export async function POST(request: NextRequest) {
   if (!resolvedPath && typeof videoUrl === 'string' && videoUrl.startsWith('/uploads/')) {
     resolvedPath = path.resolve(process.cwd(), 'public', videoUrl.slice(1));
   }
+  if (!resolvedPath && typeof videoUrl === 'string' && videoUrl.startsWith('/api/videos/')) {
+    resolvedPath = path.resolve(uploads, videoUrl.slice('/api/videos/'.length));
+  }
   const relative = path.relative(uploads, resolvedPath);
   if (!resolvedPath || relative.startsWith('..') || path.isAbsolute(relative) || typeof typeId !== 'string') {
     return Response.json({ error: '请提供上传目录中的视频和实验类型' }, { status: 400 });
