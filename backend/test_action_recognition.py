@@ -18,6 +18,8 @@ class ActionRecognitionTests(unittest.TestCase):
         self.assertEqual(recognizer.session.get_inputs()[0].shape, [1, 285, 12])
         self.assertIn('测量摆长', recognizer.config['labels'])
         self.assertEqual(sum(s['points'] for s in recognizer.rubric['steps']), 100)
+        self.assertTrue(any(len(step['actions']) > 1 for step in recognizer.rubric['steps']))
+        self.assertFalse(any('prepare' in step['actions'] for step in recognizer.rubric['steps']))
 
     def test_empty_perception_cannot_produce_an_accepted_action(self):
         recognizer = ActionRecognizer('mechanics')
