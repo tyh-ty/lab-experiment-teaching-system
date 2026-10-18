@@ -62,6 +62,7 @@ def exercise(browser, score, screenshot, video):
         expect(page.get_by_text('0 / 50 分', exact=True)).to_be_visible()
     page.get_by_role('button', name='回看片段', exact=True).click()
     player = page.locator('video').first
+    page.wait_for_function("document.querySelector('video').readyState >= 2 && document.querySelector('video').duration >= 4")
     page.wait_for_function("document.querySelector('video').currentTime >= 1.9")
     assert player.evaluate('(video) => video.currentTime') <= 4.5
     page.screenshot(path=str(screenshot), full_page=True)
