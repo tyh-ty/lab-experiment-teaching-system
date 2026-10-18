@@ -1,0 +1,112 @@
+{
+  "version": 6,
+  "model": "action.onnx",
+  "status": "proof-of-concept",
+  "experiment": "simple-pendulum",
+  "featureSchema": "pendulum-person-pose-hand-hybrid-v3",
+  "labels": [
+    "静止/准备",
+    "测量摆长",
+    "测量摆球直径",
+    "释放并开始计时",
+    "观察并累计计时",
+    "记录数据"
+  ],
+  "input": {
+    "name": "input",
+    "sequenceLength": 12,
+    "featureSize": 285,
+    "layout": "BCT"
+  },
+  "output": {
+    "name": "output",
+    "activation": "softmax"
+  },
+  "minimumConfidence": 0.75,
+  "uncertainLabel": "不确定",
+  "sha256": "a5d88edecd7843ec977e039dfa374b8d0f2725502f1f2e63ff9e91f36a6d8355",
+  "experimentId": "mechanics",
+  "actionIds": [
+    "prepare",
+    "measure_length",
+    "measure_diameter",
+    "release_timing",
+    "observe_timing",
+    "record"
+  ],
+  "limitations": [
+    "该语义动作模型为历史原型，独立视频表现不足以证明课堂评分准确率。",
+    "准备类不能证明安装正确；观察计时不能证明已计满30个周期；记录类不能验证数据和计算正确。",
+    "当前成绩为步骤完成与顺序的候选评分，须教师复核。"
+  ],
+  "rubric": {
+    "id": "mechanics-evidence-v1",
+    "name": "单摆步骤完成与顺序评分表（草案）",
+    "minimumCoverage": 0.5,
+    "sequencePenalty": 5,
+    "steps": [
+      {
+        "id": "prepare",
+        "name": "进入实验准备状态",
+        "actions": [
+          "prepare"
+        ],
+        "points": 10
+      },
+      {
+        "id": "length",
+        "name": "测量摆长",
+        "actions": [
+          "measure_length"
+        ],
+        "points": 25
+      },
+      {
+        "id": "diameter",
+        "name": "测量摆球直径",
+        "actions": [
+          "measure_diameter"
+        ],
+        "points": 15
+      },
+      {
+        "id": "release",
+        "name": "释放摆球并开始计时",
+        "actions": [
+          "release_timing"
+        ],
+        "points": 20
+      },
+      {
+        "id": "observe",
+        "name": "观察摆动并累计计时",
+        "actions": [
+          "observe_timing"
+        ],
+        "points": 20
+      },
+      {
+        "id": "record",
+        "name": "记录实验数据",
+        "actions": [
+          "record"
+        ],
+        "points": 10
+      }
+    ]
+  },
+  "assets": {
+    "action.onnx": {
+      "source": "output/action-model/model1-v3-round9-qy-w20-s20260817/candidate.onnx",
+      "sha256": "a5d88edecd7843ec977e039dfa374b8d0f2725502f1f2e63ff9e91f36a6d8355"
+    },
+    "detector.onnx": {
+      "source": "projects_backup_20260907/public/models/lab-yolo/detector-legacy.onnx",
+      "sha256": "81fcfb4dc20c1a6baaf1e005126fb2aef4234ab4a865cf700d5fcba59e0ab315"
+    },
+    "detector-config.json": {
+      "source": "projects_backup_20260907/public/models/lab-yolo/detector-legacy-config.json",
+      "sha256": "add563f6c13e1970e553103e4e5ea57c4a3bd88e56380dda17d3b0ac8d96757a"
+    }
+  }
+}

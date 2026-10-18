@@ -1,0 +1,89 @@
+{
+  "version": 2,
+  "architecture": "yolo11n-hard-negative-fusion-r1",
+  "model": "detector-legacy.onnx?v=hardneg-r1-81fcfb4d",
+  "input": {
+    "name": "images",
+    "size": 640,
+    "layout": "NCHW",
+    "dtype": "float32",
+    "letterbox": true,
+    "padValue": 114
+  },
+  "output": {
+    "name": "output0",
+    "layout": "BCN",
+    "boxFormat": "cxcywh",
+    "coordinates": "pixels"
+  },
+  "defaultConfidenceThreshold": 0.2,
+  "nms": {
+    "iouThreshold": 0.45,
+    "maxDetections": 12
+  },
+  "classes": [
+    {
+      "id": 0,
+      "prompt": "pendulum stand",
+      "minimumConfidence": 0.35,
+      "geometry": {
+        "minAreaRatio": 0.003,
+        "maxAreaRatio": 0.2,
+        "minAspectRatio": 0.1,
+        "maxAspectRatio": 4,
+        "minElongation": 1.2,
+        "maxElongation": 10
+      }
+    },
+    {
+      "id": 1,
+      "prompt": "pendulum bob",
+      "minimumConfidence": 0.2,
+      "geometry": {
+        "minAreaRatio": 0.0003,
+        "maxAreaRatio": 0.35,
+        "minAspectRatio": 0.3,
+        "maxAspectRatio": 3,
+        "maxElongation": 3.3
+      }
+    },
+    {
+      "id": 2,
+      "prompt": "meter stick",
+      "aliases": ["meter ruler"],
+      "minimumConfidence": 0.45,
+      "geometry": {
+        "minAreaRatio": 0.001,
+        "maxAreaRatio": 0.25,
+        "minAspectRatio": 0.02,
+        "maxAspectRatio": 50,
+        "minElongation": 6,
+        "maxElongation": 50
+      }
+    },
+    {
+      "id": 3,
+      "prompt": "vernier caliper",
+      "minimumConfidence": 0.5,
+      "geometry": {
+        "minAreaRatio": 0.002,
+        "maxAreaRatio": 0.35,
+        "minAspectRatio": 0.35,
+        "maxAspectRatio": 8,
+        "maxElongation": 8
+      }
+    },
+    {
+      "id": 4,
+      "prompt": "stopwatch",
+      "minimumConfidence": 0.25,
+      "geometry": {
+        "minAreaRatio": 0.001,
+        "maxAreaRatio": 0.15,
+        "minAspectRatio": 0.35,
+        "maxAspectRatio": 2.2,
+        "maxElongation": 2.2
+      }
+    }
+  ]
+}

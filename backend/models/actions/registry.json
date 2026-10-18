@@ -1,0 +1,6 @@
+{
+  "mechanics": {
+    "name": "单摆周期测量",
+    "directory": "actions/mechanics"
+  }
+}
