@@ -180,14 +180,12 @@ class EmotionViT:
 
     def __init__(self):
         import cv2
-        import onnxruntime as ort
+        from inference_runtime import create_cpu_session
 
         model_path = MODEL_BASE / "emotion" / "vit_emotion_seven_int8.onnx"
         if not model_path.exists():
             raise FileNotFoundError(f"Seven-class emotion model not found: {model_path}")
-        self.sess = ort.InferenceSession(
-            str(model_path),
-            providers=["CPUExecutionProvider"])
+        self.sess = create_cpu_session(model_path)
         self.input_name = self.sess.get_inputs()[0].name
         self.output_name = self.sess.get_outputs()[0].name
         self.face_detector = None
@@ -278,10 +276,8 @@ class SafetyYOLO:
     CLASS_LABELS = {0: "防护手套", 1: "水杯/饮料瓶"}
 
     def __init__(self):
-        import onnxruntime as ort
-        self.sess = ort.InferenceSession(
-            str(MODEL_BASE / "danger" / "objects" / "detector.onnx"),
-            providers=["CPUExecutionProvider"])
+        from inference_runtime import create_cpu_session
+        self.sess = create_cpu_session(MODEL_BASE / "danger" / "objects" / "detector.onnx")
 
     def detect(self, frame_bgr):
         """返回 [{class, label, confidence, bbox}]"""
@@ -489,7 +485,6 @@ def get_face_features(frame_bgr):
 
 def get_face_crop(frame_bgr, pose_landmarks):
     """根据 Pose 关键点裁剪人脸区域"""
-    import cv2
     h, w = frame_bgr.shape[:2]
     nose = pose_landmarks[0]
     le, re = pose_landmarks[3], pose_landmarks[6]  # 左右眼外角

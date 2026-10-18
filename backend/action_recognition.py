@@ -13,17 +13,10 @@ import numpy as np
 
 from action_features import apply_feature_schema, geometry_passes, intersection_over_union, is_face_false_positive_hand
 from action_pipeline import evaluate_actions
+from inference_runtime import create_cpu_session
 
 MODEL_ROOT = Path(__file__).parent / "models"
 REGISTRY = MODEL_ROOT / "actions" / "registry.json"
-
-
-def _session_options(ort):
-    # Bound small-model inference threads so they do not starve MediaPipe.
-    options = ort.SessionOptions()
-    options.intra_op_num_threads = 2
-    options.inter_op_num_threads = 1
-    return options
 
 
 def capabilities():
@@ -60,9 +53,8 @@ def encode_landmarks(pose, hands, objects):
 
 class ObjectFeatures:
     def __init__(self, directory):
-        import onnxruntime as ort
         self.config = json.loads((directory / "detector-config.json").read_text(encoding="utf-8"))
-        self.session = ort.InferenceSession(str(directory / "detector.onnx"), sess_options=_session_options(ort), providers=["CPUExecutionProvider"])
+        self.session = create_cpu_session(directory / "detector.onnx")
         self.input_name = self.session.get_inputs()[0].name
 
     def encode(self, image):
@@ -119,7 +111,6 @@ class ActionRecognizer:
         self.session = None
 
     def load(self):
-        import onnxruntime as ort
         if not self.supported:
             raise ValueError("此实验没有配置语义动作模型")
         if self.session is not None:
@@ -135,7 +126,7 @@ class ActionRecognizer:
                 or len(set(self.config["actionIds"])) != len(self.config["actionIds"])
                 or any(label.startswith("实验步骤") for label in self.config["labels"])):
             raise ValueError("动作模型必须提供独立的语义动作标签")
-        session = ort.InferenceSession(str(model), sess_options=_session_options(ort), providers=["CPUExecutionProvider"])
+        session = create_cpu_session(model)
         expected = [1, 285, self.config["input"]["sequenceLength"]]
         if session.get_inputs()[0].shape != expected or session.get_outputs()[0].shape != [1, len(self.config["labels"])]:
             raise ValueError("动作模型输入输出与语义标签配置不匹配")
