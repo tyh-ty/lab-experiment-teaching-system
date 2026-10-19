@@ -226,7 +226,9 @@ def test_nonzero_decoder_pts_is_normalized_before_causal_sampling(
             pass
 
     monkeypatch.setattr(predictor.cv2, "VideoCapture", ShiftedCapture)
-    frames, metadata = predictor.sample_video(tmp_path / "shifted.avi", tmp_path / "frames")
+    frames, metadata = predictor.sample_video(
+        tmp_path / "shifted.avi", tmp_path / "frames"
+    )
     assert frames[0].time == frames[0].source_time == 0
-    assert metadata["source_start_pts_seconds"] == pytest.approx(.1)
+    assert metadata["source_start_pts_seconds"] == pytest.approx(0.1)
     assert all(frame.source_time <= frame.time + 1e-8 for frame in frames)
