@@ -71,7 +71,10 @@ def load_manifest(path: Path, root: Path) -> list[dict]:
         fps = float(entry.get("framesFps", 5))
         if not math.isfinite(fps) or fps <= 0:
             raise ValueError("framesFps must be positive and finite")
-        result.append({**entry, "path": directory, "framesFps": fps,
+        frame_directory = (directory / entry.get("framesDirectory", "frames_5fps")).resolve()
+        if not frame_directory.is_relative_to(directory):
+            raise ValueError("Frame directory must stay inside its dataset")
+        result.append({**entry, "path": directory, "frames_path": frame_directory, "framesFps": fps,
                        "segments": read_segments(annotations)})
     if {entry["split"] for entry in result} != {"train", "validation", "test"}:
         raise ValueError("Manifest needs train, validation and test sources")
@@ -90,7 +93,8 @@ def prepare_manifest(root: Path, output: Path) -> dict:
             raise ValueError(f"No original video source id: {directory}")
         entries.append({"id": Path(directory).name, "directory": directory,
                         "sourceId": source.group(), "split": item.get("role", "train"),
-                        "annotationSha256": item["annotationSha256"], "framesFps": 5})
+                        "annotationSha256": item["annotationSha256"], "framesFps": 5,
+                        "framesDirectory": "operation_frames_5fps" if Path(directory).name == "BV1Zo4y1d7qV" else "frames_5fps"})
     for item in benchmark["datasets"]:
         if item["roles"].get("model1") == "independent-test":
             entries.append({"id": item["id"], "directory": item["directory"],
@@ -124,7 +128,7 @@ def build_samples(manifest: list[dict], *, frames_per_clip: int = 3,
         if span < frames_per_clip - 1:
             raise ValueError("Window has too few distinct frames")
         frame_index = {int(path.stem.split("_")[-1]): path
-                       for path in (entry["path"] / "frames_5fps").glob("frame_*.jpg")}
+                       for path in entry["frames_path"].glob("frame_*.jpg")}
         if not frame_index:
             raise FileNotFoundError(f"No frame images: {entry['path']}")
         for segment in entry["segments"]:
