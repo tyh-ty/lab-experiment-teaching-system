@@ -112,6 +112,11 @@ def test_explicit_alternate_frame_directory(tmp_path):
     assert any("operation_frames_5fps" in sample["frames"][0] for sample in samples)
 
 
+def test_clips_have_enough_initial_history_for_12_frame_baseline(tmp_path):
+    samples = build_samples(load_manifest(make_data(tmp_path), tmp_path))
+    assert all(sample["end_s"] >= 1.1 for sample in samples)
+
+
 def test_cache_invalidates_when_image_or_protocol_changes(tmp_path):
     frame = tmp_path / "frame.jpg"
     frame.write_bytes(b"first")
