@@ -145,7 +145,7 @@ def test_comparison_uses_installed_schema_cpu_threads_and_exact_test_clips(tmp_p
         def run(self, names, feed):
             assert names == ["output"]
             np.testing.assert_array_equal(feed["input"][0, 0], np.arange(9, 21))
-            return [np.array([[0., 0., 1., 0., 0., 0.]], dtype=np.float32)]
+            return [np.array([[-1001., -1002., -1000., -1003., -1004., -1005.]], dtype=np.float32)]
 
     monkeypatch.setattr(compare, "load_dataset_features", fake_load)
     monkeypatch.setattr(compare.ort, "InferenceSession", FakeSession)
@@ -155,6 +155,8 @@ def test_comparison_uses_installed_schema_cpu_threads_and_exact_test_clips(tmp_p
     assert report["probe_metrics"]["accuracy"] == 1.
     assert report["matched_test_ids"] == ["test:10"]
     assert report["baseline_metrics"]["per_class"][1]["accuracy"] == 0.
+    assert report["predictions"][0]["baseline_confidence"] == pytest.approx(
+        1. / np.exp(np.array([-1., -2., 0., -3., -4., -5.])).sum())
 
 
 def test_model_hash_change_fails_before_inference(tmp_path):
