@@ -1,0 +1,9 @@
+# Install the hardware-appropriate PyTorch build separately; tested with
+# torch 2.11.0+cu128 and torchvision 0.26.0+cu128 on Windows/Python 3.11.
+transformers==4.53.3
+huggingface-hub==0.36.2
+safetensors==0.8.0
+numpy==2.4.6
+pillow==13.0.0
+opencv-python==5.0.0.93
+onnxruntime==1.28.0

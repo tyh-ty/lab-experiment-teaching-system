@@ -68,8 +68,7 @@ def read_segments(path: Path) -> list[dict]:
     if not segments:
         raise ValueError(f"No annotations in {path}")
     if any(
-        left["end_s"] > right["start_s"] + 1e-6
-        for left, right in pairwise(segments)
+        left["end_s"] > right["start_s"] + 1e-6 for left, right in pairwise(segments)
     ):
         raise ValueError(f"Overlapping annotations in {path}")
     return segments
