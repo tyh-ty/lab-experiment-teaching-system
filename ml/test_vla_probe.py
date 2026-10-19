@@ -152,8 +152,12 @@ def test_explicit_alternate_frame_directory(tmp_path):
 
 
 def test_clips_have_enough_initial_history_for_12_frame_baseline(tmp_path):
-    samples = build_samples(load_manifest(make_data(tmp_path), tmp_path))
+    manifest = load_manifest(make_data(tmp_path), tmp_path)
+    samples = build_samples(manifest)
     assert all(sample["end_s"] >= 1.1 for sample in samples)
+    for sample in samples:
+        segment_start = 0. if sample["label_id"] == 1 else 5.
+        assert sample["end_s"] - 1.1 >= segment_start - 1e-6
 
 
 def test_cache_invalidates_when_image_or_protocol_changes(tmp_path):
