@@ -9,8 +9,9 @@ import numpy as np
 import pytest
 import torch
 
-from vla_probe_data import build_samples, cache_signature, load_manifest, read_segments
+from vla_probe_data import build_samples, cache_signature, load_manifest, prepare_manifest, read_segments
 from vla_probe_model import TemporalHead, classification_metrics, fit_head, standardize
+from vla_probe_backbone import freeze_module, load_prefix_weights
 
 
 def make_data(tmp_path, *, overlap=False):
@@ -45,6 +46,31 @@ def test_annotation_change_is_rejected(tmp_path):
     (tmp_path / "train/action_segments.csv").write_text("changed", encoding="utf-8")
     with pytest.raises(ValueError, match="annotation.*hash"):
         load_manifest(path, tmp_path)
+
+
+def test_prepare_reads_chinese_utf8_manifest_and_preserves_roles(tmp_path):
+    fixture = make_data(tmp_path)
+    entries = json.loads(fixture.read_text())["datasets"]
+    benchmark_dir = tmp_path / "ml/benchmarks"
+    benchmark_dir.mkdir(parents=True)
+    # Source names must identify the original video; fixture frame folders are renamed too.
+    for entry in entries:
+        old = tmp_path / entry["directory"]
+        new = tmp_path / entry["sourceId"]
+        old.rename(new)
+        entry["directory"] = new.name
+    training = {"builtInDatasets": [entries[0]],
+                "extraDatasets": [{**entries[1], "role": "validation"}]}
+    benchmark = {"description": "中文实验", "datasets": [
+        {**entries[2], "roles": {"model1": "independent-test"}},
+        {**entries[0], "roles": {"model1": "seen-source-test"}}]}
+    (benchmark_dir / "simple-pendulum-model1-training-v3.json").write_text(
+        json.dumps(training, ensure_ascii=False), encoding="utf-8")
+    (benchmark_dir / "simple-pendulum-v1.json").write_text(
+        json.dumps(benchmark, ensure_ascii=False), encoding="utf-8")
+    output = tmp_path / "prepared.json"
+    prepare_manifest(tmp_path, output)
+    assert [entry["split"] for entry in load_manifest(output, tmp_path)] == ["train", "validation", "test"]
 
 
 def test_samples_never_cross_labels_or_annotation_gaps(tmp_path):
@@ -130,3 +156,26 @@ def test_training_rejects_nonfinite_features_or_missing_class():
         fit_head(broken, labels, x, labels, class_count=2, epochs=1)
     with pytest.raises(ValueError, match="class"):
         fit_head(x, np.zeros(4, dtype=int), x, labels, class_count=2, epochs=1)
+
+
+def test_backbone_is_eval_and_has_no_trainable_parameters():
+    backbone = torch.nn.Sequential(torch.nn.Linear(4, 4), torch.nn.Dropout(.5))
+    freeze_module(backbone)
+    assert not backbone.training
+    assert all(not parameter.requires_grad for parameter in backbone.parameters())
+    x = torch.ones(1, 4)
+    assert torch.equal(backbone(x), backbone(x))
+
+
+def test_vla_prefix_loading_is_strict_and_does_not_accept_missing_weights(tmp_path):
+    from safetensors.torch import save_file
+    module = torch.nn.Linear(2, 2)
+    prefix = "model.vlm_with_expert.vlm.model."
+    checkpoint = tmp_path / "weights.safetensors"
+    save_file({prefix + "weight": torch.ones(2, 2), prefix + "bias": torch.zeros(2),
+               "model.action_out_proj.weight": torch.ones(4, 4)}, str(checkpoint))
+    load_prefix_weights(module, checkpoint)
+    assert torch.equal(module.weight, torch.ones(2, 2))
+    save_file({prefix + "weight": torch.ones(2, 2)}, str(checkpoint))
+    with pytest.raises(RuntimeError, match="Missing key"):
+        load_prefix_weights(module, checkpoint)
