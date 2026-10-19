@@ -102,6 +102,16 @@ def test_missing_frame_fails_instead_of_shifting_sample_time(tmp_path):
         build_samples(manifest)
 
 
+def test_explicit_alternate_frame_directory(tmp_path):
+    path = make_data(tmp_path)
+    document = json.loads(path.read_text())
+    (tmp_path / "train/frames_5fps").rename(tmp_path / "train/operation_frames_5fps")
+    document["datasets"][0]["framesDirectory"] = "operation_frames_5fps"
+    path.write_text(json.dumps(document), encoding="utf-8")
+    samples = build_samples(load_manifest(path, tmp_path))
+    assert any("operation_frames_5fps" in sample["frames"][0] for sample in samples)
+
+
 def test_cache_invalidates_when_image_or_protocol_changes(tmp_path):
     frame = tmp_path / "frame.jpg"
     frame.write_bytes(b"first")
