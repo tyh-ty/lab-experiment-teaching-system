@@ -80,8 +80,8 @@ def load_manifest(path: Path, root: Path) -> list[dict]:
 
 def prepare_manifest(root: Path, output: Path) -> dict:
     """Reuse frozen source roles; never derive roles from a random frame split."""
-    training = json.loads((root / "ml/benchmarks/simple-pendulum-model1-training-v3.json").read_text())
-    benchmark = json.loads((root / "ml/benchmarks/simple-pendulum-v1.json").read_text())
+    training = json.loads((root / "ml/benchmarks/simple-pendulum-model1-training-v3.json").read_text(encoding="utf-8"))
+    benchmark = json.loads((root / "ml/benchmarks/simple-pendulum-v1.json").read_text(encoding="utf-8"))
     entries = []
     for item in training["builtInDatasets"] + training["extraDatasets"]:
         directory = item["directory"]
