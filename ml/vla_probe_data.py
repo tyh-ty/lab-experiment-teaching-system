@@ -213,7 +213,8 @@ def build_samples(
             # The installed baseline consumes 12 observed frames at 10 FPS.
             # Keep the comparison causal, without fabricated initial padding.
             first = max(
-                math.ceil(segment["start_s"] * fps - 1e-7) + span, math.ceil(1.1 * fps)
+                math.ceil(segment["start_s"] * fps - 1e-7) + span,
+                math.ceil((segment["start_s"] + 1.1) * fps - 1e-7),
             )
             last = math.ceil(segment["end_s"] * fps - 1e-7)
             for endpoint in range(first, last, max(1, round(stride_seconds * fps))):

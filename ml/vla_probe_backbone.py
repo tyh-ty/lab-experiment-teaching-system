@@ -37,9 +37,9 @@ def load_prefix_weights(module: nn.Module, path: Path) -> None:
     with safe_open(str(path), framework="pt", device="cpu") as handle:
         state = {
             key.removeprefix(prefix): handle.get_tensor(key)
-            for key in handle.keys()
+            for key in handle.keys()  # noqa: SIM118 -- safe_open is not a dict
             if key.startswith(prefix)
-        }  # noqa: SIM118 -- safe_open is not a dict
+        }
     # Strict loading prohibits an accidentally random/untrained backbone.
     module.load_state_dict(state, strict=True)
 
