@@ -8,64 +8,19 @@
 - **UI 组件**: shadcn/ui (基于 Radix UI)
 - **Styling**: Tailwind CSS 4
 
-## 项目概述
+## 项目概述与当前架构
 
-面向实验教学的具身感知-交互-评价系统 — AI 视频分析平台。支持化学、物理、生物实验操作的智能识别与评价，提供预录制视频分析和实时摄像头分析两种模式，自动识别关键动作，评估操作规范性与完整性，生成评分报告和改进建议。
+面向物理、化学、生物实验视频的分析 Demo。完整说明见项目根目录 `使用说明.md`，前端启动及接口见 `frontend/README.md`。以主目录实际代码为准，不将历史语义动作管线视为当前实现。
 
-## 目录结构
-
-```
-├── public/                 # 静态资源
-├── scripts/                # 构建与启动脚本
-├── src/
-│   ├── app/                # 页面路由与布局
-│   │   ├── page.tsx        # 首页（系统简介 + 三实验入口）
-│   │   ├── physics/        # 物理实验页面
-│   │   ├── chemistry/      # 化学实验页面
-│   │   ├── biology/        # 生物实验页面
-│   │   ├── api/
-│   │   │   ├── upload/route.ts   # 视频上传 API (本地 public/uploads)
-│   │   │   └── analyze/route.ts  # AI 分析 API (SSE 流式，转发 Flask 后端 :5001)
-│   │   ├── layout.tsx      # 根布局
-│   │   └── globals.css     # 全局样式 + 动画
-│   ├── components/
-│   │   ├── experiment-app.tsx         # 实验页面主框架（标签导航）
-│   │   ├── panels/
-│   │   │   ├── home-panel.tsx         # 实验首页面板
-│   │   │   ├── analysis-panel.tsx     # 实验分析面板（上传/摄像头/评估/报告）
-│   │   │   ├── manage-panel.tsx       # 实验管理面板（CRUD, localStorage）
-│   │   │   └── settings-panel.tsx     # 系统设置面板
-│   │   └── ui/              # Shadcn UI 组件库
-│   ├── hooks/              # 自定义 Hooks
-│   └── lib/
-│       ├── utils.ts        # 通用工具函数 (cn)
-│       └── experiment-config.ts  # 实验配置（学科/类型/步骤/颜色）
-├── DESIGN.md               # 设计规范文件
-├── next.config.ts          # Next.js 配置
-└── package.json            # 项目依赖管理
-```
-
-## API 接口
-
-### POST /api/upload
-- 功能：上传视频文件到本地 `public/uploads/`（上限 1GB）
-- 输入：`multipart/form-data`，字段 `video` (File)
-- 输出：`{ success, videoUrl, videoPath, fileName, fileSize }`
-
-### POST /api/analyze
-- 功能：SSE 流式视频分析，提交到 Flask 后端 `/api/analyze/action-steps` 并轮询进度；先识别动作，再聚合步骤、评分
-- 输入：`{ videoUrl | videoPath, typeId, keySteps?, customSteps?, analysisConfig? }`
-- 输出：SSE 事件流
-  - `status` — 进度更新 (progress, message)
-  - `result` — 结构化评估报告
-  - `error` — 错误信息
-  - `done` — 完成信号
-
-## 核心集成
-
-- **分析后端**: `../backend/backend_api.py`（Flask，端口 5001）— MediaPipe 姿态/手部 + YOLO 器材检测（23 类）+ 情绪/安全模型
-- **存储**: 上传视频存于 `public/uploads/`；自定义实验存于后端 SQLite `experiments.db`
-- **动作评分**: 规则与范围见 `../backend/ACTION_SCORING.md`。当前仅单摆有匹配的语义模型与评分草案；其他实验禁止回退为按预设顺序命名的通用信号评分。`null` 分数必须显示待复核，禁止补默认高分。
+- 页面在 src/app/，业务框架为 src/components/experiment-app.tsx，panels/ 包含分析、管理、模型管线、情绪图表、设置。
+- src/lib/experiment-config.ts 保存实验配置；system-settings.ts 负责设置归一化。
+- /api/upload 将视频写入 public/uploads；仍有旧 E: 复制逻辑和 videoPath 返回字段，但页面分析仅使用 videoUrl。
+- /api/analyze 带 typeId 的页面请求走 Flask /api/analyze/experiment，按所选实验生成步骤评分表，再轮询任务并以 SSE 返回。无 typeId 的历史请求保留旧语义关键帧接口。
+- 制作明矾、水螅酸影响、水螅麻醉、涡虫切割、色谱具有独立实验评分草案，可调用现有动作候选提供证据；动作不自动判为规范完成，逐步分数由教师确认。其他实验保留其真实步骤供人工复核；证据不足不填分、不自动扣分。具体约定见根目录 EXPERIMENT_EVALUATION.md。推理在 Python 后端运行，主链路不使用 S3、Coze LLM 或 FrameExtractorClient。
+- 实验管理调用后端 /api/experiments/custom，数据保存在 SQLite；浏览器 userId 不构成身份认证。
+- 分析任务通过 backend/analysis_tasks.py 写入 backend/output/analysis-tasks.sqlite3，完整结果保存到相邻 task-results/。重启时 pending/processing 标为 interrupted，前端发送 error SSE 并提示重试，不自动恢复执行。保留现有已删除的 task_store.py 和动作评分模块状态。
+- 人工评分单独保存在 analysis_task_reviews 表，revision 防止旧页面覆盖。浏览器记录最近任务并提供恢复入口；不要改写模型原始结果或把待复核转换为 0/默认高分。新步骤评价 UI 在 experiment-evaluation-view.tsx。
+- 完整系统从根目录 start-demo.cmd/启动系统.cmd 启动；frontend/start-system.cmd 只启动前端。
 
 ## 包管理规范
 

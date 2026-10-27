@@ -23,26 +23,40 @@ import uuid
 # ============================================================
 # 异步任务系统
 # ============================================================
-from task_store import TaskStore
+from analysis_tasks import AnalysisTaskStore
 
-# 任务状态持久化在 experiments.db（analysis_tasks 表），重启后可查询
-tasks = TaskStore(Path(__file__).parent / "experiments.db")
+task_store = AnalysisTaskStore(Path(__file__).resolve().parent / "output" / "analysis-tasks.sqlite3")
+task_store.interrupt_incomplete()
 
 app = Flask(__name__)
 CORS(app)
 
+from experiment_api import create_experiment_blueprint, run_protocol_analysis
+app.register_blueprint(create_experiment_blueprint(
+    task_store, Path(__file__).resolve().parents[1] / "frontend" / "public" / "uploads",
+    runner=lambda task_id, video, protocol: run_protocol_analysis(
+        task_store, task_id, video, protocol, auxiliary_analyzer=run_emotion_safety_analysis)))
+
 # ============================================================
 # 模型加载
 # ============================================================
-MODEL_DIR = Path(__file__).parent / "models"
-PROJECT_DIR = Path(__file__).parent
+MODEL_DIR = Path(r"E:\skeleton_models")
+PROJECT_DIR = Path(r"E:\课题组（具身智能）\物理实验骨架")
+# 便携模式：绝对路径不存在时回退到本文件所在目录（打包分发用）
+_BASE = Path(__file__).resolve().parent
+if not MODEL_DIR.exists():
+    MODEL_DIR = _BASE / "models" / "skeleton_models"
+if not PROJECT_DIR.exists():
+    PROJECT_DIR = _BASE
+# 器材模型：原工作站放在项目目录，便携包放在 backend/models/
+WEIGHTS_DIR = PROJECT_DIR if (PROJECT_DIR / "lab_detector_v5.pt").exists() else _BASE / "models"
 
 print("Loading models...")
 
 # MediaPipe Pose + Hands
 from mediapipe.tasks.python import vision as mp_vision
 from mediapipe.tasks.python import BaseOptions
-from mediapipe import Image as MPImage, ImageFormat as MPImageFormat
+from mediapipe.tasks.python.vision.core.image import Image as MPImage, ImageFormat as MPImageFormat
 from mediapipe.tasks.python.vision.core.vision_task_running_mode import VisionTaskRunningMode
 
 pose_opt = mp_vision.PoseLandmarkerOptions(
@@ -57,22 +71,43 @@ hand_opt = mp_vision.HandLandmarkerOptions(
     min_hand_detection_confidence=0.5, min_hand_presence_confidence=0.5, min_tracking_confidence=0.5)
 hand_lm = mp_vision.HandLandmarker.create_from_options(hand_opt)
 
-# YOLO Lab Detector（23类：物理+化学+生物器材）
+# 器材检测模型：23类主模型（展示）+ 物理专用模型（打分专用，物理器材精度更高）
 from ultralytics import YOLO
-lab_model = PROJECT_DIR / "lab_detector_v4.pt"
-physics_model = PROJECT_DIR / "physics_detector_v3.pt"
+# 主模型优先用微调后的 v5（透明化学器材大幅提升），无 v5 时回退 v4
+lab_model = WEIGHTS_DIR / "lab_detector_v5.pt"
+if not lab_model.exists():
+    lab_model = WEIGHTS_DIR / "lab_detector_v4.pt"
+physics_model = WEIGHTS_DIR / "physics_detector_v3.pt"
+obj_model = None
+physics_obj_model = None
+if physics_model.exists():
+    physics_obj_model = YOLO(str(physics_model))
+    print("  Physics detector v3 loaded (12 classes, scoring dedicated)")
 if lab_model.exists():
     obj_model = YOLO(str(lab_model))
-    print(f"  Lab detector v4 loaded ({len(obj_model.names)} classes: physics+chemistry+biology)")
-elif physics_model.exists():
-    obj_model = YOLO(str(physics_model))
-    print(f"  Physics detector v3 loaded (fallback)")
-else:
-    obj_model = YOLO(str(PROJECT_DIR / "yolov8s.pt"))
+    print(f"  Lab detector loaded (23 classes: physics+chemistry+biology): {lab_model.name}")
+if obj_model is None and physics_obj_model is not None:
+    obj_model = physics_obj_model
+if obj_model is None:
+    obj_model = YOLO(str(WEIGHTS_DIR / "yolov8s.pt"))
     print(f"  Using generic YOLO (no lab model found)")
 
+# 化学器材补充模型（烧杯 beaker + 滴定管 burette，与主模型并行）
+chem_model = None
+chem_model_path = WEIGHTS_DIR / "chem_detector.pt"
+if chem_model_path.exists():
+    chem_model = YOLO(str(chem_model_path))
+    print("  Chem detector loaded (beaker + burette)")
+
+# 化学+生物器材补充模型（10类：漏斗类/容量瓶/蒸发皿/研钵/载玻片/解剖剪等）
+chem_bio_model = None
+chem_bio_path = WEIGHTS_DIR / "chem_bio_detector.pt"
+if chem_bio_path.exists():
+    chem_bio_model = YOLO(str(chem_bio_path))
+    print("  Chem+Bio detector loaded (10 classes)")
+
 # General YOLO for daily objects
-obj_general = YOLO(str(PROJECT_DIR / "yolov8s.pt"))
+obj_general = YOLO(str(WEIGHTS_DIR / "yolov8s.pt"))
 
 print("All models loaded!")
 
@@ -162,6 +197,44 @@ def process_frame(frame_bgr, frame_idx, fps):
     except:
         pass
 
+    # Objects (chem detector: beaker + burette)
+    if chem_model is not None:
+        try:
+            yr = chem_model(frame_bgr, conf=0.4, verbose=False)
+            for r in yr:
+                if r.boxes is None: continue
+                for box in r.boxes:
+                    cls_id = int(box.cls[0])
+                    conf = float(box.conf[0])
+                    x1, y1, x2, y2 = box.xyxy[0].tolist()
+                    name = chem_model.names.get(cls_id, str(cls_id))
+                    result["objects"].append({
+                        "class": name, "confidence": round(conf, 3),
+                        "bbox": [round(x1, 1), round(y1, 1), round(x2, 1), round(y2, 1)],
+                        "source": "chem",
+                    })
+        except:
+            pass
+
+    # Objects (chem+bio detector: 10 classes)
+    if chem_bio_model is not None:
+        try:
+            yr = chem_bio_model(frame_bgr, conf=0.4, verbose=False)
+            for r in yr:
+                if r.boxes is None: continue
+                for box in r.boxes:
+                    cls_id = int(box.cls[0])
+                    conf = float(box.conf[0])
+                    x1, y1, x2, y2 = box.xyxy[0].tolist()
+                    name = chem_bio_model.names.get(cls_id, str(cls_id))
+                    result["objects"].append({
+                        "class": name, "confidence": round(conf, 3),
+                        "bbox": [round(x1, 1), round(y1, 1), round(x2, 1), round(y2, 1)],
+                        "source": "chem_bio",
+                    })
+        except:
+            pass
+
     # Objects (daily)
     try:
         yr2 = obj_general(frame_bgr, conf=0.3, verbose=False)
@@ -228,7 +301,7 @@ def analyze_async():
     step = max(1, int(request.args.get("step", 5)))
     task_id = uuid.uuid4().hex[:12]
 
-    tasks.create(task_id, video_path=video_path)
+    task_store.create(task_id, message='任务已提交，等待处理...', video_path=video_path)
 
     # 启动后台线程处理
     thread = threading.Thread(target=_run_analysis_task, args=(task_id, video_path, step), daemon=True)
@@ -240,7 +313,7 @@ def analyze_async():
 @app.route('/api/analyze/async/<task_id>', methods=['GET'])
 def analyze_task_status(task_id):
     """查询异步任务状态 / 结果"""
-    task = tasks.get(task_id)
+    task = task_store.get(task_id)
     if not task:
         return jsonify({"error": "Task not found"}), 404
     return jsonify({
@@ -255,10 +328,9 @@ def analyze_task_status(task_id):
 def _run_analysis_task(task_id, video_path, step):
     """后台线程：逐帧检测视频"""
     try:
-        tasks.update(
-            task_id,
-            status="processing",
-            message="模型已加载，开始检测...",
+        task_store.update(task_id,
+            status='processing',
+            message='模型已加载，开始检测...',
         )
 
         cap = cv2.VideoCapture(video_path)
@@ -294,10 +366,9 @@ def _run_analysis_task(task_id, video_path, step):
 
             # 每 30 帧更新一次进度
             if processed % 30 == 0:
-                tasks.update(
-                    task_id,
+                task_store.update(task_id,
                     progress=progress,
-                    message=f"已检测 {processed}/{total_to_process} 帧，发现 {len(action_frames)} 个动作",
+                    message=f'已检测 {processed}/{total_to_process} 帧，发现 {len(action_frames)} 个动作',
                 )
 
             frame_idx += 1
@@ -316,19 +387,17 @@ def _run_analysis_task(task_id, video_path, step):
             "step": step,
         }
 
-        tasks.update(
-            task_id,
-            status="completed",
+        task_store.update(task_id,
+            status='completed',
             progress=100,
-            message=f"检测完成！{processed} 帧，发现 {len(merged_actions)} 个动作",
+            message=f'检测完成！{processed} 帧，发现 {len(merged_actions)} 个动作',
             result=result,
         )
 
     except Exception as e:
         traceback.print_exc()
-        tasks.update(
-            task_id,
-            status="error",
+        task_store.update(task_id,
+            status='error',
             message=str(e),
         )
 
@@ -366,7 +435,7 @@ def _merge_actions(action_frames, fps, gap_threshold=2.0):
 # 语义关键帧 API
 # ============================================================
 
-@app.route('/api/analyze/legacy-semantic-keyframes', methods=['POST'])
+@app.route('/api/analyze/semantic-keyframes', methods=['POST'])
 def semantic_keyframes():
     """提交语义关键帧分析（异步），返回 taskId
     body: {
@@ -402,7 +471,7 @@ def semantic_keyframes():
             return jsonify({"error": "至少需要2个步骤"}), 400
 
     task_id = uuid.uuid4().hex[:12]
-    tasks.create(task_id, message="语义关键帧检测已提交", video_path=video_path)
+    task_store.create(task_id, message='语义关键帧检测已提交')
 
     if experiment == "custom":
         thread = threading.Thread(target=_run_generic_analysis,
@@ -503,10 +572,9 @@ def _parallelogram_transition(state, moving, hands, dyna_count, pencil_seen):
 def _run_semantic_keyframes(task_id, video_path, experiment="spring"):
     """后台线程：语义关键帧检测"""
     try:
-        tasks.update(
-            task_id,
-            status="processing",
-            message="加载模型，开始语义分析...",
+        task_store.update(task_id,
+            status='processing',
+            message='加载模型，开始语义分析...',
         )
 
         import cv2, numpy as np, time
@@ -520,7 +588,9 @@ def _run_semantic_keyframes(task_id, video_path, experiment="spring"):
         # 自适应抽帧：长视频最多处理 ~600 帧
         skip = max(5, total_frames // 600)
         total_steps = total_frames // skip
-        tasks.update(task_id, message=f"视频 {total_frames} 帧，抽帧间隔 {skip}")
+        task_store.update(task_id,
+            message=f'视频 {total_frames} 帧，抽帧间隔 {skip}',
+        )
 
         # 光流检测
         prev_gray = None
@@ -542,6 +612,8 @@ def _run_semantic_keyframes(task_id, video_path, experiment="spring"):
         stable_frames_short = 0  # 稳定帧数过短的计数
         last_stable_time = 0
         dyna_positions = []  # 测力计位置历史（估夹角用）
+        state_objects = {}   # 各状态期间检测到的器材（弹簧实验器材分判定用）
+        cur_obj_state = None
 
         while True:
             ret, frame = cap.read()
@@ -581,19 +653,48 @@ def _run_semantic_keyframes(task_id, video_path, experiment="spring"):
                 prev_pts = np.array(pts, dtype=np.float32).reshape(-1,1,2)
             prev_gray = gray
 
-            # 物体检测（平行四边形实验需要数测力计）
+            # 物体检测（状态机打分：平行四边形数测力计，弹簧实验器材匹配）
             # 每 3 帧跑一次 YOLO + 小图推理，提速
+            # 打分用物理专用模型（physics_detector_v3），无专用模型时回退主模型
             objs = []
-            if experiment == "parallelogram" and processed % 3 == 0:
+            if experiment in ("parallelogram", "spring") and processed % 3 == 0:
                 try:
                     small = cv2.resize(frame, (480, int(480 * h / w)))
-                    yr = obj_model(small, conf=0.4, verbose=False, imgsz=416)
+                    det_model = physics_obj_model if physics_obj_model is not None else obj_model
+                    yr = det_model(small, conf=0.4, verbose=False, imgsz=416)
                     for r in yr:
                         if r.boxes is None: continue
                         for box in r.boxes:
                             conf = float(box.conf[0])
                             if conf > 0.4:
-                                objs.append(obj_model.names.get(int(box.cls[0]), ""))
+                                objs.append(det_model.names.get(int(box.cls[0]), ""))
+                    # 23类主模型也参与打分：只追加非物理类（物理类由专用模型负责，避免测力计重复计数）
+                    if obj_model is not None and obj_model is not det_model:
+                        physics_names = set(det_model.names.values())
+                        yr_lab = obj_model(small, conf=0.4, verbose=False, imgsz=416)
+                        for r in yr_lab:
+                            if r.boxes is None: continue
+                            for box in r.boxes:
+                                if float(box.conf[0]) > 0.4:
+                                    nm = obj_model.names.get(int(box.cls[0]), "")
+                                    if nm not in physics_names:
+                                        objs.append(nm)
+                    if chem_model is not None:
+                        yr2 = chem_model(small, conf=0.4, verbose=False, imgsz=416)
+                        for r in yr2:
+                            if r.boxes is None: continue
+                            for box in r.boxes:
+                                conf = float(box.conf[0])
+                                if conf > 0.4:
+                                    objs.append(chem_model.names.get(int(box.cls[0]), ""))
+                    if chem_bio_model is not None:
+                        yr3 = chem_bio_model(small, conf=0.4, verbose=False, imgsz=416)
+                        for r in yr3:
+                            if r.boxes is None: continue
+                            for box in r.boxes:
+                                conf = float(box.conf[0])
+                                if conf > 0.4:
+                                    objs.append(chem_bio_model.names.get(int(box.cls[0]), ""))
                 except:
                     pass
             # 直接检测 dynamometer 类（v3 模型已训练）
@@ -604,7 +705,7 @@ def _run_semantic_keyframes(task_id, video_path, experiment="spring"):
             has_hands = False
             if experiment == "parallelogram" and processed % 3 == 0:
                 try:
-                    from mediapipe import Image as MI2, ImageFormat as MIF2
+                    from mediapipe.tasks.python.vision.core.image import Image as MI2, ImageFormat as MIF2
                     mp_img2 = MI2(image_format=MIF2.SRGB, data=cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
                     hr2 = hand_lm.detect(mp_img2)
                     has_hands = bool(hr2.hand_landmarks)
@@ -630,6 +731,15 @@ def _run_semantic_keyframes(task_id, video_path, experiment="spring"):
                 elif state == "S4_STABLE":
                     if is_moving: state = "S3_LOADING"
                 labels = SPRING_EXPERIMENT["labels"]
+
+            # 器材记录：按状态累积检测到的器材（供弹簧实验器材分判定）
+            if state != cur_obj_state:
+                cur_obj_state = state
+                state_objects.setdefault(state, [])
+            if cur_obj_state:
+                for o in objs:
+                    if o not in state_objects[cur_obj_state]:
+                        state_objects[cur_obj_state].append(o)
 
             # 平行四边形：失误检测
             if experiment == "parallelogram":
@@ -671,10 +781,9 @@ def _run_semantic_keyframes(task_id, video_path, experiment="spring"):
                 keyframes.append({"index": len(keyframes)+1, "time": ts, "state": state, "label": label})
 
             if processed % 60 == 0:
-                tasks.update(
-                    task_id,
-                    progress=int(processed/total_steps*95),
-                    message=f"语义分析: {processed}/{total_steps} 帧, {len(keyframes)} 个关键帧",
+                task_store.update(task_id,
+                    progress=int(processed / total_steps * 95),
+                    message=f'语义分析: {processed}/{total_steps} 帧, {len(keyframes)} 个关键帧',
                 )
 
             frame_idx += 1
@@ -705,18 +814,13 @@ def _run_semantic_keyframes(task_id, video_path, experiment="spring"):
             state_order = ["S1_ZEROING", "S2_EQUILIBRIUM", "S3_LOADING", "S4_STABLE"]
             loop_allowed = ("S3_LOADING", "S4_STABLE")
 
-        # 收集每个状态的时长及起止时间
+        # 收集每个状态的时长
         state_durations = {}
-        state_spans = {}
         for i, kf in enumerate(keyframes):
             start = kf["time"]
             end = keyframes[i+1]["time"] if i+1 < len(keyframes) else total_frames / fps
             st = kf["state"]
             state_durations[st] = state_durations.get(st, 0) + (end - start)
-            if st not in state_spans:
-                state_spans[st] = {"start": start, "end": end}
-            else:
-                state_spans[st]["end"] = max(state_spans[st]["end"], end)
 
         # 检查状态顺序是否正确
         seen_states = [kf["state"] for kf in keyframes]
@@ -731,6 +835,14 @@ def _run_semantic_keyframes(task_id, video_path, experiment="spring"):
             cycle_count = sum(1 for s in seen_states if s == "S2_DUAL_PULL")
         else:
             cycle_count = sum(1 for s in seen_states if s == "S4_STABLE")
+
+        # 弹簧实验各步骤的预期器材（器材分判定，与通用分析器 +10/-8 规则一致）
+        spring_step_objects = {
+            "S1_ZEROING": ["dynamometer", "ruler"],
+            "S2_EQUILIBRIUM": ["weight"],
+            "S3_LOADING": ["weight"],
+            "S4_STABLE": ["dynamometer", "ruler", "weight"],
+        }
 
         # 各步骤评分
         steps_scored = []
@@ -766,11 +878,24 @@ def _run_semantic_keyframes(task_id, video_path, experiment="spring"):
                     comment += f"，完成{cycle_count}轮实验"
                 status = "correct" if score >= 90 else ("warning" if score >= 70 else "error")
 
+            # 器材分：弹簧实验按步骤预期器材（专用+主+化学+化生四模型联合检测）
+            if experiment == "spring" and st in seen_states:
+                expected = spring_step_objects.get(st, [])
+                if expected:
+                    seen_obj = state_objects.get(st, [])
+                    hit = next((o for o in expected if o in seen_obj), None)
+                    if hit:
+                        score += 10
+                        comment += f"，器材分 +10（检测到{hit}）"
+                    else:
+                        score -= 8
+                        comment += "，器材分 -8（未检测到预期器材）"
+                status = "correct" if score >= 90 else ("warning" if score >= 70 else "error")
+
             # 时长合理不算问题；时长偏长/偏短才是问题
             issue = None
             if "时长偏" in comment:
                 issue = comment.replace("，顺序正确", "")
-            span = state_spans.get(st, {"start": 0, "end": 0})
             steps_scored.append({
                 "state": st,
                 "name": sdef["name"],
@@ -779,9 +904,22 @@ def _run_semantic_keyframes(task_id, video_path, experiment="spring"):
                 "status": status,
                 "comment": comment,
                 "issue": issue,
-                "start": round(span["start"], 1),
-                "end": round(span["end"], 1),
             })
+
+        # 从关键帧时间序列为每个步骤补 start/end（供情感曲线步骤对齐）
+        for s in steps_scored:
+            st = s.get("state")
+            state_times = [kf["time"] for kf in keyframes if kf["state"] == st]
+            if state_times:
+                first_t = min(state_times)
+                # end = 下一个状态变化的时间或视频结束
+                next_t = None
+                for kf in keyframes:
+                    if kf["time"] > first_t and kf["state"] != st:
+                        next_t = kf["time"]
+                        break
+                s["start"] = round(first_t, 1)
+                s["end"] = round(next_t if next_t else total_frames / fps, 1)
 
         # 总体评分 = 加权平均
         total_score = sum(s["score"] for s in steps_scored) / len(steps_scored)
@@ -854,7 +992,9 @@ def _run_semantic_keyframes(task_id, video_path, experiment="spring"):
             result["actionSequence"] = [kf["state"] for kf in keyframes]
 
         # 情感识别 + 实验室安全检测
-        tasks.update(task_id, message="情感识别与安全检测中...")
+        task_store.update(task_id,
+            message='情感识别与安全检测中...',
+        )
         try:
             emotion_safety = run_emotion_safety_analysis(video_path, steps=steps_scored)
             result["emotionAnalysis"] = emotion_safety["emotionAnalysis"]
@@ -862,18 +1002,16 @@ def _run_semantic_keyframes(task_id, video_path, experiment="spring"):
         except Exception as e:
             print("emotion_safety failed:", e)
 
-        tasks.update(
-            task_id,
-            status="completed",
+        task_store.update(task_id,
+            status='completed',
             progress=100,
-            message=f"完成！{len(keyframes)} 个关键帧，总体评分 {total_score:.0f}",
+            message=f'完成！{len(keyframes)} 个关键帧，总体评分 {total_score:.0f}',
             result=result,
         )
     except Exception as e:
         traceback.print_exc()
-        tasks.update(
-            task_id,
-            status="error",
+        task_store.update(task_id,
+            status='error',
             message=str(e),
         )
 
@@ -1051,18 +1189,18 @@ ACTION_OBJECT_HINTS = {
     # 物理
     "pull":     ["dynamometer"],                       # 拉压施力：弹簧测力计
     "weigh":    ["balance", "electronic_balance", "weight"],
-    "record":   ["ruler", "caliper", "micrometer", "stopwatch"],
+    "record":   ["ruler", "caliper", "micrometer", "stopwatch", "thermometer"],
     # 化学
     "drip":     ["dropper", "burette", "pipette"],    # 滴定/滴加：滴管/滴定管
-    "pour":     ["beaker", "conical_flask", "graduated_cylinder"],
+    "pour":     ["beaker", "conical_flask", "graduated_cylinder", "volumetric_flask"],
     "heat":     ["alcohol_lamp"],                      # 加热：酒精灯
     "stir":     ["glass_rod", "beaker"],
     "filter":   ["funnel", "beaker", "test_tube"],
-    "mix":      ["test_tube", "beaker", "conical_flask"],
+    "mix":      ["test_tube", "beaker", "conical_flask", "test_tube_rack"],
     # 生物
-    "grind":    ["tweezers", "petri_dish"],
-    "cut":      ["glass_slide", "coverslip", "microscope"],
-    "mount":    ["microscope", "glass_slide"],
+    "grind":    ["mortar", "tweezers", "petri_dish", "evaporating_dish"],
+    "cut":      ["glass_slide", "coverslip", "microscope", "dissecting_scissors", "scalpel"],
+    "mount":    ["microscope", "glass_slide", "magnifier", "inoculation_loop"],
 }
 
 # 对象命中加分 / 缺失扣分
@@ -1299,6 +1437,8 @@ def run_emotion_safety_analysis(video_path, steps=None, max_samples=60):
     behavior_windows = []   # [{time, behavior, label, confidence}]
 
     pose_window = []  # 行为时序窗口（最多12帧）
+    previous_emotion_probs = None
+    previous_emotion_ts = None
 
     for fidx in sample_indices:
         cap.set(cv2.CAP_PROP_POS_FRAMES, fidx)
@@ -1310,36 +1450,62 @@ def run_emotion_safety_analysis(video_path, steps=None, max_samples=60):
         secs = int(ts % 60)
         formatted_time = f"{mins:02d}:{secs:02d}"
 
-        # 匹配对应实验步骤
+        # 匹配对应实验步骤（区间匹配 + 最近步骤回退）
         current_step_name = None
         current_step_idx = None
         if steps:
+            # 1. 区间匹配
             for idx, s in enumerate(steps, 1):
                 s_start = s.get("start")
                 s_end = s.get("end")
-                if s_start is not None and s_end is not None:
-                    if s_start <= ts <= s_end:
-                        current_step_name = s.get("name", f"步骤 {idx}")
-                        current_step_idx = idx
-                        break
+                if s_start is not None and s_end is not None and s_start <= ts <= s_end:
+                    current_step_name = s.get("name", f"步骤 {idx}")
+                    current_step_idx = idx
+                    break
+            # 2. 回退：落在区间外时取时间最近的步骤
+            if current_step_name is None:
+                best_idx, best_dist = None, float("inf")
+                for idx, s in enumerate(steps, 1):
+                    s_start = s.get("start")
+                    s_end = s.get("end")
+                    if s_start is None and s_end is None:
+                        continue
+                    if s_start is not None and s_end is not None:
+                        mid = (s_start + s_end) / 2
+                    elif s_start is not None:
+                        mid = s_start
+                    else:
+                        mid = s_end
+                    d = abs(ts - mid)
+                    if d < best_dist:
+                        best_dist, best_idx = d, idx
+                if best_idx is not None:
+                    current_step_name = steps[best_idx - 1].get("name", f"步骤 {best_idx}")
+                    current_step_idx = best_idx
 
         # Pose
-        from mediapipe import Image as EI, ImageFormat as EIF
+        from mediapipe.tasks.python.vision.core.image import Image as EI, ImageFormat as EIF
         mp_img = EI(image_format=EIF.SRGB, data=cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
         pr = pose_lm.detect(mp_img)
         pose_lms = pr.pose_landmarks[0] if pr.pose_landmarks else None
 
-        # 情感（与 C 盘七类系统一致：YuNet 方形人脸 + 灰度 ViT）
+        # 情感（ViT + MediaPipe 面部动作校正 + 连续帧平滑）
         try:
-            emotion_result = es._emotion_model.predict_frame(frame)
-            # YuNet 未检测到人脸时，保留原有 Pose 裁剪作为兼容回退；分类模型和
-            # 灰度预处理仍然使用 C 盘七类版本。
-            if emotion_result is None and pose_lms is not None:
-                face = es.get_face_crop(frame, pose_lms)
-                if face is not None:
-                    emotion_result = es._emotion_model.predict(face)
-            if emotion_result is not None:
-                kind, label, conf, probs = emotion_result
+            face, blendshapes = es.get_face_features(frame)
+            if face is None:
+                # YuNet 人脸检测（1.45倍扩展）→ Pose 关键点回退
+                face = es._emotion_model.detect_face(frame, pose_lms)
+            if face is not None:
+                _, _, _, vit_probs = es._emotion_model.predict(face)
+                time_delta = None if previous_emotion_ts is None else ts - previous_emotion_ts
+                kind, label, conf, probs, signals = es.refine_emotion_prediction(
+                    vit_probs,
+                    blendshapes=blendshapes,
+                    previous_probabilities=previous_emotion_probs,
+                    time_delta=time_delta,
+                )
+                previous_emotion_probs = probs
+                previous_emotion_ts = ts
                 emotion_timeline.append({
                     "time": ts,
                     "formattedTime": formatted_time,
@@ -1347,8 +1513,9 @@ def run_emotion_safety_analysis(video_path, steps=None, max_samples=60):
                     "label": label,
                     "confidence": conf,
                     "probabilities": probs,
+                    "signals": signals,
                     "stepIndex": current_step_idx,
-                    "stepName": current_step_name or ("实验操作中" if steps else "实验阶段")
+                    "stepName": current_step_name or (f"步骤 {current_step_idx}" if current_step_idx else "实验阶段")
                 })
         except Exception as e:
             print("emotion frame failed:", e)
@@ -1391,7 +1558,9 @@ def run_emotion_safety_analysis(video_path, steps=None, max_samples=60):
 
     # ============ 聚合 ============
     emotion_labels = {
-        **es.MODEL_EMOTION_LABELS,
+        "anger": "愤怒", "disgust": "厌恶", "fear": "恐惧",
+        "happiness": "开心", "neutral": "中性",
+        "sadness": "悲伤", "surprise": "惊讶",
         "uncertain": "不确定",
     }
 
@@ -1424,13 +1593,17 @@ def run_emotion_safety_analysis(video_path, steps=None, max_samples=60):
             ]
             if step_pts:
                 pt_counts = {}
-                sum_probabilities = {key: 0.0 for key in es.MODEL_EMOTION_KEYS}
+                sum_neutral = 0.0
+                sum_negative = 0.0   # 愤怒+恐惧+悲伤+厌恶
+                sum_happy = 0.0
                 for pt in step_pts:
                     em = pt["emotion"]
                     pt_counts[em] = pt_counts.get(em, 0) + 1
                     pr = pt.get("probabilities", {})
-                    for key in es.MODEL_EMOTION_KEYS:
-                        sum_probabilities[key] += float(pr.get(key, 0.0))
+                    sum_neutral += pr.get("neutral", 0.0)
+                    sum_negative += (pr.get("anger", 0.0) + pr.get("fear", 0.0)
+                                     + pr.get("sadness", 0.0) + pr.get("disgust", 0.0))
+                    sum_happy += pr.get("happiness", 0.0)
                 confident_step_counts = {
                     kind: count for kind, count in pt_counts.items()
                     if kind != "uncertain"
@@ -1440,28 +1613,23 @@ def run_emotion_safety_analysis(video_path, steps=None, max_samples=60):
                     if confident_step_counts else "uncertain"
                 )
                 n = len(step_pts)
-                avg_probabilities = {
-                    key: round(value / n, 4)
-                    for key, value in sum_probabilities.items()
-                }
-                negative_probability = sum(
-                    avg_probabilities[key]
-                    for key in ("anger", "disgust", "fear", "sadness")
-                )
+                avg_neutral = round(sum_neutral / n, 2)
+                avg_negative = round(sum_negative / n, 2)
+                avg_happy = round(sum_happy / n, 2)
 
                 if dom_kind == "uncertain":
                     diag = "该步骤的可见面部动作证据不足，暂不判断具体表情。"
-                elif negative_probability >= 0.45:
-                    diag = f"在此步骤中负向可见表情较多（合计均值 {int(negative_probability*100)}%），建议结合视频人工复核。"
-                elif avg_probabilities["happiness"] >= 0.25:
-                    diag = f"在此步骤中开心表情较多（均值 {int(avg_probabilities['happiness']*100)}%），状态相对轻松。"
-                elif avg_probabilities["neutral"] >= 0.60:
-                    diag = f"在此步骤中中性表情占比较高（均值 {int(avg_probabilities['neutral']*100)}%），面部状态较稳定。"
+                elif avg_negative >= 0.35:
+                    diag = f"在此步骤中出现较多紧张或负向表情（负向均值 {int(avg_negative*100)}%），可能在操作微调或读数环节存在困难。"
+                elif avg_happy >= 0.25:
+                    diag = f"在此步骤中表现积极轻松（开心均值 {int(avg_happy*100)}%），操作较为熟练顺利。"
+                elif avg_neutral >= 0.60:
+                    diag = f"专注度很高（中性/专注均值 {int(avg_neutral*100)}%），操作沉稳有序。"
                 else:
                     diag = f"整体表情以{emotion_labels.get(dom_kind, dom_kind)}为主，状态平稳。"
             else:
                 dom_kind = "uncertain"
-                avg_probabilities = {key: 0.0 for key in es.MODEL_EMOTION_KEYS}
+                avg_neutral, avg_negative, avg_happy = 0.0, 0.0, 0.0
                 diag = "该步骤时段内人脸未完整入镜或时间较短，无法可靠判断表情。"
 
             step_summaries.append({
@@ -1472,7 +1640,9 @@ def run_emotion_safety_analysis(video_path, steps=None, max_samples=60):
                 "sampleCount": len(step_pts),
                 "dominant": dom_kind,
                 "dominantLabel": emotion_labels.get(dom_kind, dom_kind),
-                "averageProbabilities": avg_probabilities,
+                "avgCalm": avg_neutral,
+                "avgTense": avg_negative,
+                "avgHappy": avg_happy,
                 "diagnostic": diag,
             })
 
@@ -1494,8 +1664,7 @@ def run_emotion_safety_analysis(video_path, steps=None, max_samples=60):
             "distribution": {emotion_labels.get(k, k): v for k, v in emotion_counts.items()},
             "timeline": emotion_timeline,  # 完整时序折线数据，不截断
             "stepSummary": step_summaries,
-            "emotionClasses": list(es.MODEL_EMOTION_KEYS),
-            "note": "模型与 C 盘七类面部表情系统一致；结果仅表示可见面部表情模式，不代表真实心理状态",
+            "note": "结果仅表示视频中的可见面部动作候选，不代表真实心理状态；证据不足时输出不确定",
         },
         "safetyAnalysis": {
             "gloveDetection": {
@@ -1526,10 +1695,9 @@ def _run_generic_analysis(task_id, video_path, custom_steps, analysis_config=Non
     analysis_config: {durationMin, durationMax, durationScale, handStrictness}
     """
     try:
-        tasks.update(
-            task_id,
-            status="processing",
-            message="加载模型，开始通用分析...",
+        task_store.update(task_id,
+            status='processing',
+            message='加载模型，开始通用分析...',
         )
 
         cap = cv2.VideoCapture(video_path)
@@ -1542,7 +1710,9 @@ def _run_generic_analysis(task_id, video_path, custom_steps, analysis_config=Non
         skip = max(5, total_frames // MAX_PROCESS_FRAMES)
         total_steps = total_frames // skip
 
-        tasks.update(task_id, message=f"视频 {total_frames} 帧，抽帧间隔 {skip}，预计处理 {total_steps} 帧")
+        task_store.update(task_id,
+            message=f'视频 {total_frames} 帧，抽帧间隔 {skip}，预计处理 {total_steps} 帧',
+        )
 
         # 光流
         prev_gray, prev_pts = None, None
@@ -1593,7 +1763,7 @@ def _run_generic_analysis(task_id, video_path, custom_steps, analysis_config=Non
             objs = []
             if processed % 4 == 0:
                 try:
-                    from mediapipe import Image as GI, ImageFormat as GIF
+                    from mediapipe.tasks.python.vision.core.image import Image as GI, ImageFormat as GIF
                     mp_img = GI(image_format=GIF.SRGB, data=cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
                     hr = hand_lm.detect(mp_img)
                     has_hands = bool(hr.hand_landmarks)
@@ -1601,12 +1771,33 @@ def _run_generic_analysis(task_id, video_path, custom_steps, analysis_config=Non
                     pass
                 try:
                     small = cv2.resize(frame, (480, int(480 * h / w)))
-                    yr = obj_model(small, conf=0.4, verbose=False, imgsz=416)
-                    for r in yr:
-                        if r.boxes is None: continue
-                        for box in r.boxes:
-                            if float(box.conf[0]) > 0.4:
-                                objs.append(obj_model.names.get(int(box.cls[0]), ""))
+                    # 物理专用模型（打分用，精度更高）+ 主模型（23类，覆盖化学/生物器材）
+                    det_models = []
+                    if physics_obj_model is not None and physics_obj_model is not obj_model:
+                        det_models.append(physics_obj_model)
+                    if obj_model is not None:
+                        det_models.append(obj_model)
+                    for det_model in det_models:
+                        yr = det_model(small, conf=0.4, verbose=False, imgsz=416)
+                        for r in yr:
+                            if r.boxes is None: continue
+                            for box in r.boxes:
+                                if float(box.conf[0]) > 0.4:
+                                    objs.append(det_model.names.get(int(box.cls[0]), ""))
+                    if chem_model is not None:
+                        yr2 = chem_model(small, conf=0.4, verbose=False, imgsz=416)
+                        for r in yr2:
+                            if r.boxes is None: continue
+                            for box in r.boxes:
+                                if float(box.conf[0]) > 0.4:
+                                    objs.append(chem_model.names.get(int(box.cls[0]), ""))
+                    if chem_bio_model is not None:
+                        yr3 = chem_bio_model(small, conf=0.4, verbose=False, imgsz=416)
+                        for r in yr3:
+                            if r.boxes is None: continue
+                            for box in r.boxes:
+                                if float(box.conf[0]) > 0.4:
+                                    objs.append(chem_bio_model.names.get(int(box.cls[0]), ""))
                 except:
                     pass
 
@@ -1614,10 +1805,9 @@ def _run_generic_analysis(task_id, video_path, custom_steps, analysis_config=Non
                                   "objs": list(set(objs))})
 
             if processed % 60 == 0:
-                tasks.update(
-                    task_id,
-                    progress=int(processed/total_steps*70),
-                    message=f"信号提取: {processed}/{total_steps} 帧",
+                task_store.update(task_id,
+                    progress=int(processed / total_steps * 70),
+                    message=f'信号提取: {processed}/{total_steps} 帧',
                 )
 
             fidx += 1
@@ -1729,7 +1919,9 @@ def _run_generic_analysis(task_id, video_path, custom_steps, analysis_config=Non
         overall = round(sum(s["score"] for s in step_scores) / max(1, len(step_scores)), 1)
 
         # 情感识别 + 实验室安全检测
-        tasks.update(task_id, message="情感识别与安全检测中...")
+        task_store.update(task_id,
+            message='情感识别与安全检测中...',
+        )
         emotion_safety = None
         try:
             emotion_safety = run_emotion_safety_analysis(video_path, steps=step_scores)
@@ -1752,18 +1944,16 @@ def _run_generic_analysis(task_id, video_path, custom_steps, analysis_config=Non
             result["emotionAnalysis"] = emotion_safety["emotionAnalysis"]
             result["safetyAnalysis"] = emotion_safety["safetyAnalysis"]
 
-        tasks.update(
-            task_id,
-            status="completed",
+        task_store.update(task_id,
+            status='completed',
             progress=100,
-            message=f"完成！{len(keyframes)} 个关键帧，评分 {overall:.0f}",
+            message=f'完成！{len(keyframes)} 个关键帧，评分 {overall:.0f}',
             result=result,
         )
     except Exception as e:
         traceback.print_exc()
-        tasks.update(
-            task_id,
-            status="error",
+        task_store.update(task_id,
+            status='error',
             message=str(e),
         )
 
@@ -1774,7 +1964,7 @@ def _run_generic_analysis(task_id, video_path, custom_steps, analysis_config=Non
 
 @app.route('/api/health', methods=['GET'])
 def health():
-    return jsonify({"status": "ok", "models": f"pose+hands+{Path(obj_model.ckpt_path).stem}+daily"})
+    return jsonify({"status": "ok", "models": "pose+hands+physics_v3+daily"})
 
 
 @app.route('/api/models/frame-perception', methods=['POST'])
@@ -1905,11 +2095,6 @@ def frame_perception_full():
 
     except Exception as e:
         return jsonify({"error": str(e)}), 500
-
-
-from action_service import create_action_blueprint
-
-app.register_blueprint(create_action_blueprint(tasks, extra_analysis=run_emotion_safety_analysis))
 
 
 if __name__ == "__main__":

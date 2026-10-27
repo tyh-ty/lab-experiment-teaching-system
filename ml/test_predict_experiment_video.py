@@ -17,9 +17,11 @@ def test_context_mapping_is_causal_and_rejects_unsupported_sampling():
 
 def test_unknown_disabled_and_background_never_become_scored_actions():
     module = importlib.import_module("predict_experiment_video")
-    labels = [{"id": "weighing", "inference_enabled": True},
-              {"id": "tlc_plate", "inference_enabled": False},
-              {"id": "background", "inference_enabled": True}]
+    labels = [
+        {"id": "weighing", "inference_enabled": True},
+        {"id": "tlc_plate", "inference_enabled": False},
+        {"id": "background", "inference_enabled": True},
+    ]
     config = {"labels": labels, "minimum_confidence": 0.65, "minimum_margin": 0.15}
     assert module.accept_label(np.array([0.8, 0.1, 0.1]), config) == "weighing"
     assert module.accept_label(np.array([0.1, 0.8, 0.1]), config) == "unknown"
@@ -46,10 +48,25 @@ def test_segments_do_not_bridge_unknown_or_decode_gaps():
 
 def test_replay_contains_the_observed_context_and_never_future_frames():
     module = importlib.import_module("predict_experiment_video")
-    segments = module.merge_observations([
-        {"time": 3.1, "contextStart": 0, "contextEnd": 3.1, "label": "weighing", "confidence": 0.9},
-        {"time": 3.6, "contextStart": 0.4, "contextEnd": 3.6, "label": "weighing", "confidence": 0.8},
-    ], 4)
+    segments = module.merge_observations(
+        [
+            {
+                "time": 3.1,
+                "contextStart": 0,
+                "contextEnd": 3.1,
+                "label": "weighing",
+                "confidence": 0.9,
+            },
+            {
+                "time": 3.6,
+                "contextStart": 0.4,
+                "contextEnd": 3.6,
+                "label": "weighing",
+                "confidence": 0.8,
+            },
+        ],
+        4,
+    )
     assert len(segments) == 1
     assert segments[0]["start"] == 0
     assert segments[0]["end"] == 3.6
@@ -65,12 +82,20 @@ def test_sampling_uses_observed_decoder_clock_and_normalizes_origin():
 
         def read(self):
             self.index += 1
-            return (True, self.index) if self.index < len(self.timestamps) else (False, None)
+            return (
+                (True, self.index)
+                if self.index < len(self.timestamps)
+                else (False, None)
+            )
 
         def get(self, _property):
             return self.timestamps[self.index]
 
-    sampled = list(module.sample_observed_frames(Capture([150000, 150033, 150080, 150125, 150167, 150210]), 0))
+    sampled = list(
+        module.sample_observed_frames(
+            Capture([150000, 150033, 150080, 150125, 150167, 150210]), 0
+        )
+    )
     assert [frame for frame, _time in sampled] == [0, 3, 5]
     assert np.allclose([time for _frame, time in sampled], [0, 0.125, 0.210])
     with pytest.raises(ValueError):

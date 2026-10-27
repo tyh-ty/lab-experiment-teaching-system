@@ -1,68 +1,46 @@
-==========================================
-Lab Scoring System Demo - User Guide
-==========================================
+# 实验教学视频分析系统
 
-[System Overview]
-AI-powered lab experiment scoring system:
-- Upload experiment videos, auto keyframe detection
-- Step-by-step scoring (completeness / duration / order / equipment)
-- Custom experiment types (create in Experiment Management)
-- Emotion recognition (calm/happy/surprised/tense/uncomfortable)
-- Lab safety detection (gloves, beverage alerts, posture risk, dangerous behavior)
-- Equipment recognition: 23 classes (physics + chemistry + biology)
+本说明对应当前工作区。最新按实验步骤评价流程与边界见根目录 EXPERIMENT_EVALUATION.md。
 
-[Action scoring implementation]
-The main analysis flow now recognizes semantic action segments first, then
-assembles evidence-backed experiment steps and computes a provisional score.
-The initial supported scoring experiment is the simple pendulum. Other
-templates require their own compatible semantic action model and rubric.
-Low evidence produces no grade; missing dimensions are marked for review.
-The installed action model is a prototype and requires teacher review.
-See backend/ACTION_SCORING.md for the rubric, limitations and validation.
+## 环境与启动
 
-[Requirements]
-1. Windows 10/11
-2. Python 3.10+ (installed)
-3. Node.js 20+ (installed)
+- Windows 10/11、Python 3.10+、Node.js 20+，前端使用 pnpm 9+。
+- 首次运行可执行项目根目录的 `安装依赖.cmd`，后端依赖列于 `requirements.txt`。
+- 双击项目根目录 `启动系统.cmd` 或 `start-demo.cmd`，启动 Flask（5001）和 Next.js（5000），访问 http://localhost:5000。
+- `start-demo.cmd --check` 仅检查并显示所选 Python。选择顺序为 LAB_PYTHON、Anaconda/Miniconda、PATH；Python 需能导入 flask、mediapipe、ultralytics、onnxruntime。
+- 根目录 `停止系统.cmd` 按端口终止服务，会影响占用 5000/5001 的其他进程。
+- 完整推理需要随项目提供 backend/models/ 和 backend/emotion_danger/ 中的本地模型；安装 Python 包不会自动补齐全部权重。
 
-[First-time dependency install]
-Open cmd/PowerShell and run:
-    pip install flask flask-cors opencv-python mediapipe ultralytics numpy onnxruntime
+## 功能与数据流
 
-[Start]
-Double-click start-demo.cmd
-- Picks a Python that has the backend deps, in order:
-  LAB_PYTHON env var > %USERPROFILE%\anaconda3 / miniconda3 > python on PATH
-- Check which Python will be used: start-demo.cmd --check
-- Backend auto-starts (port 5001)
-- Frontend auto-installs deps and starts (port 5000)
-- Open http://localhost:5000 in browser
+选择物理、化学或生物实验，上传或录制视频，按所选实验的步骤与质量检查项回看证据、由教师逐步确认并保存分数。新增五种生化实验的动作候选证据支持；其他实验保留各自步骤进行人工复核。摄像头模式先录制，再提交分析。
 
-[Quick test]
-1. Open http://localhost:5000
-2. Choose Physics / Chemistry / Biology
-3. Go to Analysis, pick an experiment type
-4. Upload a video -> Start evaluation
-5. View: keyframes, step scores, score breakdown, emotion, safety
+视频通过 Next.js `/api/upload` 写入 `frontend/public/uploads/`（接口上限 1GB）；页面将 videoUrl 交给 `/api/analyze`，由它解析为上传目录内的本地路径；带 typeId 的页面请求提交 Flask `/api/analyze/experiment`。Next.js 每 2 秒轮询后端，再以 SSE 推送进度、任务编号和实验步骤评分表。前后端需要能访问同一份本地视频。
 
-[FAQ]
-Q: Frontend won't open?
-A: Check Node.js (node --version). First run needs internet for dependencies.
+当前上传接口还尝试复制到旧 E: 目录，返回的 videoPath 也指向该旧目录，复制错误会被忽略。页面主流程不使用此字段，分析接口根据 videoUrl 读取 public/uploads 中的文件。
 
-Q: Analysis fails?
-A: Check backend at http://localhost:5001/api/health
+主分析链路使用本地 MediaPipe 姿态/手部和 YOLO 器材检测，不依赖 S3、Coze 或 LLM。视频会上传到本机 Next.js 服务，再由 Python 后端读取；并非浏览器内推理。
 
-Q: Video too large?
-A: Max 1GB supported; long videos auto frame-skipped. Keep under 10 min recommended.
+## 评分机制与限制
 
-[Structure]
-Lab_Scoring_System_Demo/
-+-- start-demo.cmd
-+-- backend/
-|   +-- backend_api.py        Analysis API
-|   +-- emotion_safety.py     Emotion + safety module
-|   +-- lab_detector_v4.pt    23-class equipment model
-|   +-- yolov8s.pt            Daily objects model
-|   +-- models/               MediaPipe pose + hand
-|   +-- emotion_danger/       Emotion ViT + safety YOLO + MLPs
-+-- frontend/                 Next.js UI
+当前页面使用实验专属评分草案，提供步骤满分、质量检查项、候选视频证据与顺序提示。动作候选不直接确认规范完成，分数由教师逐项复核；未知项留空，全部步骤评分后才汇总总分。人工评分保存在独立的 analysis_task_reviews 表，版本号防止覆盖。无 typeId 的历史请求仍保留旧规则评分和弹簧/平行四边形状态机兼容路径，不能将其分数当作已验证的语义识别效果。
+
+情绪模块输出七类表情候选及不确定状态，结合面部动作和短时历史作细化；安全模块提供手套/饮料、姿态和危险行为结果。表情候选不等于心理状态诊断。
+
+自定义实验通过后端 API 保存到 SQLite experiments.db，按客户端传入 userId 区分；这不等于完整身份认证。分析任务元数据保存在 backend/output/analysis-tasks.sqlite3（独立任务库），完整结果 JSON 原子写入同目录 task-results/；数据库只保存结果文件名。已完成和出错的任务重启后可按 taskId 查询；重启时 pending/processing 标为 interrupted，提示重新提交，不自动恢复推理。前端收到 interrupted 会停止轮询并提示重试。浏览器保存各学科最近任务编号，刷新后可在“实验分析”中恢复上次任务与评分；当前没有完整历史任务列表。
+
+## 代码位置与排查
+
+- frontend/src/components/panels/analysis-panel.tsx：上传/录制、发起分析、展示报告。
+- frontend/src/app/api/analyze/route.ts：异步任务轮询及 SSE 报告转换。
+- backend/backend_api.py：模型初始化、规则评分、任务 API、自定义实验 CRUD。
+- backend/emotion_safety.py：情绪与安全推理。
+- ml/：训练和评估脚本，不是主服务入口。
+
+后端初始 E: 模型/项目路径不存在时，会回退到 backend/models/skeleton_models 和 backend/，器材权重再回退到 backend/models/。检查服务可访问 http://localhost:5001/api/health。新实验评价请求轮询最长约 28 分钟，路由 maxDuration 为 1800 秒，实际平台仍可能施加更短限制；任务结果与评分可通过同一任务编号恢复。
+
+## 任务持久化运维
+
+任务存储适用于当前单进程 Flask 服务，启动时只做一次中断标记，不支持多个服务进程共用任务库同时执行。SQLite 使用 WAL、每次操作独立连接及进程内锁；进度最多每秒持久化一次，状态、阶段消息和最终结果立即保存。不要在仍有任务运行时手动执行中断恢复。
+
+备份请停止后端后完整复制 backend/output/，不要只复制 sqlite 文件；结果文件丢失或损坏会导致对应查询报错。当前没有自动清理或保留期限，任务结果会累积，需要关注磁盘空间；崩溃可能留下未被数据库引用的结果/临时文件。旧内存任务无法迁移，只有本次启用后创建的任务可持久化。视频仍保存在 frontend/public/uploads/，重新提交推理需要原视频。

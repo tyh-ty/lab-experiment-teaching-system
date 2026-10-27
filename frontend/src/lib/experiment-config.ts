@@ -52,7 +52,7 @@ export const SUBJECT_CONFIGS: Record<SubjectId, SubjectConfig> = {
         id: 'mechanics',
         name: '力学实验 - 单摆周期测量',
         description: '测量单摆周期并验证周期与摆长的关系',
-        keySteps: ['测量摆长与摆球直径', '释放摆球并开始计时', '观察摆动并累计计时', '记录实验数据'],
+        keySteps: ['固定支架并悬挂摆球', '测量摆线长度', '将摆球拉至小角度 (<5°)', '释放摆球并计时', '记录30次以上周期', '计算重力加速度'],
       },
       {
         id: 'electricity',
@@ -87,6 +87,16 @@ export const SUBJECT_CONFIGS: Record<SubjectId, SubjectConfig> = {
     colorRing: 'ring-green-500',
     icon: 'FlaskConical',
     types: [
+      {
+        id: 'alum_preparation', name: '制作明矾',
+        description: '按明矾实验步骤回看称量、加热、过滤等证据，逐步复核评分',
+        keySteps: ['原料称量', '加液与搅拌', '加热相关操作', '过滤与分离', '试纸操作与结果记录', '固体收集与转移', '实验数据与结果记录'],
+      },
+      {
+        id: 'chromatography', name: '色谱实验',
+        description: '结合色谱柱、薄层板及结果记录进行步骤评价',
+        keySteps: ['样品与装置准备', '色谱柱相关操作', '薄层板相关操作', '分离结果与记录'],
+      },
       {
         id: 'titration',
         name: '酸碱中和滴定',
@@ -126,6 +136,21 @@ export const SUBJECT_CONFIGS: Record<SubjectId, SubjectConfig> = {
     colorRing: 'ring-teal-500',
     icon: 'Microscope',
     types: [
+      {
+        id: 'hydra_acid', name: '探究酸对水螅的影响',
+        description: '按取样滴加、显微观察及现象记录逐步评价',
+        keySteps: ['材料与装片准备', '取样与滴加', '显微镜下观察', '现象与对照记录'],
+      },
+      {
+        id: 'hydra_anesthesia', name: '利用硫酸镁粉末麻醉水螅',
+        description: '回看样本操作、显微观察及状态记录，麻醉结果由教师复核',
+        keySteps: ['样本与试剂准备', '样本与工具操作', '显微镜下观察', '状态判断与记录'],
+      },
+      {
+        id: 'planaria_cutting', name: '切割涡虫',
+        description: '按工具准备、切割操作、样本观察与记录逐步评价',
+        keySteps: ['材料与工具准备', '切割相关操作', '切割后样本观察', '结果记录与整理'],
+      },
       {
         id: 'microscope',
         name: '显微镜操作 - 细胞观察',
