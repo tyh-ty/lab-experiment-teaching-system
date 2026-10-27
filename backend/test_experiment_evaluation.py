@@ -104,7 +104,7 @@ def test_teacher_can_assign_step_scores_and_only_a_complete_review_has_a_total()
     assert cleared["steps"][0]["status"] == "unobserved"
 
 
-@pytest.mark.parametrize("score", [-1, 1000, math.nan, math.inf, True, "5"])
+@pytest.mark.parametrize("score", [-1, 1000, 10 ** 400, math.nan, math.inf, True, "5"])
 def test_invalid_teacher_points_are_rejected(score):
     module = api()
     result = module.evaluate_experiment(module.build_protocol("hydra_acid"), [])

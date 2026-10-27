@@ -42,3 +42,36 @@ def test_segments_do_not_bridge_unknown_or_decode_gaps():
     assert segments[0]["end"] == 4
     assert segments[-1]["end"] == 8.2
     assert all(segment.get("score") is None for segment in segments)
+
+
+def test_replay_contains_the_observed_context_and_never_future_frames():
+    module = importlib.import_module("predict_experiment_video")
+    segments = module.merge_observations([
+        {"time": 3.1, "contextStart": 0, "contextEnd": 3.1, "label": "weighing", "confidence": 0.9},
+        {"time": 3.6, "contextStart": 0.4, "contextEnd": 3.6, "label": "weighing", "confidence": 0.8},
+    ], 4)
+    assert len(segments) == 1
+    assert segments[0]["start"] == 0
+    assert segments[0]["end"] == 3.6
+    assert segments[0]["decisionTime"] == 3.1
+
+
+def test_sampling_uses_observed_decoder_clock_and_normalizes_origin():
+    module = importlib.import_module("predict_experiment_video")
+
+    class Capture:
+        def __init__(self, timestamps):
+            self.timestamps, self.index = timestamps, -1
+
+        def read(self):
+            self.index += 1
+            return (True, self.index) if self.index < len(self.timestamps) else (False, None)
+
+        def get(self, _property):
+            return self.timestamps[self.index]
+
+    sampled = list(module.sample_observed_frames(Capture([150000, 150033, 150080, 150125, 150167, 150210]), 0))
+    assert [frame for frame, _time in sampled] == [0, 3, 5]
+    assert np.allclose([time for _frame, time in sampled], [0, 0.125, 0.210])
+    with pytest.raises(ValueError):
+        list(module.sample_observed_frames(Capture([0, 0]), 0))
