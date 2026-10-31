@@ -117,6 +117,9 @@ export async function POST(request: NextRequest) {
           if (pollData.status === 'completed') {
             const result = pollData.result;
             if (!result) throw new Error('已完成任务缺少结果');
+            if (result.experimentEvaluation?.rubricStatus === 'draft_requires_teacher_confirmation') {
+              throw new Error('后端仍在使用旧版人工评分流程，请重启后端后使用模型重新评分');
+            }
             sendSSE(controller, 'status', { step: 'done', message: '分析完成', progress: 100 });
             if (result.experimentEvaluation) {
               sendSSE(controller, 'result', {

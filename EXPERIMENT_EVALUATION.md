@@ -1,5 +1,19 @@
 # 按实验步骤评价：产品与实现约定
 
+## 2026-10-31：恢复模型自动评分（当前行为）
+
+用户要求恢复模型评分。支持的实验提交后直接识别视频并计算步骤分数、顺序扣分和总分，不再以教师逐项确认为出分条件。人工改分保留为可选功能。
+
+- 单摆（`mechanics`）调用本地 `ActionRecognizer`，将独立识别的动作片段交给评分器；五项为测量摆长 25 分、测量摆球直径 25 分、释放计时 20 分、观察计时 20 分、记录数据 10 分。
+- 已识别的相关动作累计达到 1 秒，该项得满分；模型可识别但未发现可靠片段的步骤记 0 分；检测到错序每项扣 5 分。模型无法识别的步骤不计入分母，已评项目折算为 100 分。
+- 缺模型、推理失败或全无有效动作时不生成虚构分数，显示具体原因；任务消息不会声称自动打分成功。
+- 新结果使用 `experiment-auto-score-v2`，并标记 `scoringMode: automatic`。旧人工评分结果保留历史记录，页面提供“使用模型重新评分”，直接使用同一视频提交新任务。新分析若收到旧后端的人工流程结果，将明确提示重启后端。
+- 仍需区分动作识别与操作质量：小摆角、周期数及计算正确性并非当前模型直接输出。现有模型能力与准确率没有因恢复评分而改变。
+
+验证：`python -m pytest backend/test_model_scoring_mode.py backend/test_experiment_evaluation.py backend/test_experiment_api.py backend/test_experiment_reviews.py -q`；前端 `node --import tsx --test tests/restore-model-scoring.test.tsx tests/experiment-evaluation.test.ts tests/experiment-evaluation-view.test.tsx tests/analyze-score-defaults.test.ts`。服务启动后，`python tools/test_model_scoring_restore_ui.py` 验证真实上传、模型评分、视频回看、刷新恢复及手机宽度。产物位于 `output/restore-model-scoring/`。
+
+以下为 2026-10-27 人工评分版本的历史实现说明；与本节冲突时以本节为准。
+
 本轮方向由用户于 2026-10-27 确认：系统评价所选实验的步骤及完成质量，动作识别必须服务于实验评价。
 
 ## 当前已实现的用户流程
