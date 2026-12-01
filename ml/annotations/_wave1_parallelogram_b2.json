@@ -1,0 +1,115 @@
+{
+  "experiment": "parallelogram",
+  "keep_count": 6,
+  "reject_count": 10,
+  "rejected": {
+    "BV15H7RzBEuc": "Uses hanging slotted weights on vertical stand instead of spring dynamometers or force sensors; >70% static shots and CGI vector overlays without visible hands (also duplicate of BV1ZG411U7X8)",
+    "BV1ba4y1L7mv": "30s truncated preview (duration_s=30.0 < 45); also identical to first 30s of BV1de4y1u7kf",
+    "BV1fw411P7EP": "Exact duplicate re-upload of BV1de4y1u7kf (identical footage)",
+    "BV1aL4y1B7ip": "Classroom blackboard lecture (>50% blackboard) using circular pulley demonstrator with hanging weights; no white paper, rubber band, or spring dynamometers",
+    "BV1ZG411U7X8": "Duplicate of BV15H7RzBEuc; uses hanging slotted weights instead of spring dynamometers and >70% static/CGI frames without visible hands",
+    "BV121jT6kEBz": "Uses circular pulley demonstrator with hanging slotted weights instead of spring dynamometers; no hand-drawn diagram and >80% static/CGI frames without visible hands",
+    "BV1M54teHERE": "Virtual 3D animation and >50% PPT slides; no real physical camera footage or visible hands",
+    "BV1Q1EUzDEVT": "2D cartoon animation (Leleketang); virtual illustration with no real physical camera footage or visible hands",
+    "BV1SSWzeLEmL": "Duplicate re-upload of BV1f4411s71X (identical footage 00:02-01:52 with trailing outro)",
+    "BV1jxytzNE2m": ">60% PPT slides and full-screen DISLab software UI screen recording during measurement (only small corner PiP of physical force disc)"
+  },
+  "videos": [
+    {
+      "bvid": "BV1XK411m7kd",
+      "split": "blind",
+      "duration_s": 187.8,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave1-physics-force-batch2-20261127\\parallelogram\\raw\\BV1XK411m7kd.mp4",
+      "segments": [
+        [0.0, 5.0, "background"],
+        [5.0, 35.0, "handle_equipment"],
+        [35.0, 75.0, "pull_scale"],
+        [75.0, 80.0, "background"],
+        [80.0, 100.0, "pull_scale"],
+        [100.0, 110.0, "background"],
+        [110.0, 155.0, "write_record"],
+        [155.0, 160.0, "background"],
+        [160.0, 170.0, "pull_scale"],
+        [170.0, 185.0, "write_record"],
+        [185.0, 187.8, "background"]
+      ]
+    },
+    {
+      "bvid": "BV1de4y1u7kf",
+      "split": "dev",
+      "duration_s": 193.5,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave1-physics-force-batch2-20261127\\parallelogram\\raw\\BV1de4y1u7kf.mp4",
+      "segments": [
+        [0.0, 20.0, "background"],
+        [20.0, 50.0, "handle_equipment"],
+        [50.0, 80.0, "pull_scale"],
+        [80.0, 100.0, "background"],
+        [100.0, 145.0, "write_record"],
+        [145.0, 193.5, "background"]
+      ]
+    },
+    {
+      "bvid": "BV1bE411F7Ri",
+      "split": "dev",
+      "duration_s": 268.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave1-physics-force-batch2-20261127\\parallelogram\\raw\\BV1bE411F7Ri.mp4",
+      "segments": [
+        [0.0, 5.0, "background"],
+        [5.0, 25.0, "handle_equipment"],
+        [25.0, 35.0, "pull_scale"],
+        [35.0, 50.0, "background"],
+        [50.0, 85.0, "pull_scale"],
+        [85.0, 115.0, "handle_equipment"],
+        [115.0, 125.0, "pull_scale"],
+        [125.0, 160.0, "handle_equipment"],
+        [160.0, 200.0, "pull_scale"],
+        [200.0, 235.0, "write_record"],
+        [235.0, 260.0, "pull_scale"],
+        [260.0, 268.6, "background"]
+      ]
+    },
+    {
+      "bvid": "BV1DeEgzyEDN",
+      "split": "train",
+      "duration_s": 283.9,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave1-physics-force-batch2-20261127\\parallelogram\\raw\\BV1DeEgzyEDN.mp4",
+      "segments": [
+        [0.0, 65.0, "background"],
+        [65.0, 115.0, "handle_equipment"],
+        [115.0, 155.0, "pull_scale"],
+        [155.0, 235.0, "write_record"],
+        [235.0, 283.9, "background"]
+      ]
+    },
+    {
+      "bvid": "BV1f4411s71X",
+      "split": "train",
+      "duration_s": 113.1,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave1-physics-force-batch2-20261127\\parallelogram\\raw\\BV1f4411s71X.mp4",
+      "segments": [
+        [0.0, 5.0, "background"],
+        [5.0, 10.0, "handle_equipment"],
+        [10.0, 35.0, "pull_scale"],
+        [35.0, 40.0, "background"],
+        [40.0, 60.0, "write_record"],
+        [60.0, 65.0, "background"],
+        [65.0, 75.0, "pull_scale"],
+        [75.0, 105.0, "write_record"],
+        [105.0, 113.1, "background"]
+      ]
+    },
+    {
+      "bvid": "BV1dxxpeyE3i",
+      "split": "train",
+      "duration_s": 264.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave1-physics-force-batch2-20261127\\parallelogram\\raw\\BV1dxxpeyE3i.mp4",
+      "segments": [
+        [0.0, 65.0, "background"],
+        [65.0, 100.0, "handle_equipment"],
+        [100.0, 155.0, "pull_scale"],
+        [155.0, 215.0, "write_record"],
+        [215.0, 264.0, "background"]
+      ]
+    }
+  ]
+}

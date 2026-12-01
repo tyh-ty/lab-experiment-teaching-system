@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "root": "datasets/blind-test-20261127-electricity",
+  "holdout": [
+    "BV11acfzbEzf",
+    "BV12B4y1z7q8",
+    "BV12K4y1x7NJ",
+    "BV1dz98B1EER",
+    "BV1uD421M7Le"
+  ],
+  "rejected": {
+    "BV1Cw4m1m7ii": "Same studio/operator/apparatus series (CDJZ 成都教育装备) as BV1uD421M7Le, with heavier title-card and intro slide interruptions (~40% non-bench slides)",
+    "BV1qqyoznEeU": "High PPT lecture/design/data-table/graph slide ratio (~35%, including 0-42s intro PPT and 238-280s data/graph PPT replacing physical record writing) and same publisher (万唯中考) as BV1dz98B1EER"
+  },
+  "videos": {
+    "BV11acfzbEzf": [
+      [0.0, 28.0, "background"],
+      [30.0, 40.0, "adjust_instrument"],
+      [42.0, 70.0, "wire_connect"],
+      [72.0, 105.0, "adjust_instrument"],
+      [108.0, 118.0, "read_instrument"],
+      [124.0, 130.0, "wire_connect"],
+      [130.0, 135.0, "handle_equipment"],
+      [138.0, 154.0, "write_record"],
+      [155.0, 158.0, "background"]
+    ],
+    "BV12B4y1z7q8": [
+      [0.0, 16.0, "background"],
+      [22.0, 28.0, "wire_connect"],
+      [40.0, 46.0, "wire_connect"],
+      [53.0, 64.0, "read_instrument"],
+      [65.0, 70.0, "wire_connect"],
+      [76.0, 100.0, "wire_connect"],
+      [102.0, 112.0, "read_instrument"],
+      [113.0, 124.0, "wire_connect"],
+      [125.0, 136.0, "read_instrument"],
+      [137.0, 142.0, "background"],
+      [143.0, 148.0, "handle_equipment"],
+      [149.0, 153.0, "background"]
+    ],
+    "BV12K4y1x7NJ": [
+      [0.0, 38.0, "background"],
+      [40.0, 52.0, "handle_equipment"],
+      [54.0, 150.0, "wire_connect"],
+      [166.0, 179.0, "read_instrument"],
+      [186.0, 199.0, "write_record"],
+      [201.0, 213.0, "adjust_instrument"],
+      [215.0, 228.0, "write_record"],
+      [235.0, 242.0, "adjust_instrument"],
+      [243.0, 250.0, "write_record"],
+      [257.0, 291.0, "wire_connect"],
+      [292.0, 305.0, "handle_equipment"],
+      [306.0, 313.4, "background"]
+    ],
+    "BV1dz98B1EER": [
+      [0.0, 16.0, "background"],
+      [17.0, 28.0, "handle_equipment"],
+      [30.0, 75.0, "wire_connect"],
+      [76.0, 82.0, "read_instrument"],
+      [88.0, 94.0, "background"],
+      [95.0, 111.0, "wire_connect"],
+      [113.0, 123.0, "read_instrument"],
+      [125.0, 147.0, "wire_connect"],
+      [149.0, 154.0, "read_instrument"],
+      [160.0, 178.0, "background"],
+      [179.0, 189.0, "wire_connect"],
+      [190.0, 195.0, "handle_equipment"],
+      [195.0, 197.2, "background"]
+    ],
+    "BV1uD421M7Le": [
+      [0.0, 53.0, "background"],
+      [54.0, 60.0, "handle_equipment"],
+      [61.0, 67.0, "read_instrument"],
+      [68.0, 74.0, "write_record"],
+      [75.0, 81.0, "background"],
+      [82.0, 116.0, "wire_connect"],
+      [118.0, 136.0, "adjust_instrument"],
+      [138.0, 158.0, "wire_connect"],
+      [159.0, 165.0, "read_instrument"],
+      [166.0, 172.0, "background"],
+      [173.0, 200.0, "wire_connect"],
+      [201.0, 207.0, "read_instrument"],
+      [208.0, 214.0, "background"],
+      [215.0, 242.0, "wire_connect"],
+      [243.0, 249.0, "read_instrument"],
+      [257.0, 270.0, "write_record"],
+      [271.0, 277.0, "background"],
+      [278.0, 285.0, "handle_equipment"],
+      [286.0, 297.0, "background"]
+    ]
+  },
+  "notes": "100% blind review from timestamp-only contact sheets (output/blind-test-20261127-electricity/contact_sheets/*.jpg); no model predictions viewed or executed. Retained 5 cleanest and most diverse real physical electricity-bench videos with live hands-on operation; ambiguous short transitions left unlabeled."
+}

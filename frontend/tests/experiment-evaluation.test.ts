@@ -2,15 +2,15 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { NextRequest } from 'next/server';
 
-test('experiment report retains unknown points and evidence instead of inventing scores', async () => {
+test('experiment report keeps a failed run unscored instead of inventing scores', async () => {
   const { experimentReport } = await import('../src/lib/experiment-evaluation');
   const evaluation = {
     protocolId: 'alum_preparation', experimentName: '制作明矾', rubricVersion: '1',
-    rubricStatus: 'draft_requires_teacher_confirmation', overallScore: null,
-    reviewedPoints: 0, pendingPoints: 100, reviewedMaxPoints: 0, requiresReview: true,
-    orderWarnings: [], unexpectedObservations: [],
+    rubricStatus: 'draft', overallScore: null,
+    scoredPoints: 0, pendingPoints: 100, scoredMaxPoints: 0, requiresReview: false,
+    orderPenalty: 0, orderWarnings: [], unexpectedObservations: [],
     steps: [{ id: 'weigh', name: '称量', maxScore: 15, score: null,
-      status: 'observed_candidate', reason: '观察到候选，需复核', qualityChecks: ['复核读数'],
+      status: 'not_scored', reason: '动作识别未完成', qualityChecks: ['复核读数'],
       evidence: [{ id: 'e1', label: 'weighing', start: 3, end: 6, confidence: 0.9 }] }],
   };
   const report = experimentReport(evaluation);
@@ -24,14 +24,14 @@ test('experiment report retains unknown points and evidence instead of inventing
   assert.deepEqual(report.missingSteps, []);
 });
 
-test('teacher confirmed zero stays zero and is separate from unknown', async () => {
+test('automatic zero stays zero and is separate from unscored', async () => {
   const { experimentReport } = await import('../src/lib/experiment-evaluation');
   const report = experimentReport({
-    protocolId: 'custom', experimentName: '自定义实验', rubricVersion: '1', rubricStatus: 'draft_requires_teacher_confirmation',
-    overallScore: 0, reviewedPoints: 0, reviewedMaxPoints: 100, pendingPoints: 0, requiresReview: false,
-    orderWarnings: [], unexpectedObservations: [],
-    steps: [{ id: 's1', name: '读取数据', maxScore: 100, score: 0, status: 'reviewed',
-      reason: '教师确认未完成', qualityChecks: [], evidence: [] }],
+    protocolId: 'custom', experimentName: '自定义实验', rubricVersion: '1', rubricStatus: 'draft',
+    overallScore: 0, scoredPoints: 0, scoredMaxPoints: 100, pendingPoints: 0, requiresReview: false,
+    orderPenalty: 0, orderWarnings: [], unexpectedObservations: [],
+    steps: [{ id: 's1', name: '读取数据', maxScore: 100, score: 0, status: 'auto_scored',
+      reason: '未识别到可靠的相关动作，记 0 分', qualityChecks: [], evidence: [] }],
   });
   assert.equal(report.overallScore, 0);
   assert.equal(report.scoreDetails[0].score, 0);
@@ -53,8 +53,8 @@ test('selected experiment reaches the experiment endpoint and SSE preserves step
       }
       return Response.json({ status: 'completed', result: {
         experimentEvaluation: { protocolId: 'hydra_acid', experimentName: '探究酸对水螅的影响',
-          rubricVersion: '1', rubricStatus: 'draft_requires_teacher_confirmation', overallScore: null,
-          reviewedPoints: 0, reviewedMaxPoints: 0, pendingPoints: 100, requiresReview: true,
+          rubricVersion: '1', rubricStatus: 'draft', overallScore: null,
+          scoredPoints: 0, scoredMaxPoints: 0, pendingPoints: 100, requiresReview: false, orderPenalty: 0,
           steps: [{ id: 'pipette', name: '取样与滴加', maxScore: 25, score: null, status: 'unobserved',
             reason: '未观察到，需复核', qualityChecks: [], evidence: [] }],
           orderWarnings: [], unexpectedObservations: [] }, reviewRevision: 0,

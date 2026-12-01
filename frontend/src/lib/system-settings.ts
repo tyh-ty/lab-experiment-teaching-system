@@ -20,28 +20,20 @@ export interface SystemSettings {
   handStrictness: HandStrictness;  // 手部检测严格程度
 }
 
-export type AnalysisRuntimeSettings = Pick<
-  SystemSettings,
-  | 'sampleFrameCount'
-  | 'samplingRate'
-  | 'segmentDuration'
-  | 'confidenceThreshold'
-  | 'inputImageSize'
-  | 'modelSensitivity'
->;
+export type AnalysisRuntimeSettings = Pick<SystemSettings, 'confidenceThreshold'>;
 
 export const DEFAULT_SYSTEM_SETTINGS: SystemSettings = {
   sampleFrameCount: 6,
   samplingRate: 1,
   segmentDuration: 10,
-  confidenceThreshold: 0.7,
+  confidenceThreshold: 0.3,
   inputImageSize: 640,
   modelSensitivity: 'standard',
   maxVideoSize: 500,
   enableAudio: false,
   autoSaveResults: true,
   showFrameThumbnails: true,
-  // 评分标准（0 = 按动作类型自动调整）
+  // 评分标准（仅自定义实验生效，0 = 按动作类型自动调整）
   durationMin: 0,
   durationMax: 0,
   handStrictness: 'normal',
@@ -114,7 +106,7 @@ export function normalizeSystemSettings(value: unknown): SystemSettings {
       raw.confidenceThreshold,
       DEFAULT_SYSTEM_SETTINGS.confidenceThreshold,
       0.1,
-      0.99
+      0.9
     ),
     inputImageSize: normalizedImageSize,
     modelSensitivity: sensitivity,
@@ -153,11 +145,6 @@ export function toAnalysisRuntimeSettings(
   settings: SystemSettings
 ): AnalysisRuntimeSettings {
   return {
-    sampleFrameCount: settings.sampleFrameCount,
-    samplingRate: settings.samplingRate,
-    segmentDuration: settings.segmentDuration,
     confidenceThreshold: settings.confidenceThreshold,
-    inputImageSize: settings.inputImageSize,
-    modelSensitivity: settings.modelSensitivity,
   };
 }

@@ -1,9 +1,20 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { writeFile, mkdir } from 'fs/promises';
 import path from 'path';
+import { videoFileError } from '@/lib/video-upload';
 
-// 视频保存到 public/uploads：前端可 HTTP 预览，后端（同机）按绝对路径读取
-const UPLOAD_DIR = path.join(process.cwd(), 'public', 'uploads');
+function resolveUploadDir(): string {
+  const configured = process.env.UPLOAD_DIR?.trim();
+  return configured ? path.resolve(configured) : path.join(process.cwd(), 'public', 'uploads');
+}
+
+function toResponseVideoPath(savedPath: string): string {
+  const rel = path.relative(process.cwd(), savedPath);
+  if (rel && !rel.startsWith('..') && !path.isAbsolute(rel)) {
+    return rel.replace(/\\/g, '/');
+  }
+  return savedPath.replace(/\\/g, '/');
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -25,6 +36,11 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const invalidFile = videoFileError(file.name);
+    if (invalidFile) {
+      return NextResponse.json({ error: invalidFile }, { status: 400 });
+    }
+
     // Validate file size (max 1GB)
     if (file.size > 1024 * 1024 * 1024) {
       return NextResponse.json(
@@ -33,21 +49,23 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // 统一落盘至 public/uploads（支持 UPLOAD_DIR 环境变量覆盖用于测试）
     const safeName = file.name.replace(/[^\w.\-]/g, '_');
     const fileName = `upload_${Date.now()}_${safeName}`;
 
-    await mkdir(UPLOAD_DIR, { recursive: true });
-    const publicPath = path.join(UPLOAD_DIR, fileName);
+    const uploadDir = resolveUploadDir();
+    await mkdir(uploadDir, { recursive: true });
+    const savedPath = path.join(uploadDir, fileName);
 
     const fileBuffer = Buffer.from(await file.arrayBuffer());
-    await writeFile(publicPath, fileBuffer);
+    await writeFile(savedPath, fileBuffer);
 
-    console.log('[upload] Saved:', publicPath, `(${(file.size/1024/1024).toFixed(1)}MB)`);
+    console.log('[upload] Saved:', savedPath, `(${(file.size / 1024 / 1024).toFixed(1)}MB)`);
 
     return NextResponse.json({
       success: true,
-      videoUrl: `/api/videos/${fileName}`,
-      videoPath: publicPath.replace(/\\/g, '/'),
+      videoUrl: `/uploads/${fileName}`,
+      videoPath: toResponseVideoPath(savedPath),
       fileName: file.name,
       fileSize: file.size,
     });

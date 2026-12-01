@@ -1,0 +1,1602 @@
+{
+  "schema_version": 1,
+  "root": "datasets/public-20261126-electricity",
+  "holdout": [],
+  "suggested_split": {
+    "dev": [
+      "BV1RX4y1w7n1",
+      "BV1h5411c7Bu",
+      "BV1RQgzzjESL"
+    ],
+    "train": [
+      "BV16SGYz3Er6",
+      "BV1nLdsByEMi",
+      "BV1xJ411y74X",
+      "BV1pGdsB2EGV",
+      "BV1pc8FeMEVC",
+      "BV1UE411H7Rt",
+      "BV18LwLzLEwD",
+      "BV1YW41147wN",
+      "BV1qH4y1J7VJ"
+    ],
+    "uploaders": {
+      "BV16SGYz3Er6": "bili地瓜冲冲冲",
+      "BV1h5411c7Bu": "快樂De閒魚",
+      "BV1nLdsByEMi": "水浅浪深",
+      "BV1xJ411y74X": "Mrphysics",
+      "BV1pGdsB2EGV": "水浅浪深",
+      "BV1RX4y1w7n1": "七彩化工",
+      "BV1pc8FeMEVC": "一起探科学",
+      "BV1UE411H7Rt": "山慕风",
+      "BV1RQgzzjESL": "wwjxdzh7128",
+      "BV18LwLzLEwD": "simohuhu",
+      "BV1YW41147wN": "爆炸实验室BoomLab",
+      "BV1qH4y1J7VJ": "樊爸科技馆"
+    },
+    "rationale": "Grouped strictly by UP author (zero uploader overlap between dev and train; multi-video uploader '水浅浪深' kept wholly in train; 3 distinct single-video uploaders covering diverse electricity experiment types reserved for dev, untouched Suite A/B)."
+  },
+  "rejected": {
+    "BV164d9BfEor": "duplicate_in_ml/annotations/public-videos-20261031.json",
+    "BV1s64y1i747": "duplicate_in_ml/annotations/public-videos-20261031.json",
+    "BV1F4411K7a3": "static_or_unreadable(mean_frame_diff=0.826)",
+    "BV1o8411h7Zc": "static_or_unreadable(mean_frame_diff=6.962)"
+  },
+  "model_provenance": {
+    "heads_dir": "D:\\project_20260718_102644\\output\\electricity-b3d400-joint-strat65\\heads",
+    "mstcn2_dir": "D:\\project_20260718_102644\\output\\electricity-b3d400-mstcn2-strat65\\model-mstcn2-w035",
+    "blend": 0.5,
+    "decoder": "viterbi_gated"
+  },
+  "videos": {
+    "BV16SGYz3Er6": [
+      [
+        0.0,
+        0.7,
+        "background"
+      ],
+      [
+        0.7,
+        10.7,
+        "write_record"
+      ],
+      [
+        10.7,
+        30.2,
+        "background"
+      ],
+      [
+        30.2,
+        37.7,
+        "handle_equipment"
+      ],
+      [
+        37.7,
+        45.2,
+        "background"
+      ],
+      [
+        45.2,
+        139.7,
+        "wire_connect"
+      ],
+      [
+        139.7,
+        148.7,
+        "read_instrument"
+      ],
+      [
+        148.7,
+        158.7,
+        "write_record"
+      ],
+      [
+        158.7,
+        163.2,
+        "wire_connect"
+      ],
+      [
+        163.2,
+        166.7,
+        "write_record"
+      ],
+      [
+        166.7,
+        173.2,
+        "adjust_instrument"
+      ],
+      [
+        173.2,
+        183.2,
+        "read_instrument"
+      ],
+      [
+        183.2,
+        187.7,
+        "write_record"
+      ],
+      [
+        187.7,
+        219.2,
+        "read_instrument"
+      ],
+      [
+        219.2,
+        224.7,
+        "write_record"
+      ],
+      [
+        224.7,
+        232.7,
+        "read_instrument"
+      ],
+      [
+        232.7,
+        274.7,
+        "wire_connect"
+      ],
+      [
+        274.7,
+        286.2,
+        "handle_equipment"
+      ],
+      [
+        286.2,
+        297.2,
+        "write_record"
+      ],
+      [
+        297.2,
+        297.6,
+        "background"
+      ]
+    ],
+    "BV1h5411c7Bu": [
+      [
+        0.0,
+        67.7,
+        "background"
+      ],
+      [
+        67.7,
+        123.2,
+        "wire_connect"
+      ],
+      [
+        123.2,
+        134.2,
+        "background"
+      ],
+      [
+        134.2,
+        139.2,
+        "wire_connect"
+      ],
+      [
+        139.2,
+        159.7,
+        "adjust_instrument"
+      ],
+      [
+        159.7,
+        226.7,
+        "read_instrument"
+      ],
+      [
+        226.7,
+        299.2,
+        "background"
+      ],
+      [
+        299.2,
+        311.7,
+        "handle_equipment"
+      ],
+      [
+        311.7,
+        328.7,
+        "wire_connect"
+      ],
+      [
+        328.7,
+        331.7,
+        "adjust_instrument"
+      ],
+      [
+        331.7,
+        338.7,
+        "read_instrument"
+      ],
+      [
+        338.7,
+        343.7,
+        "handle_equipment"
+      ],
+      [
+        343.7,
+        348.0,
+        "background"
+      ]
+    ],
+    "BV1nLdsByEMi": [
+      [
+        0.0,
+        74.2,
+        "background"
+      ],
+      [
+        74.2,
+        129.7,
+        "wire_connect"
+      ],
+      [
+        129.7,
+        140.2,
+        "background"
+      ],
+      [
+        140.2,
+        145.2,
+        "wire_connect"
+      ],
+      [
+        145.2,
+        166.2,
+        "adjust_instrument"
+      ],
+      [
+        166.2,
+        232.7,
+        "read_instrument"
+      ],
+      [
+        232.7,
+        305.7,
+        "background"
+      ],
+      [
+        305.7,
+        317.7,
+        "handle_equipment"
+      ],
+      [
+        317.7,
+        334.7,
+        "wire_connect"
+      ],
+      [
+        334.7,
+        337.7,
+        "adjust_instrument"
+      ],
+      [
+        337.7,
+        345.2,
+        "read_instrument"
+      ],
+      [
+        345.2,
+        350.2,
+        "handle_equipment"
+      ],
+      [
+        350.2,
+        357.0,
+        "background"
+      ]
+    ],
+    "BV1xJ411y74X": [
+      [
+        0.0,
+        5.2,
+        "background"
+      ],
+      [
+        5.2,
+        31.2,
+        "handle_equipment"
+      ],
+      [
+        31.2,
+        44.7,
+        "background"
+      ],
+      [
+        44.7,
+        48.2,
+        "handle_equipment"
+      ],
+      [
+        48.2,
+        61.7,
+        "wire_connect"
+      ],
+      [
+        61.7,
+        79.2,
+        "handle_equipment"
+      ],
+      [
+        79.2,
+        139.7,
+        "wire_connect"
+      ],
+      [
+        139.7,
+        160.2,
+        "adjust_instrument"
+      ],
+      [
+        160.2,
+        179.2,
+        "read_instrument"
+      ],
+      [
+        179.2,
+        187.7,
+        "adjust_instrument"
+      ],
+      [
+        187.7,
+        212.7,
+        "read_instrument"
+      ],
+      [
+        212.7,
+        227.7,
+        "write_record"
+      ],
+      [
+        227.7,
+        236.2,
+        "adjust_instrument"
+      ],
+      [
+        236.2,
+        266.7,
+        "wire_connect"
+      ],
+      [
+        266.7,
+        274.8,
+        "background"
+      ]
+    ],
+    "BV1pGdsB2EGV": [
+      [
+        0.0,
+        67.2,
+        "background"
+      ],
+      [
+        67.2,
+        123.2,
+        "wire_connect"
+      ],
+      [
+        123.2,
+        139.2,
+        "background"
+      ],
+      [
+        139.2,
+        160.2,
+        "adjust_instrument"
+      ],
+      [
+        160.2,
+        226.2,
+        "read_instrument"
+      ],
+      [
+        226.2,
+        280.7,
+        "background"
+      ],
+      [
+        280.7,
+        291.7,
+        "handle_equipment"
+      ],
+      [
+        291.7,
+        309.7,
+        "wire_connect"
+      ],
+      [
+        309.7,
+        312.7,
+        "adjust_instrument"
+      ],
+      [
+        312.7,
+        320.2,
+        "read_instrument"
+      ],
+      [
+        320.2,
+        324.7,
+        "handle_equipment"
+      ],
+      [
+        324.7,
+        332.2,
+        "background"
+      ]
+    ],
+    "BV1RX4y1w7n1": [
+      [
+        0.0,
+        99.7,
+        "background"
+      ],
+      [
+        99.7,
+        146.7,
+        "wire_connect"
+      ],
+      [
+        146.7,
+        155.2,
+        "background"
+      ],
+      [
+        155.2,
+        164.7,
+        "wire_connect"
+      ],
+      [
+        164.7,
+        221.2,
+        "read_instrument"
+      ],
+      [
+        221.2,
+        243.2,
+        "wire_connect"
+      ],
+      [
+        243.2,
+        245.7,
+        "handle_equipment"
+      ],
+      [
+        245.7,
+        271.7,
+        "wire_connect"
+      ],
+      [
+        271.7,
+        329.7,
+        "read_instrument"
+      ],
+      [
+        329.7,
+        420.7,
+        "background"
+      ],
+      [
+        420.7,
+        425.2,
+        "wire_connect"
+      ],
+      [
+        425.2,
+        428.2,
+        "handle_equipment"
+      ],
+      [
+        428.2,
+        435.0,
+        "background"
+      ]
+    ],
+    "BV1pc8FeMEVC": [
+      [
+        0.0,
+        39.2,
+        "background"
+      ],
+      [
+        39.2,
+        43.2,
+        "adjust_instrument"
+      ],
+      [
+        43.2,
+        130.2,
+        "wire_connect"
+      ],
+      [
+        130.2,
+        155.2,
+        "background"
+      ]
+    ],
+    "BV1UE411H7Rt": [
+      [
+        0.0,
+        53.7,
+        "background"
+      ],
+      [
+        53.7,
+        68.2,
+        "handle_equipment"
+      ],
+      [
+        68.2,
+        125.7,
+        "wire_connect"
+      ],
+      [
+        125.7,
+        173.2,
+        "background"
+      ],
+      [
+        173.2,
+        181.7,
+        "wire_connect"
+      ],
+      [
+        181.7,
+        193.7,
+        "background"
+      ],
+      [
+        193.7,
+        199.7,
+        "handle_equipment"
+      ],
+      [
+        199.7,
+        251.7,
+        "wire_connect"
+      ],
+      [
+        251.7,
+        262.2,
+        "adjust_instrument"
+      ],
+      [
+        262.2,
+        295.4,
+        "background"
+      ]
+    ],
+    "BV1RQgzzjESL": [
+      [
+        0.0,
+        32.2,
+        "background"
+      ],
+      [
+        32.2,
+        60.7,
+        "wire_connect"
+      ],
+      [
+        60.7,
+        82.7,
+        "background"
+      ],
+      [
+        82.7,
+        167.7,
+        "wire_connect"
+      ],
+      [
+        167.7,
+        253.6,
+        "background"
+      ]
+    ],
+    "BV18LwLzLEwD": [
+      [
+        0.0,
+        61.7,
+        "background"
+      ],
+      [
+        61.7,
+        66.2,
+        "wire_connect"
+      ],
+      [
+        66.2,
+        101.7,
+        "handle_equipment"
+      ],
+      [
+        101.7,
+        128.7,
+        "wire_connect"
+      ],
+      [
+        128.7,
+        163.7,
+        "background"
+      ],
+      [
+        163.7,
+        169.7,
+        "wire_connect"
+      ],
+      [
+        169.7,
+        184.7,
+        "background"
+      ],
+      [
+        184.7,
+        195.2,
+        "handle_equipment"
+      ],
+      [
+        195.2,
+        223.7,
+        "wire_connect"
+      ],
+      [
+        223.7,
+        252.7,
+        "background"
+      ],
+      [
+        252.7,
+        269.2,
+        "wire_connect"
+      ],
+      [
+        269.2,
+        288.2,
+        "background"
+      ],
+      [
+        288.2,
+        291.2,
+        "adjust_instrument"
+      ],
+      [
+        291.2,
+        302.2,
+        "read_instrument"
+      ],
+      [
+        302.2,
+        306.7,
+        "write_record"
+      ],
+      [
+        306.7,
+        311.7,
+        "background"
+      ],
+      [
+        311.7,
+        315.2,
+        "adjust_instrument"
+      ],
+      [
+        315.2,
+        324.7,
+        "read_instrument"
+      ],
+      [
+        324.7,
+        331.7,
+        "write_record"
+      ],
+      [
+        331.7,
+        339.2,
+        "adjust_instrument"
+      ],
+      [
+        339.2,
+        386.7,
+        "write_record"
+      ],
+      [
+        386.7,
+        425.2,
+        "wire_connect"
+      ],
+      [
+        425.2,
+        436.2,
+        "background"
+      ]
+    ],
+    "BV1YW41147wN": [
+      [
+        0.0,
+        3.2,
+        "background"
+      ],
+      [
+        3.2,
+        14.2,
+        "handle_equipment"
+      ],
+      [
+        14.2,
+        50.7,
+        "background"
+      ],
+      [
+        50.7,
+        59.7,
+        "write_record"
+      ],
+      [
+        59.7,
+        96.7,
+        "handle_equipment"
+      ],
+      [
+        96.7,
+        125.2,
+        "background"
+      ],
+      [
+        125.2,
+        127.7,
+        "write_record"
+      ],
+      [
+        127.7,
+        130.2,
+        "background"
+      ],
+      [
+        130.2,
+        158.2,
+        "write_record"
+      ],
+      [
+        158.2,
+        161.7,
+        "read_instrument"
+      ],
+      [
+        161.7,
+        167.7,
+        "background"
+      ],
+      [
+        167.7,
+        175.2,
+        "adjust_instrument"
+      ],
+      [
+        175.2,
+        204.2,
+        "wire_connect"
+      ],
+      [
+        204.2,
+        211.7,
+        "adjust_instrument"
+      ],
+      [
+        211.7,
+        218.8,
+        "background"
+      ]
+    ],
+    "BV1qH4y1J7VJ": [
+      [
+        0.0,
+        15.2,
+        "background"
+      ],
+      [
+        15.2,
+        35.7,
+        "handle_equipment"
+      ],
+      [
+        35.7,
+        159.7,
+        "background"
+      ],
+      [
+        159.7,
+        233.7,
+        "adjust_instrument"
+      ],
+      [
+        233.7,
+        234.0,
+        "background"
+      ]
+    ]
+  },
+  "proposals_with_conf": {
+    "BV16SGYz3Er6": [
+      [
+        0.7,
+        10.7,
+        "write_record",
+        0.6285
+      ],
+      [
+        30.2,
+        37.7,
+        "handle_equipment",
+        0.441
+      ],
+      [
+        45.2,
+        139.7,
+        "wire_connect",
+        0.6707
+      ],
+      [
+        139.7,
+        148.7,
+        "read_instrument",
+        0.6219
+      ],
+      [
+        148.7,
+        158.7,
+        "write_record",
+        0.5193
+      ],
+      [
+        158.7,
+        163.2,
+        "wire_connect",
+        0.3733
+      ],
+      [
+        163.2,
+        166.7,
+        "write_record",
+        0.5341
+      ],
+      [
+        166.7,
+        173.2,
+        "adjust_instrument",
+        0.474
+      ],
+      [
+        173.2,
+        183.2,
+        "read_instrument",
+        0.6284
+      ],
+      [
+        183.2,
+        187.7,
+        "write_record",
+        0.5319
+      ],
+      [
+        187.7,
+        219.2,
+        "read_instrument",
+        0.6345
+      ],
+      [
+        219.2,
+        224.7,
+        "write_record",
+        0.5252
+      ],
+      [
+        224.7,
+        232.7,
+        "read_instrument",
+        0.6092
+      ],
+      [
+        232.7,
+        274.7,
+        "wire_connect",
+        0.6547
+      ],
+      [
+        274.7,
+        286.2,
+        "handle_equipment",
+        0.4251
+      ],
+      [
+        286.2,
+        297.2,
+        "write_record",
+        0.7239
+      ]
+    ],
+    "BV1h5411c7Bu": [
+      [
+        67.7,
+        123.2,
+        "wire_connect",
+        0.8262
+      ],
+      [
+        134.2,
+        139.2,
+        "wire_connect",
+        0.4616
+      ],
+      [
+        139.2,
+        159.7,
+        "adjust_instrument",
+        0.4674
+      ],
+      [
+        159.7,
+        226.7,
+        "read_instrument",
+        0.6333
+      ],
+      [
+        299.2,
+        311.7,
+        "handle_equipment",
+        0.5833
+      ],
+      [
+        311.7,
+        328.7,
+        "wire_connect",
+        0.667
+      ],
+      [
+        328.7,
+        331.7,
+        "adjust_instrument",
+        0.5331
+      ],
+      [
+        331.7,
+        338.7,
+        "read_instrument",
+        0.5615
+      ],
+      [
+        338.7,
+        343.7,
+        "handle_equipment",
+        0.503
+      ]
+    ],
+    "BV1nLdsByEMi": [
+      [
+        74.2,
+        129.7,
+        "wire_connect",
+        0.8414
+      ],
+      [
+        140.2,
+        145.2,
+        "wire_connect",
+        0.4902
+      ],
+      [
+        145.2,
+        166.2,
+        "adjust_instrument",
+        0.4966
+      ],
+      [
+        166.2,
+        232.7,
+        "read_instrument",
+        0.6282
+      ],
+      [
+        305.7,
+        317.7,
+        "handle_equipment",
+        0.5617
+      ],
+      [
+        317.7,
+        334.7,
+        "wire_connect",
+        0.6661
+      ],
+      [
+        334.7,
+        337.7,
+        "adjust_instrument",
+        0.5847
+      ],
+      [
+        337.7,
+        345.2,
+        "read_instrument",
+        0.5332
+      ],
+      [
+        345.2,
+        350.2,
+        "handle_equipment",
+        0.4874
+      ]
+    ],
+    "BV1xJ411y74X": [
+      [
+        5.2,
+        31.2,
+        "handle_equipment",
+        0.5763
+      ],
+      [
+        44.7,
+        48.2,
+        "handle_equipment",
+        0.517
+      ],
+      [
+        48.2,
+        61.7,
+        "wire_connect",
+        0.5217
+      ],
+      [
+        61.7,
+        79.2,
+        "handle_equipment",
+        0.3882
+      ],
+      [
+        79.2,
+        139.7,
+        "wire_connect",
+        0.3891
+      ],
+      [
+        139.7,
+        160.2,
+        "adjust_instrument",
+        0.3593
+      ],
+      [
+        160.2,
+        179.2,
+        "read_instrument",
+        0.459
+      ],
+      [
+        179.2,
+        187.7,
+        "adjust_instrument",
+        0.3744
+      ],
+      [
+        187.7,
+        212.7,
+        "read_instrument",
+        0.5545
+      ],
+      [
+        212.7,
+        227.7,
+        "write_record",
+        0.4145
+      ],
+      [
+        227.7,
+        236.2,
+        "adjust_instrument",
+        0.4001
+      ],
+      [
+        236.2,
+        266.7,
+        "wire_connect",
+        0.4609
+      ]
+    ],
+    "BV1pGdsB2EGV": [
+      [
+        67.2,
+        123.2,
+        "wire_connect",
+        0.8249
+      ],
+      [
+        139.2,
+        160.2,
+        "adjust_instrument",
+        0.5269
+      ],
+      [
+        160.2,
+        226.2,
+        "read_instrument",
+        0.6214
+      ],
+      [
+        280.7,
+        291.7,
+        "handle_equipment",
+        0.5684
+      ],
+      [
+        291.7,
+        309.7,
+        "wire_connect",
+        0.6509
+      ],
+      [
+        309.7,
+        312.7,
+        "adjust_instrument",
+        0.6382
+      ],
+      [
+        312.7,
+        320.2,
+        "read_instrument",
+        0.5251
+      ],
+      [
+        320.2,
+        324.7,
+        "handle_equipment",
+        0.4847
+      ]
+    ],
+    "BV1RX4y1w7n1": [
+      [
+        99.7,
+        146.7,
+        "wire_connect",
+        0.6291
+      ],
+      [
+        155.2,
+        164.7,
+        "wire_connect",
+        0.462
+      ],
+      [
+        164.7,
+        221.2,
+        "read_instrument",
+        0.6902
+      ],
+      [
+        221.2,
+        243.2,
+        "wire_connect",
+        0.7077
+      ],
+      [
+        243.2,
+        245.7,
+        "handle_equipment",
+        0.5131
+      ],
+      [
+        245.7,
+        271.7,
+        "wire_connect",
+        0.7246
+      ],
+      [
+        271.7,
+        329.7,
+        "read_instrument",
+        0.7033
+      ],
+      [
+        420.7,
+        425.2,
+        "wire_connect",
+        0.6131
+      ],
+      [
+        425.2,
+        428.2,
+        "handle_equipment",
+        0.6496
+      ]
+    ],
+    "BV1pc8FeMEVC": [
+      [
+        39.2,
+        43.2,
+        "adjust_instrument",
+        0.3581
+      ],
+      [
+        43.2,
+        130.2,
+        "wire_connect",
+        0.4172
+      ]
+    ],
+    "BV1UE411H7Rt": [
+      [
+        53.7,
+        68.2,
+        "handle_equipment",
+        0.5973
+      ],
+      [
+        68.2,
+        125.7,
+        "wire_connect",
+        0.6344
+      ],
+      [
+        173.2,
+        181.7,
+        "wire_connect",
+        0.4959
+      ],
+      [
+        193.7,
+        199.7,
+        "handle_equipment",
+        0.3663
+      ],
+      [
+        199.7,
+        251.7,
+        "wire_connect",
+        0.5358
+      ],
+      [
+        251.7,
+        262.2,
+        "adjust_instrument",
+        0.3535
+      ]
+    ],
+    "BV1RQgzzjESL": [
+      [
+        32.2,
+        60.7,
+        "wire_connect",
+        0.4506
+      ],
+      [
+        82.7,
+        167.7,
+        "wire_connect",
+        0.3723
+      ]
+    ],
+    "BV18LwLzLEwD": [
+      [
+        61.7,
+        66.2,
+        "wire_connect",
+        0.4131
+      ],
+      [
+        66.2,
+        101.7,
+        "handle_equipment",
+        0.4573
+      ],
+      [
+        101.7,
+        128.7,
+        "wire_connect",
+        0.5116
+      ],
+      [
+        163.7,
+        169.7,
+        "wire_connect",
+        0.3532
+      ],
+      [
+        184.7,
+        195.2,
+        "handle_equipment",
+        0.4067
+      ],
+      [
+        195.2,
+        223.7,
+        "wire_connect",
+        0.3544
+      ],
+      [
+        252.7,
+        269.2,
+        "wire_connect",
+        0.4097
+      ],
+      [
+        288.2,
+        291.2,
+        "adjust_instrument",
+        0.3953
+      ],
+      [
+        291.2,
+        302.2,
+        "read_instrument",
+        0.7066
+      ],
+      [
+        302.2,
+        306.7,
+        "write_record",
+        0.5852
+      ],
+      [
+        311.7,
+        315.2,
+        "adjust_instrument",
+        0.5454
+      ],
+      [
+        315.2,
+        324.7,
+        "read_instrument",
+        0.6063
+      ],
+      [
+        324.7,
+        331.7,
+        "write_record",
+        0.7229
+      ],
+      [
+        331.7,
+        339.2,
+        "adjust_instrument",
+        0.4257
+      ],
+      [
+        339.2,
+        386.7,
+        "write_record",
+        0.8092
+      ],
+      [
+        386.7,
+        425.2,
+        "wire_connect",
+        0.6327
+      ]
+    ],
+    "BV1YW41147wN": [
+      [
+        3.2,
+        14.2,
+        "handle_equipment",
+        0.5091
+      ],
+      [
+        50.7,
+        59.7,
+        "write_record",
+        0.5972
+      ],
+      [
+        59.7,
+        96.7,
+        "handle_equipment",
+        0.4737
+      ],
+      [
+        125.2,
+        127.7,
+        "write_record",
+        0.4749
+      ],
+      [
+        130.2,
+        158.2,
+        "write_record",
+        0.4111
+      ],
+      [
+        158.2,
+        161.7,
+        "read_instrument",
+        0.5173
+      ],
+      [
+        167.7,
+        175.2,
+        "adjust_instrument",
+        0.4111
+      ],
+      [
+        175.2,
+        204.2,
+        "wire_connect",
+        0.5551
+      ],
+      [
+        204.2,
+        211.7,
+        "adjust_instrument",
+        0.4852
+      ]
+    ],
+    "BV1qH4y1J7VJ": [
+      [
+        15.2,
+        35.7,
+        "handle_equipment",
+        0.5469
+      ],
+      [
+        159.7,
+        233.7,
+        "adjust_instrument",
+        0.4162
+      ]
+    ]
+  },
+  "contact_sheets": {
+    "BV16SGYz3Er6": "output/public-20261126-electricity/contact_sheets/BV16SGYz3Er6.jpg",
+    "BV1h5411c7Bu": "output/public-20261126-electricity/contact_sheets/BV1h5411c7Bu.jpg",
+    "BV1nLdsByEMi": "output/public-20261126-electricity/contact_sheets/BV1nLdsByEMi.jpg",
+    "BV1xJ411y74X": "output/public-20261126-electricity/contact_sheets/BV1xJ411y74X.jpg",
+    "BV1pGdsB2EGV": "output/public-20261126-electricity/contact_sheets/BV1pGdsB2EGV.jpg",
+    "BV1RX4y1w7n1": "output/public-20261126-electricity/contact_sheets/BV1RX4y1w7n1.jpg",
+    "BV1pc8FeMEVC": "output/public-20261126-electricity/contact_sheets/BV1pc8FeMEVC.jpg",
+    "BV1UE411H7Rt": "output/public-20261126-electricity/contact_sheets/BV1UE411H7Rt.jpg",
+    "BV1RQgzzjESL": "output/public-20261126-electricity/contact_sheets/BV1RQgzzjESL.jpg",
+    "BV18LwLzLEwD": "output/public-20261126-electricity/contact_sheets/BV18LwLzLEwD.jpg",
+    "BV1YW41147wN": "output/public-20261126-electricity/contact_sheets/BV1YW41147wN.jpg",
+    "BV1qH4y1J7VJ": "output/public-20261126-electricity/contact_sheets/BV1qH4y1J7VJ.jpg"
+  },
+  "video_meta": {
+    "BV16SGYz3Er6": {
+      "title": "探究电流与电压关系（中考物理实验操作考试）",
+      "uploader": "bili地瓜冲冲冲",
+      "url": "https://www.bilibili.com/video/BV16SGYz3Er6",
+      "duration_s": 297.6,
+      "feature_frames": 1488,
+      "present_rate": 0.787,
+      "segment_count": 16,
+      "mean_conf": 0.5622,
+      "suggested_split": "train",
+      "contact_sheet": "output/public-20261126-electricity/contact_sheets/BV16SGYz3Er6.jpg"
+    },
+    "BV1h5411c7Bu": {
+      "title": "中考科学-物理实验：测量小灯泡的电功率",
+      "uploader": "快樂De閒魚",
+      "url": "https://www.bilibili.com/video/BV1h5411c7Bu",
+      "duration_s": 348.0,
+      "feature_frames": 1740,
+      "present_rate": 0.3213,
+      "segment_count": 9,
+      "mean_conf": 0.5818,
+      "suggested_split": "dev",
+      "contact_sheet": "output/public-20261126-electricity/contact_sheets/BV1h5411c7Bu.jpg"
+    },
+    "BV1nLdsByEMi": {
+      "title": "【初中物理实验】电学_测量小灯泡的电功率",
+      "uploader": "水浅浪深",
+      "url": "https://www.bilibili.com/video/BV1nLdsByEMi",
+      "duration_s": 357.0,
+      "feature_frames": 1785,
+      "present_rate": 0.3283,
+      "segment_count": 9,
+      "mean_conf": 0.5877,
+      "suggested_split": "train",
+      "contact_sheet": "output/public-20261126-electricity/contact_sheets/BV1nLdsByEMi.jpg"
+    },
+    "BV1xJ411y74X": {
+      "title": "实验试题7：测量小灯泡电功率",
+      "uploader": "Mrphysics",
+      "url": "https://www.bilibili.com/video/BV1xJ411y74X",
+      "duration_s": 274.8,
+      "feature_frames": 1374,
+      "present_rate": 0.9374,
+      "segment_count": 12,
+      "mean_conf": 0.4512,
+      "suggested_split": "train",
+      "contact_sheet": "output/public-20261126-electricity/contact_sheets/BV1xJ411y74X.jpg"
+    },
+    "BV1pGdsB2EGV": {
+      "title": "【初中物理实验】电学_测定小灯泡的电阻",
+      "uploader": "水浅浪深",
+      "url": "https://www.bilibili.com/video/BV1pGdsB2EGV",
+      "duration_s": 332.2,
+      "feature_frames": 1661,
+      "present_rate": 0.36,
+      "segment_count": 8,
+      "mean_conf": 0.6051,
+      "suggested_split": "train",
+      "contact_sheet": "output/public-20261126-electricity/contact_sheets/BV1pGdsB2EGV.jpg"
+    },
+    "BV1RX4y1w7n1": {
+      "title": "探究电压、电流、电阻的关系",
+      "uploader": "七彩化工",
+      "url": "https://www.bilibili.com/video/BV1RX4y1w7n1",
+      "duration_s": 435.0,
+      "feature_frames": 2175,
+      "present_rate": 0.2455,
+      "segment_count": 9,
+      "mean_conf": 0.6325,
+      "suggested_split": "dev",
+      "contact_sheet": "output/public-20261126-electricity/contact_sheets/BV1RX4y1w7n1.jpg"
+    },
+    "BV1pc8FeMEVC": {
+      "title": "串并联电路操作视频",
+      "uploader": "一起探科学",
+      "url": "https://www.bilibili.com/video/BV1pc8FeMEVC",
+      "duration_s": 155.2,
+      "feature_frames": 776,
+      "present_rate": 0.8544,
+      "segment_count": 2,
+      "mean_conf": 0.3876,
+      "suggested_split": "train",
+      "contact_sheet": "output/public-20261126-electricity/contact_sheets/BV1pc8FeMEVC.jpg"
+    },
+    "BV1UE411H7Rt": {
+      "title": "【初中物理实验】探究串并联电路电压关系",
+      "uploader": "山慕风",
+      "url": "https://www.bilibili.com/video/BV1UE411H7Rt",
+      "duration_s": 295.4,
+      "feature_frames": 1477,
+      "present_rate": 0.3968,
+      "segment_count": 6,
+      "mean_conf": 0.4972,
+      "suggested_split": "train",
+      "contact_sheet": "output/public-20261126-electricity/contact_sheets/BV1UE411H7Rt.jpg"
+    },
+    "BV1RQgzzjESL": {
+      "title": "14.1-9实验：滑动变阻器的使用",
+      "uploader": "wwjxdzh7128",
+      "url": "https://www.bilibili.com/video/BV1RQgzzjESL",
+      "duration_s": 253.6,
+      "feature_frames": 1268,
+      "present_rate": 0.0,
+      "segment_count": 2,
+      "mean_conf": 0.4114,
+      "suggested_split": "dev",
+      "contact_sheet": "output/public-20261126-electricity/contact_sheets/BV1RQgzzjESL.jpg"
+    },
+    "BV18LwLzLEwD": {
+      "title": "2026年初中物理测量小灯泡电阻实验规范",
+      "uploader": "simohuhu",
+      "url": "https://www.bilibili.com/video/BV18LwLzLEwD",
+      "duration_s": 436.2,
+      "feature_frames": 2181,
+      "present_rate": 0.9917,
+      "segment_count": 16,
+      "mean_conf": 0.521,
+      "suggested_split": "train",
+      "contact_sheet": "output/public-20261126-electricity/contact_sheets/BV18LwLzLEwD.jpg"
+    },
+    "BV1YW41147wN": {
+      "title": "7个趣味电学实验，让你一次看过瘾！",
+      "uploader": "爆炸实验室BoomLab",
+      "url": "https://www.bilibili.com/video/BV1YW41147wN",
+      "duration_s": 218.8,
+      "feature_frames": 1094,
+      "present_rate": 0.4671,
+      "segment_count": 9,
+      "mean_conf": 0.4927,
+      "suggested_split": "train",
+      "contact_sheet": "output/public-20261126-electricity/contact_sheets/BV1YW41147wN.jpg"
+    },
+    "BV1qH4y1J7VJ": {
+      "title": "电阻串联与并联",
+      "uploader": "樊爸科技馆",
+      "url": "https://www.bilibili.com/video/BV1qH4y1J7VJ",
+      "duration_s": 234.0,
+      "feature_frames": 1170,
+      "present_rate": 0.0444,
+      "segment_count": 2,
+      "mean_conf": 0.4816,
+      "suggested_split": "train",
+      "contact_sheet": "output/public-20261126-electricity/contact_sheets/BV1qH4y1J7VJ.jpg"
+    }
+  }
+}

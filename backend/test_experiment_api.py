@@ -149,7 +149,7 @@ def test_supported_task_binds_observations_and_other_experiments_skip_candidate(
             "observations": [
                 {
                     "id": "o",
-                    "label": "weighing",
+                    "label": "weigh",
                     "start": 0,
                     "end": 2,
                     "confidence": 0.8,
@@ -166,18 +166,163 @@ def test_supported_task_binds_observations_and_other_experiments_skip_candidate(
         evaluation_module.build_protocol("alum_preparation"),
         observer=observer,
     )
-    assert store.get("t")["result"]["experimentEvaluation"]["steps"][0]["evidence"]
+    automatic = store.get("t")["result"]
+    assert automatic["experimentEvaluation"]["steps"][0]["evidence"]
+    # 2s out of 6s target with confidence 0.8 earns graded partial score (8/15), not full marks.
+    assert automatic["experimentEvaluation"]["steps"][0]["score"] == 8
+    assert automatic["overallScore"] == automatic["experimentEvaluation"]["overallScore"]
+    assert automatic["overallScore"] == round(8 / 90 * 100)
     observer.reset_mock()
     store.create("manual")
     module.run_protocol_analysis(
         store,
         "manual",
         "video",
-        evaluation_module.build_protocol("electricity", steps=["接线", "读数"]),
+        evaluation_module.build_protocol("custom-circuit", steps=["接线", "读数"]),
         observer=observer,
     )
     observer.assert_not_called()
     assert (
         store.get("manual")["result"]["experimentEvaluation"]["experimentName"]
-        == "electricity"
+        == "custom-circuit"
     )
+
+
+def test_observer_only_allows_the_actions_of_the_selected_experiment(monkeypatch):
+    module = importlib.import_module("experiment_inference")
+    evaluation_module = importlib.import_module("experiment_evaluation")
+    observer = module.observer_for(evaluation_module.build_protocol("titration"))
+    assert observer.func is module.observe_universal_video
+    assert observer.args[0] == [
+        "drip_titrate", "handle_equipment", "pour_transfer", "read_instrument", "write_record",
+    ]
+
+
+def test_pendulum_observer_uses_the_round5_fusion_model_by_default(monkeypatch):
+    module = importlib.import_module("experiment_inference")
+    evaluation_module = importlib.import_module("experiment_evaluation")
+    monkeypatch.delenv("LAB_PENDULUM_MODEL", raising=False)
+    monkeypatch.delenv("LAB_PENDULUM_STEP_ALIGNMENT", raising=False)
+    observer = module.observer_for(evaluation_module.build_protocol("mechanics"))
+    assert observer.func is module.observe_universal_video
+    assert observer.keywords == {"pendulum_model": "fusion", "step_alignment": False}
+
+
+def test_pendulum_model_can_be_switched_back_by_environment(monkeypatch):
+    module = importlib.import_module("experiment_inference")
+    evaluation_module = importlib.import_module("experiment_evaluation")
+    monkeypatch.setenv("LAB_PENDULUM_MODEL", "legacy")
+    monkeypatch.delenv("LAB_PENDULUM_STEP_ALIGNMENT", raising=False)
+    observer = module.observer_for(evaluation_module.build_protocol("mechanics"))
+    assert observer.keywords == {"pendulum_model": "legacy", "step_alignment": False}
+
+
+def test_unknown_pendulum_model_falls_back_to_the_default(monkeypatch, caplog):
+    module = importlib.import_module("experiment_inference")
+    evaluation_module = importlib.import_module("experiment_evaluation")
+    monkeypatch.setenv("LAB_PENDULUM_MODEL", "round6")
+    monkeypatch.delenv("LAB_PENDULUM_STEP_ALIGNMENT", raising=False)
+    observer = module.observer_for(evaluation_module.build_protocol("mechanics"))
+    assert observer.keywords == {"pendulum_model": "fusion", "step_alignment": False}
+    assert "round6" in caplog.text
+
+
+def test_other_experiments_do_not_get_a_pendulum_model(monkeypatch):
+    module = importlib.import_module("experiment_inference")
+    evaluation_module = importlib.import_module("experiment_evaluation")
+    monkeypatch.setenv("LAB_PENDULUM_MODEL", "round5")
+    observer = module.observer_for(evaluation_module.build_protocol("titration"))
+    assert observer.keywords == {}
+
+
+def test_pendulum_model_flag_reaches_the_inference_command(tmp_path, monkeypatch):
+    module = importlib.import_module("experiment_inference")
+    commands = []
+
+    def run(command, log_path, timeout):
+        commands.append((command, timeout))
+        (tmp_path / "observations.json").write_text('{"observations": [], "modelInfo": {}}', encoding="utf-8")
+
+    monkeypatch.setattr(module, "_run", run)
+    module.observe_universal_video(["measure_length"], "video.mp4", tmp_path, lambda *_args: None, pendulum_model="fusion")
+    command, timeout = commands[0]
+    assert command[command.index("--pendulum-model") + 1] == "fusion"
+    assert timeout == module.PENDULUM_FUSION_TIMEOUT_SECONDS > module.INFERENCE_TIMEOUT_SECONDS
+
+
+def test_universal_observer_passes_the_allowed_actions_to_the_model(tmp_path, monkeypatch):
+    module = importlib.import_module("experiment_inference")
+    commands = []
+
+    def run(command, log_path, timeout):
+        commands.append(command)
+        (tmp_path / "observations.json").write_text(
+            '{"observations": [], "modelInfo": {"name": "通用动作识别模型"}}', encoding="utf-8"
+        )
+
+    monkeypatch.setattr(module, "_run", run)
+    result = module.observe_universal_video(["heat", "weigh"], "video.mp4", tmp_path, lambda *_args: None)
+    assert commands[0][commands[0].index("--allowed") + 1] == "heat,weigh"
+    assert "--pendulum-model" not in commands[0]
+    assert result["modelInfo"]["name"] == "通用动作识别模型"
+
+
+def test_step_alignment_flag_forwarded_for_fusion_but_not_legacy(tmp_path, monkeypatch):
+    module = importlib.import_module("experiment_inference")
+    commands = []
+
+    def run(command, log_path, timeout):
+        commands.append(command)
+        (tmp_path / "observations.json").write_text('{"observations": [], "modelInfo": {}}', encoding="utf-8")
+
+    monkeypatch.setattr(module, "_run", run)
+    module.observe_universal_video(
+        ["measure_length"], "video.mp4", tmp_path, lambda *_args: None,
+        pendulum_model="fusion", step_alignment=True,
+    )
+    module.observe_universal_video(
+        ["measure_length"], "video.mp4", tmp_path, lambda *_args: None,
+        pendulum_model="legacy", step_alignment=True,
+    )
+    assert "--step-alignment" in commands[0]
+    assert "--step-alignment" not in commands[1]
+
+
+def test_teacher_review_endpoint_handles_legacy_payload_without_order_penalty(tmp_path, monkeypatch):
+    client, store, _, _ = server(tmp_path, monkeypatch)
+    evaluation_module = importlib.import_module("experiment_evaluation")
+    legacy_eval = evaluation_module.evaluate_experiment(
+        evaluation_module.build_protocol("alum_preparation"), []
+    )
+    legacy_eval.pop("orderPenalty", None)
+    store.create("legacy-task")
+    store.update(
+        "legacy-task",
+        status="completed",
+        progress=100,
+        result={"experimentEvaluation": legacy_eval},
+    )
+    rows = [
+        {"stepId": step["id"], "score": step["maxScore"], "comment": "旧版复核"}
+        for step in legacy_eval["steps"]
+    ]
+    response = client.post(
+        "/api/analyze/experiment/legacy-task/review",
+        json={"revision": 0, "steps": rows},
+    )
+    assert response.status_code == 200
+    assert response.json["evaluation"]["overallScore"] == 100
+    assert response.json["revision"] == 1
+
+def test_restoring_old_fallback_replaces_the_reference_only_in_the_response(tmp_path, monkeypatch):
+    client, store, _, _ = server(tmp_path, monkeypatch)
+    old = {
+        "protocolId": "electricity", "modelInfo": {"specialistModelId": "universal"},
+        "accuracyNote": "旧专项成绩 79.77%", "overallScore": 37, "steps": [],
+    }
+    store.create("old")
+    store.update("old", status="completed", result={"experimentEvaluation": old})
+    result = client.get("/api/analyze/experiment/old").json["result"]["experimentEvaluation"]
+    assert "通用动作模型" in result["accuracyNote"] and "%" not in result["accuracyNote"]
+    assert result["overallScore"] == 37
+    assert store.get("old")["result"]["experimentEvaluation"] == old

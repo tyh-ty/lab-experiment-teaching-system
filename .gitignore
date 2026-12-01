@@ -37,7 +37,19 @@ projects_backup_*/
 # ---- 运行时数据 ----
 backend/experiments.db
 backend/output/
+backend/models/skeleton_models/*.mp4
 frontend/public/uploads/
+
+# ---- 本地工具与 IDE/Agent 缓存 ----
+.claude/
+.codegraph/
+agy-headless.settings.json
+weights/
+tools/blender-*/
+tools/downloads/
+tools/human-base-meshes/
+tools/makehuman-assets/
+tools/mpfb2/
 
 # ---- 系统 ----
 Thumbs.db

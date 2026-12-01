@@ -1,0 +1,118 @@
+{
+  "experiment": "hooke_spring",
+  "videos": [
+    {
+      "bvid": "BV1tF41177SD",
+      "uploader": "春雨默默",
+      "duration_s": 151.2,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave5-force-microscope-20261130\\hooke_spring\\raw\\BV1tF41177SD.mp4",
+      "segments": [
+        [20.0, 25.0, "handle_equipment"],
+        [45.0, 55.0, "read_instrument"],
+        [55.0, 60.0, "hang_weight"],
+        [65.0, 70.0, "hang_weight"],
+        [70.0, 75.0, "read_instrument"],
+        [75.0, 80.0, "hang_weight"],
+        [85.0, 90.0, "read_instrument"],
+        [90.0, 95.0, "hang_weight"],
+        [95.0, 100.0, "read_instrument"],
+        [105.0, 110.0, "hang_weight"],
+        [120.0, 145.0, "write_record"]
+      ]
+    },
+    {
+      "bvid": "BV1rN4y1b7EW",
+      "uploader": "西北猛男一点红",
+      "duration_s": 127.1,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave5-force-microscope-20261130\\hooke_spring\\raw\\BV1rN4y1b7EW.mp4",
+      "segments": [
+        [0.0, 15.0, "handle_equipment"],
+        [20.0, 35.0, "hang_weight"],
+        [45.0, 50.0, "hang_weight"],
+        [70.0, 80.0, "handle_equipment"],
+        [90.0, 110.0, "write_record"]
+      ]
+    },
+    {
+      "bvid": "BV12N411z7UU",
+      "uploader": "是亲亲呀",
+      "duration_s": 100.8,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave5-force-microscope-20261130\\hooke_spring\\raw\\BV12N411z7UU.mp4",
+      "segments": [
+        [15.0, 30.0, "handle_equipment"],
+        [35.0, 85.0, "read_instrument"]
+      ]
+    },
+    {
+      "bvid": "BV13jCNYSEep",
+      "uploader": "炯哥物理",
+      "duration_s": 179.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave5-force-microscope-20261130\\hooke_spring\\raw\\BV13jCNYSEep.mp4",
+      "segments": [
+        [10.0, 110.0, "handle_equipment"],
+        [110.0, 130.0, "write_record"],
+        [130.0, 135.0, "hang_weight"],
+        [135.0, 145.0, "read_instrument"],
+        [145.0, 160.0, "write_record"],
+        [160.0, 175.0, "handle_equipment"]
+      ]
+    },
+    {
+      "bvid": "BV11GkYBrEoK",
+      "uploader": "李依然liquid",
+      "duration_s": 96.2,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave5-force-microscope-20261130\\hooke_spring\\raw\\BV11GkYBrEoK.mp4",
+      "segments": [
+        [15.0, 96.2, "read_instrument"]
+      ]
+    },
+    {
+      "bvid": "BV1mF7LzJEro",
+      "uploader": "学霸物理君",
+      "duration_s": 332.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave5-force-microscope-20261130\\hooke_spring\\raw\\BV1mF7LzJEro.mp4",
+      "segments": [
+        [70.0, 85.0, "handle_equipment"],
+        [85.0, 95.0, "read_instrument"],
+        [95.0, 105.0, "hang_weight"],
+        [105.0, 110.0, "read_instrument"],
+        [110.0, 125.0, "hang_weight"],
+        [125.0, 130.0, "read_instrument"],
+        [130.0, 140.0, "hang_weight"],
+        [140.0, 145.0, "read_instrument"],
+        [145.0, 155.0, "hang_weight"],
+        [155.0, 160.0, "read_instrument"],
+        [160.0, 165.0, "hang_weight"],
+        [165.0, 170.0, "read_instrument"],
+        [170.0, 175.0, "hang_weight"],
+        [175.0, 185.0, "read_instrument"],
+        [185.0, 195.0, "hang_weight"]
+      ]
+    },
+    {
+      "bvid": "BV1WL4y1g7W3",
+      "uploader": "柠檬味的飞鱼01",
+      "duration_s": 271.1,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave5-force-microscope-20261130\\hooke_spring\\raw\\BV1WL4y1g7W3.mp4",
+      "segments": [
+        [25.0, 120.0, "handle_equipment"],
+        [120.0, 130.0, "write_record"],
+        [135.0, 145.0, "hang_weight"],
+        [145.0, 150.0, "read_instrument"],
+        [150.0, 155.0, "write_record"],
+        [165.0, 180.0, "hang_weight"],
+        [180.0, 190.0, "write_record"],
+        [190.0, 210.0, "hang_weight"],
+        [210.0, 215.0, "read_instrument"],
+        [215.0, 220.0, "write_record"],
+        [225.0, 230.0, "hang_weight"],
+        [230.0, 235.0, "read_instrument"],
+        [235.0, 240.0, "write_record"],
+        [240.0, 250.0, "hang_weight"],
+        [250.0, 255.0, "read_instrument"],
+        [255.0, 260.0, "write_record"],
+        [265.0, 271.1, "handle_equipment"]
+      ]
+    }
+  ]
+}

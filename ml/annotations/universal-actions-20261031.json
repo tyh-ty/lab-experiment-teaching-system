@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "review": "AI 逐段查看带时间的联系表（每 5–16 秒一帧）后标注，未经教师确认；只标画面明确的区间，转场和看不清的不标。",
+  "root": "ml/output/universal-action-datasets",
+  "actual_content_notes": {
+    "BV1sRMUeQEoN": "旧数据当作电路实验，实际是 Arduino 自制装置测重力加速度，不是前端的电路连接实验",
+    "refraction": "旧数据当作折射率实验，实际是分光计测棱镜折射率，不是前端的玻璃砖插针法",
+    "specific-heat": "两段是冷却法测金属比热容，两段（specificheat-1、specificheat-5）是空气比热容比，都不是前端的混合法"
+  },
+  "videos": {
+    "universal-round2-20260826/datasets/titration-BV1TV411Y7M9": [
+      [0, 126, "background"], [126, 140, "read_instrument"], [140, 168, "drip_titrate"], [168, 196, "pour_transfer"],
+      [238, 252, "handle_equipment"], [252, 266, "drip_titrate"], [280, 308, "pour_transfer"], [322, 350, "read_instrument"],
+      [350, 378, "drip_titrate"], [378, 406, "read_instrument"], [406, 462, "handle_equipment"], [462, 574, "drip_titrate"],
+      [588, 602, "drip_titrate"], [602, 664, "background"]
+    ],
+    "universal-round3-20260827/datasets/titration-2-BV1j7411f7gv": [
+      [0, 30, "background"], [30, 60, "pour_transfer"], [70, 90, "background"], [90, 100, "read_instrument"],
+      [100, 130, "pour_transfer"], [130, 140, "background"], [160, 180, "handle_equipment"], [190, 230, "pour_transfer"],
+      [260, 320, "drip_titrate"], [320, 330, "background"], [330, 380, "drip_titrate"], [380, 390, "observe_result"],
+      [390, 400, "background"], [400, 430, "drip_titrate"], [430, 440, "observe_result"], [440, 471, "background"]
+    ],
+    "universal-round2-20260826/datasets/microscope-BV1cbzNBjEcq": [
+      [0, 36, "background"], [36, 66, "handle_equipment"], [66, 180, "microscope_operate"], [180, 186, "observe_result"],
+      [198, 246, "microscope_operate"], [246, 264, "handle_equipment"], [270, 274, "background"]
+    ],
+    "universal-round3-20260827/datasets/microscope-2-BV1FN411V7EC": [
+      [0, 27, "background"], [27, 36, "handle_equipment"], [36, 396, "microscope_operate"], [396, 405, "handle_equipment"]
+    ],
+    "universal-round3-20260827/datasets/microscope-3-BV1uZ4y117Um": [
+      [0, 49, "background"], [56, 84, "handle_equipment"], [84, 189, "microscope_operate"], [189, 203, "background"],
+      [203, 280, "microscope_operate"], [280, 301, "handle_equipment"], [308, 331, "background"]
+    ],
+    "universal-round2-20260826/datasets/refraction-BV1CF411j75M": [
+      [0, 10, "background"], [10, 60, "adjust_instrument"], [60, 70, "background"], [70, 120, "adjust_instrument"],
+      [120, 140, "read_instrument"], [140, 160, "adjust_instrument"], [160, 180, "read_instrument"], [180, 210, "background"],
+      [210, 270, "adjust_instrument"], [270, 280, "background"], [280, 370, "adjust_instrument"], [370, 410, "read_instrument"],
+      [420, 436, "background"]
+    ],
+    "universal-round3-20260827/datasets/refraction-7-BV1MB4y1Q71W": [
+      [0, 126, "background"], [126, 252, "adjust_instrument"], [252, 293, "background"]
+    ],
+    "universal-round3-20260827/datasets/refraction-10-BV1gnszzzEE5": [
+      [14, 70, "handle_equipment"], [70, 126, "adjust_instrument"], [140, 322, "adjust_instrument"], [322, 406, "read_instrument"],
+      [406, 434, "write_record"], [434, 490, "adjust_instrument"], [490, 518, "read_instrument"], [518, 662, "write_record"]
+    ],
+    "universal-round2-20260826/datasets/dna-demo-BV19p411f7yC": [
+      [0, 88, "background"], [99, 132, "pour_transfer"], [132, 143, "stir_mix"], [154, 176, "filter"], [187, 209, "pour_transfer"],
+      [242, 253, "pour_transfer"], [253, 275, "filter"], [286, 297, "pour_transfer"], [297, 308, "stir_mix"], [308, 330, "pour_transfer"],
+      [341, 352, "stir_mix"], [407, 418, "observe_result"], [418, 451, "handle_equipment"], [451, 495, "heat"], [495, 513, "observe_result"]
+    ],
+    "universal-round2-20260826/datasets/dna-operation-BV1qk4y1d7Jv": [
+      [0, 81, "background"], [90, 108, "filter"], [117, 135, "stir_mix"], [135, 153, "pour_transfer"], [171, 180, "background"],
+      [180, 189, "filter"], [189, 198, "background"], [225, 234, "background"], [234, 243, "filter"], [270, 288, "stir_mix"],
+      [288, 324, "handle_equipment"], [333, 342, "heat"], [342, 351, "observe_result"], [351, 413, "background"]
+    ],
+    "universal-round3-20260827/datasets/dna-5-BV1jY41177Qi": [
+      [15, 25, "pour_transfer"], [30, 40, "pour_transfer"], [40, 55, "stir_mix"], [60, 70, "pour_transfer"], [85, 95, "observe_result"],
+      [100, 130, "observe_result"], [130, 139, "background"]
+    ],
+    "universal-round3-20260827/datasets/dna-6-BV1V17czpEgB": [
+      [0, 5, "background"], [5, 25, "handle_equipment"], [35, 50, "pour_transfer"], [55, 90, "pour_transfer"], [90, 105, "heat"],
+      [105, 120, "observe_result"]
+    ],
+    "universal-round2-20260826/datasets/specific-heat-operation-BV16ZV1z7Epj": [
+      [0, 10, "background"], [10, 30, "handle_equipment"], [30, 40, "read_instrument"], [40, 60, "weigh"], [60, 100, "handle_equipment"],
+      [100, 180, "read_instrument"], [180, 270, "handle_equipment"], [270, 443, "read_instrument"]
+    ],
+    "universal-round2-20260826/datasets/specific-heat-university-BV1xX4y1u7Dy": [
+      [18, 30, "adjust_instrument"], [36, 42, "write_record"], [54, 72, "adjust_instrument"], [96, 108, "adjust_instrument"],
+      [150, 192, "adjust_instrument"], [228, 240, "read_instrument"], [258, 282, "read_instrument"]
+    ],
+    "universal-round3-20260827/datasets/specificheat-1-BV1CvQGBBERQ": [
+      [16, 32, "background"], [32, 64, "adjust_instrument"], [64, 112, "handle_equipment"], [112, 176, "adjust_instrument"],
+      [192, 208, "background"], [224, 288, "adjust_instrument"], [304, 464, "read_instrument"], [480, 672, "background"],
+      [688, 752, "adjust_instrument"]
+    ],
+    "universal-round3-20260827/datasets/specificheat-5-BV1A14y1V7DJ": [
+      [32, 48, "background"], [64, 128, "handle_equipment"], [160, 208, "read_instrument"], [208, 240, "background"],
+      [240, 256, "read_instrument"], [272, 304, "handle_equipment"], [320, 368, "read_instrument"], [400, 416, "background"],
+      [432, 464, "read_instrument"], [480, 512, "background"], [528, 544, "handle_equipment"], [592, 656, "read_instrument"],
+      [656, 688, "handle_equipment"], [720, 750, "read_instrument"]
+    ],
+    "electrical-circuit-20260826/datasets/BV1sRMUeQEoN": [
+      [28, 35, "handle_equipment"], [49, 63, "write_record"], [63, 77, "adjust_instrument"], [84, 112, "write_record"],
+      [133, 140, "write_record"], [140, 161, "handle_equipment"], [168, 175, "write_record"], [182, 196, "handle_equipment"],
+      [301, 315, "read_instrument"]
+    ]
+  }
+}

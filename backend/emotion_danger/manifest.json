@@ -1,11 +1,11 @@
 {
   "package": "emotion-and-danger-detection-models",
-  "createdAt": "2026-09-22",
+  "createdAt": "2026-09-03",
   "files": [
     {
       "path": "README.md",
-      "bytes": 2121,
-      "sha256": "9100d279dfdb237e28b778925b03dc6b6cc5e13cefe41ca5759d16dfb67d260"
+      "bytes": 1846,
+      "sha256": "33632ce3883a09aa19e0afbe6513ca8d88c61b1e4fe938163c846326ecd1bbbe"
     },
     {
       "path": "danger/behavior/behavior-model.json",
@@ -16,6 +16,16 @@
       "path": "danger/behavior/metrics-summary.json",
       "bytes": 3584,
       "sha256": "3906b4ce9399bb9759d78a3216bef59c6808ddcaf3d1d0612c8defbdfe3f6852"
+    },
+    {
+      "path": "danger/behavior/stgcnpp-behavior.json",
+      "bytes": 2960,
+      "sha256": "92588f64a76957298fc1e2c2b8f6092723d779162f6d5c354f382f8d0bd66e7e"
+    },
+    {
+      "path": "danger/behavior/stgcnpp-behavior.onnx",
+      "bytes": 411165,
+      "sha256": "f25ae4dfcc99302128dfc28d50f78513d60a4d945713305a045e5bea71298d18"
     },
     {
       "path": "danger/objects/detector-config.json",
@@ -48,9 +58,19 @@
       "sha256": "607101d7fcde9b379fb0059bda2dc57413cd4cbf43a4b2192a9a98ff5aad090e"
     },
     {
+      "path": "emotion/face_detection_yunet_2023mar.onnx",
+      "bytes": 232589,
+      "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4"
+    },
+    {
       "path": "emotion/metrics-summary.json",
       "bytes": 6838,
       "sha256": "ca453dae474f12a6418026144cc732dbdb3927edb5ef210312edf81e1b42fd40"
+    },
+    {
+      "path": "emotion/vit-emotion-int8.onnx",
+      "bytes": 23210428,
+      "sha256": "3bd6231c387dd35badbf21247b035fd323f13b8ac5a7e21def56b8d64b463ee1"
     },
     {
       "path": "emotion/vit_emotion_seven.json",
@@ -61,6 +81,11 @@
       "path": "emotion/vit_emotion_seven_int8.onnx",
       "bytes": 23210040,
       "sha256": "76b13e8a0256736450fa006d4dabb59166a26596abe8bb164d0e27f3fd2e26dc"
+    },
+    {
+      "path": "emotion/vit_emotion_seven_protected_blend.onnx",
+      "bytes": 87009252,
+      "sha256": "f2996119f941a1530c59c8f43501c92d7777b2363fe22a8ad02ce082f4fee56d"
     }
   ]
 }

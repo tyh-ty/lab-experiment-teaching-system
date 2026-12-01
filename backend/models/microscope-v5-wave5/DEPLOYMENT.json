@@ -1,0 +1,140 @@
+{
+  "model_id": "microscope-v5-wave5-vjepa2",
+  "experiment_types": [
+    "microscope"
+  ],
+  "created_at": "2026-11-30T09:09:35.620537+00:00",
+  "env_var": "LAB_MICROSCOPE_MODEL",
+  "enable_value": "wave5_v5",
+  "default_value": "universal",
+  "rollback_artifact": "backend/models/microscope-specialist",
+  "actions": [
+    "background",
+    "handle_equipment",
+    "pour_transfer",
+    "drip_titrate",
+    "stir_mix",
+    "filter",
+    "heat",
+    "weigh",
+    "read_instrument",
+    "adjust_instrument",
+    "microscope_operate",
+    "write_record",
+    "observe_result",
+    "ph_paper",
+    "solid_handling",
+    "fine_tools",
+    "chromatography",
+    "tlc",
+    "measure_length",
+    "measure_diameter",
+    "release_timing",
+    "observe_timing",
+    "pull_scale",
+    "hang_weight",
+    "wire_connect",
+    "insert_pin"
+  ],
+  "dilations": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "feature_layout": {
+    "total_dim": 13570,
+    "segments": [
+      "rgb_window_4608",
+      "dino_window_4608",
+      "hand_window_2304",
+      "hand_seen_1",
+      "vjepa2_0.5hz_2048",
+      "has_vjepa_1"
+    ]
+  },
+  "serving_config": {
+    "action_model": "universal_v5",
+    "vjepa2_stride_frames": 10,
+    "temperature": 0.9,
+    "temporal_decoder": "viterbi",
+    "viterbi_stay_bonus": 2.0,
+    "viterbi_order_penalty": 1.0
+  },
+  "benchmarks": {
+    "confirm_v2_by_experiment": {
+      "microscope": {
+        "window_acc": 0.72238,
+        "macro_f1": 0.547,
+        "grounded_step": 0.9,
+        "f1@0.25": 0.741935,
+        "f1@0.50": 0.548387,
+        "edit": 0.795
+      }
+    },
+    "extra_blind_by_experiment": {
+      "microscope": {
+        "window_acc": 0.441008,
+        "macro_f1": 0.407986,
+        "grounded_step": 1.0,
+        "f1@0.25": 0.64,
+        "f1@0.50": 0.56,
+        "edit": 0.714286
+      }
+    }
+  },
+  "total_files": 7,
+  "all_sha256_identical": true,
+  "files": [
+    {
+      "file": "config.json",
+      "bytes": 846,
+      "sha256_source": "bf83ca0990bfc0c6cc639d6abf0a03c5d2356fe859875e6d25fd52453e2aeed9",
+      "sha256_copy": "bf83ca0990bfc0c6cc639d6abf0a03c5d2356fe859875e6d25fd52453e2aeed9",
+      "identical": true
+    },
+    {
+      "file": "norm.npz",
+      "bytes": 97739,
+      "sha256_source": "f78d63b16e449ee3cef7a2051c93fbc422db02e2210668cad20290a21990d12a",
+      "sha256_copy": "f78d63b16e449ee3cef7a2051c93fbc422db02e2210668cad20290a21990d12a",
+      "identical": true
+    },
+    {
+      "file": "member-0.pt",
+      "bytes": 9737097,
+      "sha256_source": "f3b0e8ef841edebd4be0ab8bf70a0f8e3c5f65118fa2faaabdcb0146c992f851",
+      "sha256_copy": "f3b0e8ef841edebd4be0ab8bf70a0f8e3c5f65118fa2faaabdcb0146c992f851",
+      "identical": true
+    },
+    {
+      "file": "member-1.pt",
+      "bytes": 9737097,
+      "sha256_source": "55893ad86ce84c8362756b19c32167395d92b86d05fa37876cae4fc68d74d72a",
+      "sha256_copy": "55893ad86ce84c8362756b19c32167395d92b86d05fa37876cae4fc68d74d72a",
+      "identical": true
+    },
+    {
+      "file": "member-2.pt",
+      "bytes": 9737097,
+      "sha256_source": "b054687e4249bdbff554f384d430963d78ea9f1fce212a35a7850ac51ff84a6b",
+      "sha256_copy": "b054687e4249bdbff554f384d430963d78ea9f1fce212a35a7850ac51ff84a6b",
+      "identical": true
+    },
+    {
+      "file": "member-3.pt",
+      "bytes": 9737097,
+      "sha256_source": "9ccdff14d27cbba579d818ddb16889029a9188b98ac915b7f2977e459a43b85a",
+      "sha256_copy": "9ccdff14d27cbba579d818ddb16889029a9188b98ac915b7f2977e459a43b85a",
+      "identical": true
+    },
+    {
+      "file": "member-4.pt",
+      "bytes": 9737097,
+      "sha256_source": "a3e513619032b2f7d329d9ede6fc4f64c20c076a6cfda57d8c71de1132249052",
+      "sha256_copy": "a3e513619032b2f7d329d9ede6fc4f64c20c076a6cfda57d8c71de1132249052",
+      "identical": true
+    }
+  ]
+}

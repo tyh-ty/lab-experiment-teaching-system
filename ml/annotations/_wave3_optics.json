@@ -1,0 +1,21 @@
+{
+  "experiment": "optics",
+  "videos": [
+    {
+      "bvid": "BV1w7411n7KL",
+      "uploader": "理科事典",
+      "duration_s": 223.9,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\optics\\raw\\BV1w7411n7KL.mp4",
+      "segments": [
+        [7, 25, "handle_equipment"],
+        [25, 35, "write_record"],
+        [35, 45, "handle_equipment"],
+        [45, 58, "write_record"],
+        [60, 115, "insert_pin"],
+        [115, 124, "handle_equipment"],
+        [125, 155, "write_record"],
+        [155, 170, "read_instrument"]
+      ]
+    }
+  ]
+}

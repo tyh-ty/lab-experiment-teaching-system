@@ -1,0 +1,40 @@
+{
+ "actions": [
+  "background",
+  "handle_equipment",
+  "pour_transfer",
+  "drip_titrate",
+  "stir_mix",
+  "filter",
+  "heat",
+  "weigh",
+  "read_instrument",
+  "adjust_instrument",
+  "microscope_operate",
+  "write_record",
+  "observe_result",
+  "ph_paper",
+  "solid_handling",
+  "fine_tools",
+  "chromatography",
+  "tlc",
+  "measure_length",
+  "measure_diameter",
+  "release_timing",
+  "observe_timing",
+  "pull_scale",
+  "hang_weight",
+  "wire_connect",
+  "insert_pin"
+ ],
+ "arms": [
+  "dino",
+  "dinohand"
+ ],
+ "temperature": 0.9,
+ "members": 5,
+ "backbone": "facebook/dinov2-base CLS tokens, ImageNet normalization, 224 input",
+ "global_views": "image_views pad and center, 1536 per frame, centered by video mean",
+ "hand_view": "crop_square around fill_boxes hand box, 768 per frame, frames without box count as the video mean",
+ "windows": "semantic.window_inputs for dino, train_hand_context_model.hand_inputs for dinohand; 5 FPS, 6 context frames, step 3"
+}

@@ -1,0 +1,41 @@
+{
+  "experiment": "optics",
+  "videos": [
+    {
+      "bvid": "BV1JSRcBgE36",
+      "uploader": "西西的观影区",
+      "duration_s": 238.9,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave6-optics-20261130\\optics\\raw\\BV1JSRcBgE36.mp4",
+      "segments": [
+        [15.0, 35.0, "write_record"],
+        [35.0, 80.0, "handle_equipment"],
+        [80.0, 135.0, "insert_pin"],
+        [135.0, 205.0, "write_record"],
+        [205.0, 210.0, "read_instrument"]
+      ]
+    },
+    {
+      "bvid": "BV1Tu1SzJEmb",
+      "uploader": "格里塞乌斯",
+      "duration_s": 76.8,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave6-optics-20261130\\optics\\raw\\BV1Tu1SzJEmb.mp4",
+      "segments": [
+        [0.0, 20.0, "write_record"],
+        [20.0, 40.0, "handle_equipment"],
+        [40.0, 76.8, "insert_pin"]
+      ]
+    },
+    {
+      "bvid": "BV1gE6SBRE5k",
+      "uploader": "骏骏Sugeon",
+      "duration_s": 177.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave6-optics-20261130\\optics\\raw\\BV1gE6SBRE5k.mp4",
+      "segments": [
+        [0.0, 25.0, "handle_equipment"],
+        [25.0, 50.0, "insert_pin"],
+        [50.0, 65.0, "handle_equipment"],
+        [65.0, 177.6, "insert_pin"]
+      ]
+    }
+  ]
+}

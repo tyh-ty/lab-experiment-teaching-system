@@ -1,0 +1,82 @@
+{
+  "experiment": "precipitation",
+  "videos": [
+    {
+      "bvid": "BV1omNB6nEFj",
+      "uploader": "学而优课堂",
+      "duration_s": 127.9,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\precipitation\\raw\\BV1omNB6nEFj.mp4",
+      "segments": [
+        [0, 75, "filter"],
+        [90, 116, "filter"],
+        [116, 127.9, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1f64y1a7vM",
+      "uploader": "冬瓜化学",
+      "duration_s": 231.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\precipitation\\raw\\BV1f64y1a7vM.mp4",
+      "segments": [
+        [75, 86, "drip_titrate"],
+        [86, 95, "observe_result"],
+        [95, 110, "drip_titrate"],
+        [115, 125, "observe_result"],
+        [135, 146, "drip_titrate"],
+        [146, 156, "observe_result"],
+        [156, 166, "drip_titrate"],
+        [166, 180, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1No4y1F7Pn",
+      "uploader": "人生海海山山已川",
+      "duration_s": 259.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\precipitation\\raw\\BV1No4y1F7Pn.mp4",
+      "segments": [
+        [30, 50, "pour_transfer"],
+        [50, 65, "drip_titrate"],
+        [65, 76, "pour_transfer"],
+        [77, 100, "stir_mix"],
+        [102, 185, "filter"],
+        [187, 250, "filter"]
+      ]
+    },
+    {
+      "bvid": "BV1tf4y1g71B",
+      "uploader": "大工无机",
+      "duration_s": 254.8,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\precipitation\\raw\\BV1tf4y1g71B.mp4",
+      "segments": [
+        [5, 60, "filter"],
+        [75, 110, "filter"],
+        [110, 118, "pour_transfer"],
+        [118, 182, "filter"],
+        [225, 240, "observe_result"],
+        [240, 250, "pour_transfer"]
+      ]
+    },
+    {
+      "bvid": "BV1yy4y1b73d",
+      "uploader": "乐乐课堂-天天练APP",
+      "duration_s": 193.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\precipitation\\raw\\BV1yy4y1b73d.mp4",
+      "segments": [
+        [35, 45, "pour_transfer"],
+        [45, 55, "stir_mix"],
+        [55, 100, "filter"],
+        [115, 142, "stir_mix"]
+      ]
+    },
+    {
+      "bvid": "BV1tS4y1Y7wo",
+      "uploader": "从不0721",
+      "duration_s": 261.2,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\precipitation\\raw\\BV1tS4y1Y7wo.mp4",
+      "segments": [
+        [15, 105, "filter"],
+        [105, 155, "filter"]
+      ]
+    }
+  ]
+}

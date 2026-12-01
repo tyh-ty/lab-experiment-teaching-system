@@ -1,0 +1,63 @@
+{
+ "kind": "universal-refit",
+ "actions": [
+  "background",
+  "handle_equipment",
+  "pour_transfer",
+  "drip_titrate",
+  "stir_mix",
+  "filter",
+  "heat",
+  "weigh",
+  "read_instrument",
+  "adjust_instrument",
+  "microscope_operate",
+  "write_record",
+  "observe_result",
+  "ph_paper",
+  "solid_handling",
+  "fine_tools",
+  "chromatography",
+  "tlc",
+  "measure_length",
+  "measure_diameter",
+  "release_timing",
+  "observe_timing",
+  "pull_scale",
+  "hang_weight",
+  "wire_connect",
+  "insert_pin"
+ ],
+ "arms": [
+  "rgb",
+  "dino",
+  "dinohand"
+ ],
+ "blendWeight": 0.58,
+ "members": 5,
+ "postprocess": {
+  "fusion": 1.0,
+  "temperature": 0.7,
+  "weak_bias": 0.0,
+  "smoothing_windows": 1,
+  "minimum_confidence": 0.4,
+  "minimum_segment_seconds": 2.0
+ },
+ "recipe": "obs+masked",
+ "realTrainVideos": [
+  "v01",
+  "v02",
+  "v04",
+  "v05",
+  "v06",
+  "v07",
+  "v09",
+  "v10",
+  "v11",
+  "v13",
+  "v14",
+  "v16",
+  "v17"
+ ],
+ "script": "ml/train_pendulum_round5.py test"
+}

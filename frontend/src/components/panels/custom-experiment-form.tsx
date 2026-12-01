@@ -6,7 +6,6 @@ import { Plus, Trash2, Loader2, X, Beaker, CheckCircle2 } from 'lucide-react';
 export interface CustomStep {
   name: string;
   actionType: string;
-  keywords?: string;
 }
 
 export interface CustomExperiment {
@@ -44,17 +43,7 @@ export const ACTION_TYPES = [
   { value: 'mount', label: '取镜安放', desc: '生物：取显微镜/装片' },
 ];
 
-const BACKEND_URL = 'http://localhost:5001';
-
-/** 获取/生成持久用户 ID（浏览器 localStorage），用于自定义实验的用户隔离 */
-export function getUserId(): string {
-  let uid = localStorage.getItem('lab_user_id');
-  if (!uid) {
-    uid = 'u' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
-    localStorage.setItem('lab_user_id', uid);
-  }
-  return uid;
-}
+const CUSTOM_EXPERIMENTS_API = '/api/experiments/custom';
 
 export function useCustomExperiments(subject?: string) {
   const [experiments, setExperiments] = useState<CustomExperiment[]>([]);
@@ -63,9 +52,11 @@ export function useCustomExperiments(subject?: string) {
   const refresh = useCallback(async () => {
     setLoading(true);
     try {
-      const params = new URLSearchParams({ userId: getUserId() });
+      const params = new URLSearchParams();
       if (subject) params.set('subject', subject);
-      const res = await fetch(`${BACKEND_URL}/api/experiments/custom?${params.toString()}`);
+      const query = params.toString();
+      const res = await fetch(`${CUSTOM_EXPERIMENTS_API}${query ? `?${query}` : ''}`);
+      if (!res.ok) return;
       const data = await res.json();
       setExperiments(data.experiments || []);
     } catch {
@@ -91,7 +82,7 @@ export function CustomExperimentForm({ subject, initial, onCreated, onCancel }: 
   const [description, setDescription] = useState(initial?.description || '');
   const [steps, setSteps] = useState<CustomStep[]>(
     initial?.steps?.length
-      ? initial.steps.map((s) => ({ name: s.name, actionType: s.actionType, keywords: s.keywords }))
+      ? initial.steps.map((s) => ({ name: s.name, actionType: s.actionType }))
       : [
           { name: '', actionType: 'operate' },
           { name: '', actionType: 'observe' },
@@ -123,20 +114,18 @@ export function CustomExperimentForm({ subject, initial, onCreated, onCancel }: 
     setSubmitting(true);
     try {
       const url = isEditing
-        ? `${BACKEND_URL}/api/experiments/custom/${initial!.id}`
-        : `${BACKEND_URL}/api/experiments/custom`;
+        ? `${CUSTOM_EXPERIMENTS_API}/${encodeURIComponent(initial!.id)}`
+        : CUSTOM_EXPERIMENTS_API;
       const res = await fetch(url, {
         method: isEditing ? 'PUT' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          userId: getUserId(),
           subject: subject || 'physics',
           name: name.trim(),
           description: description.trim(),
           steps: steps.map(s => ({
             name: s.name.trim(),
             actionType: s.actionType,
-            keywords: s.keywords || '',
           })),
         }),
       });

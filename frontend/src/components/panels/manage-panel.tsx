@@ -26,9 +26,8 @@ export function ManagePanel({ subject }: { subject: SubjectId }) {
   const handleDelete = async (exp: CustomExperiment) => {
     if (!confirm(`确定要删除自定义实验“${exp.name}”吗？`)) return;
     try {
-      const { getUserId } = await import('./custom-experiment-form');
       const res = await fetch(
-        `http://localhost:5001/api/experiments/custom/${exp.id}?userId=${encodeURIComponent(getUserId())}`,
+        `/api/experiments/custom/${encodeURIComponent(exp.id)}`,
         { method: 'DELETE' }
       );
       if (!res.ok) {

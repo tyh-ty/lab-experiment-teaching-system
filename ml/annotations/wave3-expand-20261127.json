@@ -1,0 +1,1385 @@
+{
+  "schema_version": 1,
+  "by_experiment": {
+    "hooke_spring": [
+      {
+        "bvid": "BV1gD4y1S76j",
+        "uploader": "账号已注销",
+        "experiment": "hooke_spring",
+        "split": "train",
+        "duration_s": 325.1,
+        "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\hooke_spring\\raw\\BV1gD4y1S76j.mp4",
+        "segments": [
+          [
+            15,
+            50,
+            "handle_equipment"
+          ],
+          [
+            50,
+            56,
+            "read_instrument"
+          ],
+          [
+            58,
+            79,
+            "hang_weight"
+          ],
+          [
+            80,
+            85,
+            "read_instrument"
+          ],
+          [
+            85,
+            95,
+            "hang_weight"
+          ],
+          [
+            95,
+            100,
+            "read_instrument"
+          ],
+          [
+            102,
+            160,
+            "write_record"
+          ],
+          [
+            190,
+            195,
+            "handle_equipment"
+          ],
+          [
+            195,
+            200,
+            "read_instrument"
+          ],
+          [
+            200,
+            205,
+            "hang_weight"
+          ],
+          [
+            205,
+            210,
+            "read_instrument"
+          ],
+          [
+            210,
+            215,
+            "hang_weight"
+          ],
+          [
+            215,
+            220,
+            "read_instrument"
+          ],
+          [
+            220,
+            225,
+            "handle_equipment"
+          ],
+          [
+            225,
+            230,
+            "read_instrument"
+          ],
+          [
+            230,
+            235,
+            "handle_equipment"
+          ],
+          [
+            235,
+            240,
+            "hang_weight"
+          ],
+          [
+            240,
+            245,
+            "read_instrument"
+          ],
+          [
+            245,
+            250,
+            "hang_weight"
+          ],
+          [
+            250,
+            255,
+            "read_instrument"
+          ],
+          [
+            257,
+            300,
+            "write_record"
+          ]
+        ]
+      },
+      {
+        "bvid": "BV1tG41177BY",
+        "uploader": "学物理的小吴",
+        "experiment": "hooke_spring",
+        "split": "train",
+        "duration_s": 165.1,
+        "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\hooke_spring\\raw\\BV1tG41177BY.mp4",
+        "segments": [
+          [
+            20,
+            26,
+            "handle_equipment"
+          ],
+          [
+            40,
+            55,
+            "hang_weight"
+          ],
+          [
+            55,
+            70,
+            "handle_equipment"
+          ],
+          [
+            70,
+            76,
+            "hang_weight"
+          ],
+          [
+            76,
+            80,
+            "handle_equipment"
+          ],
+          [
+            90,
+            96,
+            "hang_weight"
+          ],
+          [
+            105,
+            116,
+            "hang_weight"
+          ],
+          [
+            125,
+            130,
+            "hang_weight"
+          ],
+          [
+            145,
+            150,
+            "read_instrument"
+          ],
+          [
+            155,
+            160,
+            "read_instrument"
+          ]
+        ]
+      },
+      {
+        "bvid": "BV18y2xB3E94",
+        "uploader": "唐长老收了神通吧",
+        "experiment": "hooke_spring",
+        "split": "train",
+        "duration_s": 290.6,
+        "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\hooke_spring\\raw\\BV18y2xB3E94.mp4",
+        "segments": [
+          [
+            60,
+            85,
+            "handle_equipment"
+          ],
+          [
+            85,
+            105,
+            "read_instrument"
+          ],
+          [
+            105,
+            110,
+            "hang_weight"
+          ],
+          [
+            110,
+            115,
+            "read_instrument"
+          ],
+          [
+            115,
+            125,
+            "handle_equipment"
+          ],
+          [
+            125,
+            130,
+            "read_instrument"
+          ],
+          [
+            130,
+            220,
+            "write_record"
+          ],
+          [
+            220,
+            226,
+            "hang_weight"
+          ],
+          [
+            226,
+            240,
+            "handle_equipment"
+          ],
+          [
+            260,
+            290,
+            "write_record"
+          ]
+        ]
+      }
+    ],
+    "organic": [
+      {
+        "bvid": "BV1ADxpebEYx",
+        "uploader": "中学实验相关",
+        "experiment": "organic",
+        "split": "blind",
+        "duration_s": 86.6,
+        "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\organic\\raw\\BV1ADxpebEYx.mp4",
+        "segments": [
+          [
+            10,
+            40,
+            "pour_transfer"
+          ],
+          [
+            40,
+            45,
+            "handle_equipment"
+          ],
+          [
+            45,
+            65,
+            "heat"
+          ],
+          [
+            65,
+            86,
+            "observe_result"
+          ]
+        ]
+      },
+      {
+        "bvid": "BV1yM4y1R7CZ",
+        "uploader": "杨桃啵啵_化学党",
+        "experiment": "organic",
+        "split": "blind",
+        "duration_s": 323.0,
+        "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\organic\\raw\\BV1yM4y1R7CZ.mp4",
+        "segments": [
+          [
+            72,
+            80,
+            "handle_equipment"
+          ],
+          [
+            80,
+            105,
+            "pour_transfer"
+          ],
+          [
+            105,
+            110,
+            "handle_equipment"
+          ],
+          [
+            110,
+            118,
+            "pour_transfer"
+          ],
+          [
+            120,
+            140,
+            "handle_equipment"
+          ],
+          [
+            140,
+            150,
+            "heat"
+          ],
+          [
+            150,
+            170,
+            "observe_result"
+          ],
+          [
+            170,
+            176,
+            "pour_transfer"
+          ],
+          [
+            176,
+            200,
+            "observe_result"
+          ],
+          [
+            200,
+            230,
+            "pour_transfer"
+          ],
+          [
+            230,
+            245,
+            "handle_equipment"
+          ],
+          [
+            245,
+            265,
+            "pour_transfer"
+          ],
+          [
+            265,
+            270,
+            "handle_equipment"
+          ],
+          [
+            270,
+            276,
+            "pour_transfer"
+          ],
+          [
+            276,
+            290,
+            "handle_equipment"
+          ],
+          [
+            290,
+            296,
+            "heat"
+          ],
+          [
+            296,
+            323,
+            "observe_result"
+          ]
+        ]
+      },
+      {
+        "bvid": "BV1dZb4zbEak",
+        "uploader": "石膏李",
+        "experiment": "organic",
+        "split": "train",
+        "duration_s": 202.6,
+        "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\organic\\raw\\BV1dZb4zbEak.mp4",
+        "segments": [
+          [
+            16,
+            20,
+            "handle_equipment"
+          ],
+          [
+            20,
+            26,
+            "heat"
+          ],
+          [
+            26,
+            55,
+            "observe_result"
+          ],
+          [
+            55,
+            65,
+            "handle_equipment"
+          ],
+          [
+            65,
+            95,
+            "heat"
+          ],
+          [
+            95,
+            115,
+            "observe_result"
+          ],
+          [
+            125,
+            158,
+            "pour_transfer"
+          ],
+          [
+            160,
+            184,
+            "heat"
+          ],
+          [
+            185,
+            195,
+            "handle_equipment"
+          ],
+          [
+            195,
+            202,
+            "observe_result"
+          ]
+        ]
+      },
+      {
+        "bvid": "BV1si4y1a7Cs",
+        "uploader": "zmarc",
+        "experiment": "organic",
+        "split": "train",
+        "duration_s": 115.9,
+        "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\organic\\raw\\BV1si4y1a7Cs.mp4",
+        "segments": [
+          [
+            7,
+            60,
+            "handle_equipment"
+          ],
+          [
+            60,
+            76,
+            "heat"
+          ],
+          [
+            76,
+            81,
+            "observe_result"
+          ],
+          [
+            81,
+            90,
+            "handle_equipment"
+          ],
+          [
+            90,
+            115,
+            "observe_result"
+          ]
+        ]
+      },
+      {
+        "bvid": "BV1wb4y1K7RM",
+        "uploader": "魔法化学实验室",
+        "experiment": "organic",
+        "split": "train",
+        "duration_s": 302.8,
+        "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\organic\\raw\\BV1wb4y1K7RM.mp4",
+        "segments": [
+          [
+            16,
+            21,
+            "pour_transfer"
+          ],
+          [
+            21,
+            26,
+            "handle_equipment"
+          ],
+          [
+            26,
+            31,
+            "heat"
+          ],
+          [
+            31,
+            50,
+            "handle_equipment"
+          ],
+          [
+            50,
+            55,
+            "observe_result"
+          ],
+          [
+            55,
+            75,
+            "pour_transfer"
+          ],
+          [
+            75,
+            80,
+            "handle_equipment"
+          ],
+          [
+            80,
+            100,
+            "heat"
+          ],
+          [
+            100,
+            105,
+            "observe_result"
+          ],
+          [
+            105,
+            130,
+            "pour_transfer"
+          ],
+          [
+            130,
+            140,
+            "observe_result"
+          ],
+          [
+            140,
+            150,
+            "pour_transfer"
+          ],
+          [
+            150,
+            170,
+            "handle_equipment"
+          ],
+          [
+            170,
+            195,
+            "pour_transfer"
+          ],
+          [
+            195,
+            225,
+            "handle_equipment"
+          ],
+          [
+            225,
+            240,
+            "heat"
+          ],
+          [
+            240,
+            246,
+            "handle_equipment"
+          ],
+          [
+            246,
+            251,
+            "heat"
+          ],
+          [
+            251,
+            295,
+            "observe_result"
+          ]
+        ]
+      },
+      {
+        "bvid": "BV1Kz4y1k7A1",
+        "uploader": "氪化金",
+        "experiment": "organic",
+        "split": "train",
+        "duration_s": 256.1,
+        "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\organic\\raw\\BV1Kz4y1k7A1.mp4",
+        "segments": [
+          [
+            2,
+            25,
+            "pour_transfer"
+          ],
+          [
+            25,
+            55,
+            "handle_equipment"
+          ],
+          [
+            55,
+            70,
+            "observe_result"
+          ],
+          [
+            70,
+            100,
+            "pour_transfer"
+          ],
+          [
+            100,
+            130,
+            "handle_equipment"
+          ],
+          [
+            130,
+            140,
+            "pour_transfer"
+          ],
+          [
+            140,
+            145,
+            "handle_equipment"
+          ],
+          [
+            145,
+            165,
+            "pour_transfer"
+          ],
+          [
+            165,
+            185,
+            "handle_equipment"
+          ],
+          [
+            185,
+            205,
+            "heat"
+          ],
+          [
+            205,
+            235,
+            "observe_result"
+          ],
+          [
+            235,
+            245,
+            "handle_equipment"
+          ],
+          [
+            245,
+            256,
+            "observe_result"
+          ]
+        ]
+      },
+      {
+        "bvid": "BV12P411j7AH",
+        "uploader": "王者化学V",
+        "experiment": "organic",
+        "split": "train",
+        "duration_s": 195.6,
+        "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\organic\\raw\\BV12P411j7AH.mp4",
+        "segments": [
+          [
+            7,
+            20,
+            "handle_equipment"
+          ],
+          [
+            20,
+            26,
+            "heat"
+          ],
+          [
+            26,
+            45,
+            "observe_result"
+          ],
+          [
+            45,
+            60,
+            "handle_equipment"
+          ],
+          [
+            60,
+            90,
+            "heat"
+          ],
+          [
+            90,
+            110,
+            "observe_result"
+          ],
+          [
+            117,
+            150,
+            "pour_transfer"
+          ],
+          [
+            150,
+            180,
+            "heat"
+          ],
+          [
+            180,
+            190,
+            "handle_equipment"
+          ],
+          [
+            190,
+            195,
+            "observe_result"
+          ]
+        ]
+      },
+      {
+        "bvid": "BV1mQ4y1b7Zx",
+        "uploader": "爱喝西柚茶的西宫",
+        "experiment": "organic",
+        "split": "train",
+        "duration_s": 145.0,
+        "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\organic\\raw\\BV1mQ4y1b7Zx.mp4",
+        "segments": [
+          [
+            10,
+            15,
+            "pour_transfer"
+          ],
+          [
+            15,
+            20,
+            "handle_equipment"
+          ],
+          [
+            20,
+            30,
+            "pour_transfer"
+          ],
+          [
+            30,
+            40,
+            "handle_equipment"
+          ],
+          [
+            40,
+            55,
+            "heat"
+          ],
+          [
+            55,
+            60,
+            "pour_transfer"
+          ],
+          [
+            60,
+            75,
+            "handle_equipment"
+          ],
+          [
+            75,
+            81,
+            "pour_transfer"
+          ],
+          [
+            81,
+            86,
+            "handle_equipment"
+          ],
+          [
+            86,
+            91,
+            "pour_transfer"
+          ],
+          [
+            91,
+            96,
+            "handle_equipment"
+          ],
+          [
+            96,
+            101,
+            "pour_transfer"
+          ],
+          [
+            101,
+            106,
+            "observe_result"
+          ],
+          [
+            106,
+            111,
+            "handle_equipment"
+          ],
+          [
+            111,
+            126,
+            "pour_transfer"
+          ],
+          [
+            126,
+            136,
+            "handle_equipment"
+          ],
+          [
+            136,
+            141,
+            "heat"
+          ],
+          [
+            141,
+            145,
+            "observe_result"
+          ]
+        ]
+      },
+      {
+        "bvid": "BV1su411h7ve",
+        "uploader": "胡师傅的小酒来一杯",
+        "experiment": "organic",
+        "split": "train",
+        "duration_s": 300.1,
+        "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\organic\\raw\\BV1su411h7ve.mp4",
+        "segments": [
+          [
+            15,
+            40,
+            "pour_transfer"
+          ],
+          [
+            40,
+            85,
+            "handle_equipment"
+          ],
+          [
+            85,
+            150,
+            "pour_transfer"
+          ],
+          [
+            150,
+            290,
+            "handle_equipment"
+          ],
+          [
+            290,
+            300,
+            "observe_result"
+          ]
+        ]
+      }
+    ],
+    "microscope": [
+      {
+        "bvid": "BV1vL4y1g7EW",
+        "uploader": "ngxxczlwh",
+        "experiment": "microscope",
+        "split": "blind",
+        "duration_s": 306.8,
+        "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\microscope\\raw\\BV1vL4y1g7EW.mp4",
+        "segments": [
+          [
+            170,
+            180,
+            "handle_equipment"
+          ],
+          [
+            180,
+            215,
+            "microscope_operate"
+          ],
+          [
+            215,
+            220,
+            "observe_result"
+          ],
+          [
+            220,
+            235,
+            "handle_equipment"
+          ],
+          [
+            235,
+            270,
+            "microscope_operate"
+          ],
+          [
+            270,
+            285,
+            "observe_result"
+          ],
+          [
+            285,
+            300,
+            "handle_equipment"
+          ]
+        ]
+      },
+      {
+        "bvid": "BV1cY4y177by",
+        "uploader": "-MaxFang-",
+        "experiment": "microscope",
+        "split": "blind",
+        "duration_s": 131.5,
+        "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\microscope\\raw\\BV1cY4y177by.mp4",
+        "segments": [
+          [
+            20,
+            30,
+            "handle_equipment"
+          ],
+          [
+            30,
+            40,
+            "microscope_operate"
+          ],
+          [
+            40,
+            50,
+            "handle_equipment"
+          ],
+          [
+            50,
+            85,
+            "microscope_operate"
+          ],
+          [
+            85,
+            90,
+            "observe_result"
+          ],
+          [
+            90,
+            115,
+            "microscope_operate"
+          ],
+          [
+            115,
+            125,
+            "handle_equipment"
+          ]
+        ]
+      },
+      {
+        "bvid": "BV1ju411z7mj",
+        "uploader": "牛杂老师丶",
+        "experiment": "microscope",
+        "split": "train",
+        "duration_s": 299.1,
+        "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\microscope\\raw\\BV1ju411z7mj.mp4",
+        "segments": [
+          [
+            40,
+            60,
+            "handle_equipment"
+          ],
+          [
+            60,
+            90,
+            "microscope_operate"
+          ],
+          [
+            95,
+            110,
+            "handle_equipment"
+          ],
+          [
+            115,
+            160,
+            "microscope_operate"
+          ],
+          [
+            165,
+            170,
+            "handle_equipment"
+          ],
+          [
+            170,
+            180,
+            "observe_result"
+          ],
+          [
+            180,
+            185,
+            "microscope_operate"
+          ],
+          [
+            190,
+            225,
+            "write_record"
+          ],
+          [
+            240,
+            245,
+            "microscope_operate"
+          ],
+          [
+            245,
+            250,
+            "handle_equipment"
+          ],
+          [
+            250,
+            260,
+            "microscope_operate"
+          ],
+          [
+            260,
+            275,
+            "handle_equipment"
+          ]
+        ]
+      },
+      {
+        "bvid": "BV12gwHeYEPb",
+        "uploader": "心梦fly数理化",
+        "experiment": "microscope",
+        "split": "train",
+        "duration_s": 122.2,
+        "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\microscope\\raw\\BV12gwHeYEPb.mp4",
+        "segments": [
+          [
+            22,
+            35,
+            "handle_equipment"
+          ],
+          [
+            37,
+            85,
+            "microscope_operate"
+          ],
+          [
+            95,
+            105,
+            "handle_equipment"
+          ]
+        ]
+      },
+      {
+        "bvid": "BV1PH4y1s7wE",
+        "uploader": "神里降华",
+        "experiment": "microscope",
+        "split": "train",
+        "duration_s": 335.7,
+        "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\microscope\\raw\\BV1PH4y1s7wE.mp4",
+        "segments": [
+          [
+            17,
+            35,
+            "handle_equipment"
+          ],
+          [
+            37,
+            105,
+            "microscope_operate"
+          ],
+          [
+            115,
+            140,
+            "microscope_operate"
+          ],
+          [
+            140,
+            150,
+            "observe_result"
+          ],
+          [
+            155,
+            162,
+            "handle_equipment"
+          ],
+          [
+            162,
+            180,
+            "microscope_operate"
+          ],
+          [
+            180,
+            186,
+            "observe_result"
+          ],
+          [
+            190,
+            200,
+            "handle_equipment"
+          ],
+          [
+            200,
+            245,
+            "microscope_operate"
+          ],
+          [
+            250,
+            295,
+            "handle_equipment"
+          ]
+        ]
+      },
+      {
+        "bvid": "BV1KK411p7ME",
+        "uploader": "刘一手老师",
+        "experiment": "microscope",
+        "split": "train",
+        "duration_s": 255.7,
+        "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\microscope\\raw\\BV1KK411p7ME.mp4",
+        "segments": [
+          [
+            52,
+            65,
+            "handle_equipment"
+          ],
+          [
+            72,
+            100,
+            "microscope_operate"
+          ],
+          [
+            100,
+            105,
+            "observe_result"
+          ],
+          [
+            110,
+            125,
+            "handle_equipment"
+          ],
+          [
+            125,
+            160,
+            "microscope_operate"
+          ],
+          [
+            160,
+            165,
+            "observe_result"
+          ],
+          [
+            170,
+            185,
+            "handle_equipment"
+          ],
+          [
+            185,
+            215,
+            "microscope_operate"
+          ],
+          [
+            215,
+            225,
+            "handle_equipment"
+          ]
+        ]
+      },
+      {
+        "bvid": "BV1Zh4y1b7Qp",
+        "uploader": "酒陌汀",
+        "experiment": "microscope",
+        "split": "train",
+        "duration_s": 128.2,
+        "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\microscope\\raw\\BV1Zh4y1b7Qp.mp4",
+        "segments": [
+          [
+            17,
+            35,
+            "microscope_operate"
+          ],
+          [
+            35,
+            50,
+            "handle_equipment"
+          ],
+          [
+            50,
+            90,
+            "microscope_operate"
+          ],
+          [
+            100,
+            106,
+            "observe_result"
+          ],
+          [
+            108,
+            115,
+            "microscope_operate"
+          ],
+          [
+            115,
+            124,
+            "handle_equipment"
+          ],
+          [
+            124,
+            128,
+            "microscope_operate"
+          ]
+        ]
+      }
+    ],
+    "cell": [
+      {
+        "bvid": "BV1ug4y1o7Qu",
+        "uploader": "青柠有点甜ss",
+        "experiment": "cell",
+        "split": "eval",
+        "duration_s": 250.3,
+        "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\cell\\raw\\BV1ug4y1o7Qu.mp4",
+        "segments": [
+          [
+            42,
+            50,
+            "drip_titrate"
+          ],
+          [
+            50,
+            68,
+            "fine_tools"
+          ],
+          [
+            70,
+            82,
+            "handle_equipment"
+          ],
+          [
+            82,
+            90,
+            "microscope_operate"
+          ],
+          [
+            90,
+            100,
+            "observe_result"
+          ],
+          [
+            100,
+            105,
+            "drip_titrate"
+          ],
+          [
+            105,
+            130,
+            "microscope_operate"
+          ],
+          [
+            130,
+            135,
+            "drip_titrate"
+          ],
+          [
+            135,
+            150,
+            "microscope_operate"
+          ],
+          [
+            150,
+            175,
+            "observe_result"
+          ],
+          [
+            177,
+            185,
+            "drip_titrate"
+          ],
+          [
+            185,
+            205,
+            "microscope_operate"
+          ],
+          [
+            205,
+            220,
+            "drip_titrate"
+          ],
+          [
+            220,
+            230,
+            "microscope_operate"
+          ],
+          [
+            230,
+            248,
+            "observe_result"
+          ]
+        ]
+      },
+      {
+        "bvid": "BV1nU4y1371U",
+        "uploader": "植物显微观察",
+        "experiment": "cell",
+        "split": "eval",
+        "duration_s": 304.4,
+        "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\cell\\raw\\BV1nU4y1371U.mp4",
+        "segments": [
+          [
+            155,
+            170,
+            "fine_tools"
+          ],
+          [
+            170,
+            176,
+            "handle_equipment"
+          ],
+          [
+            176,
+            181,
+            "microscope_operate"
+          ],
+          [
+            181,
+            190,
+            "observe_result"
+          ],
+          [
+            190,
+            205,
+            "drip_titrate"
+          ],
+          [
+            205,
+            210,
+            "microscope_operate"
+          ],
+          [
+            210,
+            230,
+            "observe_result"
+          ],
+          [
+            230,
+            255,
+            "drip_titrate"
+          ],
+          [
+            255,
+            260,
+            "microscope_operate"
+          ],
+          [
+            260,
+            300,
+            "observe_result"
+          ]
+        ]
+      }
+    ],
+    "optics": [
+      {
+        "bvid": "BV1w7411n7KL",
+        "uploader": "理科事典",
+        "experiment": "optics",
+        "split": "eval",
+        "duration_s": 223.9,
+        "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\optics\\raw\\BV1w7411n7KL.mp4",
+        "segments": [
+          [
+            7,
+            25,
+            "handle_equipment"
+          ],
+          [
+            25,
+            35,
+            "write_record"
+          ],
+          [
+            35,
+            45,
+            "handle_equipment"
+          ],
+          [
+            45,
+            58,
+            "write_record"
+          ],
+          [
+            60,
+            115,
+            "insert_pin"
+          ],
+          [
+            115,
+            124,
+            "handle_equipment"
+          ],
+          [
+            125,
+            155,
+            "write_record"
+          ],
+          [
+            155,
+            170,
+            "read_instrument"
+          ]
+        ]
+      }
+    ]
+  }
+}

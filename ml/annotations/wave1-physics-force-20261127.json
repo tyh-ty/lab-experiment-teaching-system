@@ -1,0 +1,886 @@
+{
+  "schema_version": 1,
+  "videos": [
+    {
+      "bvid": "BV1HJ41177To",
+      "experiment": "parallelogram",
+      "split": "blind",
+      "duration_s": 164.9,
+      "local_path": "d:\\project_20260718_102644\\datasets\\wave1-physics-force-20261127\\parallelogram\\raw\\BV1HJ41177To.mp4",
+      "segments": [
+        [
+          0.0,
+          48.0,
+          "handle_equipment"
+        ],
+        [
+          48.0,
+          103.0,
+          "pull_scale"
+        ],
+        [
+          103.0,
+          164.9,
+          "write_record"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1vbzFYhEg4",
+      "experiment": "parallelogram",
+      "split": "blind",
+      "duration_s": 266.6,
+      "local_path": "d:\\project_20260718_102644\\datasets\\wave1-physics-force-20261127\\parallelogram\\raw\\BV1vbzFYhEg4.mp4",
+      "segments": [
+        [
+          0.0,
+          10.0,
+          "background"
+        ],
+        [
+          10.0,
+          51.0,
+          "handle_equipment"
+        ],
+        [
+          51.0,
+          99.0,
+          "pull_scale"
+        ],
+        [
+          99.0,
+          213.0,
+          "write_record"
+        ],
+        [
+          213.0,
+          219.0,
+          "background"
+        ],
+        [
+          219.0,
+          226.0,
+          "handle_equipment"
+        ],
+        [
+          226.0,
+          238.0,
+          "pull_scale"
+        ],
+        [
+          238.0,
+          266.6,
+          "background"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1XK411m7kd",
+      "experiment": "parallelogram",
+      "split": "blind",
+      "duration_s": 187.8,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave1-physics-force-batch2-20261127\\parallelogram\\raw\\BV1XK411m7kd.mp4",
+      "segments": [
+        [
+          0.0,
+          5.0,
+          "background"
+        ],
+        [
+          5.0,
+          35.0,
+          "handle_equipment"
+        ],
+        [
+          35.0,
+          75.0,
+          "pull_scale"
+        ],
+        [
+          75.0,
+          80.0,
+          "background"
+        ],
+        [
+          80.0,
+          100.0,
+          "pull_scale"
+        ],
+        [
+          100.0,
+          110.0,
+          "background"
+        ],
+        [
+          110.0,
+          155.0,
+          "write_record"
+        ],
+        [
+          155.0,
+          160.0,
+          "background"
+        ],
+        [
+          160.0,
+          170.0,
+          "pull_scale"
+        ],
+        [
+          170.0,
+          185.0,
+          "write_record"
+        ],
+        [
+          185.0,
+          187.8,
+          "background"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1de4y1u7kf",
+      "experiment": "parallelogram",
+      "split": "train",
+      "duration_s": 193.5,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave1-physics-force-batch2-20261127\\parallelogram\\raw\\BV1de4y1u7kf.mp4",
+      "segments": [
+        [
+          0.0,
+          20.0,
+          "background"
+        ],
+        [
+          20.0,
+          50.0,
+          "handle_equipment"
+        ],
+        [
+          50.0,
+          80.0,
+          "pull_scale"
+        ],
+        [
+          80.0,
+          100.0,
+          "background"
+        ],
+        [
+          100.0,
+          145.0,
+          "write_record"
+        ],
+        [
+          145.0,
+          193.5,
+          "background"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1bE411F7Ri",
+      "experiment": "parallelogram",
+      "split": "train",
+      "duration_s": 268.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave1-physics-force-batch2-20261127\\parallelogram\\raw\\BV1bE411F7Ri.mp4",
+      "segments": [
+        [
+          0.0,
+          5.0,
+          "background"
+        ],
+        [
+          5.0,
+          25.0,
+          "handle_equipment"
+        ],
+        [
+          25.0,
+          35.0,
+          "pull_scale"
+        ],
+        [
+          35.0,
+          50.0,
+          "background"
+        ],
+        [
+          50.0,
+          85.0,
+          "pull_scale"
+        ],
+        [
+          85.0,
+          115.0,
+          "handle_equipment"
+        ],
+        [
+          115.0,
+          125.0,
+          "pull_scale"
+        ],
+        [
+          125.0,
+          160.0,
+          "handle_equipment"
+        ],
+        [
+          160.0,
+          200.0,
+          "pull_scale"
+        ],
+        [
+          200.0,
+          235.0,
+          "write_record"
+        ],
+        [
+          235.0,
+          260.0,
+          "pull_scale"
+        ],
+        [
+          260.0,
+          268.6,
+          "background"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1DeEgzyEDN",
+      "experiment": "parallelogram",
+      "split": "train",
+      "duration_s": 283.9,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave1-physics-force-batch2-20261127\\parallelogram\\raw\\BV1DeEgzyEDN.mp4",
+      "segments": [
+        [
+          0.0,
+          65.0,
+          "background"
+        ],
+        [
+          65.0,
+          115.0,
+          "handle_equipment"
+        ],
+        [
+          115.0,
+          155.0,
+          "pull_scale"
+        ],
+        [
+          155.0,
+          235.0,
+          "write_record"
+        ],
+        [
+          235.0,
+          283.9,
+          "background"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1f4411s71X",
+      "experiment": "parallelogram",
+      "split": "train",
+      "duration_s": 113.1,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave1-physics-force-batch2-20261127\\parallelogram\\raw\\BV1f4411s71X.mp4",
+      "segments": [
+        [
+          0.0,
+          5.0,
+          "background"
+        ],
+        [
+          5.0,
+          10.0,
+          "handle_equipment"
+        ],
+        [
+          10.0,
+          35.0,
+          "pull_scale"
+        ],
+        [
+          35.0,
+          40.0,
+          "background"
+        ],
+        [
+          40.0,
+          60.0,
+          "write_record"
+        ],
+        [
+          60.0,
+          65.0,
+          "background"
+        ],
+        [
+          65.0,
+          75.0,
+          "pull_scale"
+        ],
+        [
+          75.0,
+          105.0,
+          "write_record"
+        ],
+        [
+          105.0,
+          113.1,
+          "background"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1dxxpeyE3i",
+      "experiment": "parallelogram",
+      "split": "train",
+      "duration_s": 264.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave1-physics-force-batch2-20261127\\parallelogram\\raw\\BV1dxxpeyE3i.mp4",
+      "segments": [
+        [
+          0.0,
+          65.0,
+          "background"
+        ],
+        [
+          65.0,
+          100.0,
+          "handle_equipment"
+        ],
+        [
+          100.0,
+          155.0,
+          "pull_scale"
+        ],
+        [
+          155.0,
+          215.0,
+          "write_record"
+        ],
+        [
+          215.0,
+          264.0,
+          "background"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1D1EUzDE2g",
+      "experiment": "hooke_spring",
+      "split": "blind",
+      "duration_s": 233.9,
+      "local_path": "d:\\project_20260718_102644\\datasets\\wave1-physics-force-20261127\\hooke_spring\\raw\\BV1D1EUzDE2g.mp4",
+      "segments": [
+        [
+          0.0,
+          50.0,
+          "background"
+        ],
+        [
+          50.0,
+          75.0,
+          "handle_equipment"
+        ],
+        [
+          75.0,
+          82.0,
+          "read_instrument"
+        ],
+        [
+          82.0,
+          86.0,
+          "write_record"
+        ],
+        [
+          86.0,
+          89.0,
+          "background"
+        ],
+        [
+          89.0,
+          94.0,
+          "hang_weight"
+        ],
+        [
+          94.0,
+          110.0,
+          "read_instrument"
+        ],
+        [
+          110.0,
+          117.0,
+          "write_record"
+        ],
+        [
+          117.0,
+          122.0,
+          "background"
+        ],
+        [
+          122.0,
+          138.0,
+          "hang_weight"
+        ],
+        [
+          138.0,
+          170.0,
+          "write_record"
+        ],
+        [
+          170.0,
+          178.0,
+          "background"
+        ],
+        [
+          178.0,
+          196.0,
+          "write_record"
+        ],
+        [
+          196.0,
+          233.9,
+          "background"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV14q4y157em",
+      "experiment": "hooke_spring",
+      "split": "blind",
+      "duration_s": 174.0,
+      "local_path": "d:\\project_20260718_102644\\datasets\\wave1-physics-force-20261127\\hooke_spring\\raw\\BV14q4y157em.mp4",
+      "segments": [
+        [
+          0.0,
+          34.0,
+          "background"
+        ],
+        [
+          34.0,
+          41.0,
+          "read_instrument"
+        ],
+        [
+          41.0,
+          48.0,
+          "hang_weight"
+        ],
+        [
+          48.0,
+          53.0,
+          "read_instrument"
+        ],
+        [
+          53.0,
+          62.0,
+          "hang_weight"
+        ],
+        [
+          62.0,
+          66.0,
+          "read_instrument"
+        ],
+        [
+          66.0,
+          74.0,
+          "hang_weight"
+        ],
+        [
+          74.0,
+          78.0,
+          "read_instrument"
+        ],
+        [
+          78.0,
+          86.0,
+          "hang_weight"
+        ],
+        [
+          86.0,
+          90.0,
+          "read_instrument"
+        ],
+        [
+          90.0,
+          97.0,
+          "hang_weight"
+        ],
+        [
+          97.0,
+          102.0,
+          "read_instrument"
+        ],
+        [
+          102.0,
+          174.0,
+          "background"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1va4y1c7ZB",
+      "experiment": "hooke_spring",
+      "split": "blind",
+      "duration_s": 122.1,
+      "local_path": "d:\\project_20260718_102644\\datasets\\wave1-physics-force-20261127\\hooke_spring\\raw\\BV1va4y1c7ZB.mp4",
+      "segments": [
+        [
+          0.0,
+          39.0,
+          "background"
+        ],
+        [
+          39.0,
+          45.0,
+          "hang_weight"
+        ],
+        [
+          45.0,
+          47.0,
+          "read_instrument"
+        ],
+        [
+          47.0,
+          52.0,
+          "hang_weight"
+        ],
+        [
+          52.0,
+          57.0,
+          "read_instrument"
+        ],
+        [
+          57.0,
+          63.0,
+          "hang_weight"
+        ],
+        [
+          63.0,
+          70.0,
+          "read_instrument"
+        ],
+        [
+          70.0,
+          77.0,
+          "hang_weight"
+        ],
+        [
+          77.0,
+          82.0,
+          "read_instrument"
+        ],
+        [
+          82.0,
+          88.0,
+          "hang_weight"
+        ],
+        [
+          88.0,
+          94.0,
+          "read_instrument"
+        ],
+        [
+          94.0,
+          100.0,
+          "hang_weight"
+        ],
+        [
+          100.0,
+          105.0,
+          "read_instrument"
+        ],
+        [
+          105.0,
+          122.1,
+          "background"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV165411G7Vr",
+      "experiment": "hooke_spring",
+      "split": "train",
+      "duration_s": 148.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave1-physics-force-batch2-20261127\\hooke_spring\\raw\\BV165411G7Vr.mp4",
+      "segments": [
+        [
+          0.0,
+          19.0,
+          "background"
+        ],
+        [
+          19.0,
+          31.0,
+          "handle_equipment"
+        ],
+        [
+          31.0,
+          45.0,
+          "background"
+        ],
+        [
+          45.0,
+          50.0,
+          "read_instrument"
+        ],
+        [
+          50.0,
+          52.0,
+          "background"
+        ],
+        [
+          52.0,
+          54.0,
+          "hang_weight"
+        ],
+        [
+          54.0,
+          58.0,
+          "read_instrument"
+        ],
+        [
+          58.0,
+          63.0,
+          "background"
+        ],
+        [
+          63.0,
+          69.0,
+          "hang_weight"
+        ],
+        [
+          69.0,
+          73.0,
+          "read_instrument"
+        ],
+        [
+          73.0,
+          81.0,
+          "hang_weight"
+        ],
+        [
+          81.0,
+          83.0,
+          "background"
+        ],
+        [
+          83.0,
+          87.0,
+          "read_instrument"
+        ],
+        [
+          87.0,
+          91.0,
+          "background"
+        ],
+        [
+          91.0,
+          94.0,
+          "hang_weight"
+        ],
+        [
+          94.0,
+          102.0,
+          "read_instrument"
+        ],
+        [
+          102.0,
+          104.0,
+          "background"
+        ],
+        [
+          104.0,
+          108.0,
+          "hang_weight"
+        ],
+        [
+          108.0,
+          111.0,
+          "read_instrument"
+        ],
+        [
+          111.0,
+          119.0,
+          "background"
+        ],
+        [
+          119.0,
+          142.0,
+          "write_record"
+        ],
+        [
+          142.0,
+          148.6,
+          "background"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1JP4y1a7hh",
+      "experiment": "hooke_spring",
+      "split": "train",
+      "duration_s": 208.8,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave1-physics-force-batch2-20261127\\hooke_spring\\raw\\BV1JP4y1a7hh.mp4",
+      "segments": [
+        [
+          0.0,
+          27.0,
+          "background"
+        ],
+        [
+          27.0,
+          40.0,
+          "handle_equipment"
+        ],
+        [
+          40.0,
+          42.0,
+          "background"
+        ],
+        [
+          42.0,
+          47.0,
+          "hang_weight"
+        ],
+        [
+          47.0,
+          50.0,
+          "read_instrument"
+        ],
+        [
+          50.0,
+          57.0,
+          "hang_weight"
+        ],
+        [
+          57.0,
+          60.0,
+          "read_instrument"
+        ],
+        [
+          60.0,
+          66.0,
+          "hang_weight"
+        ],
+        [
+          66.0,
+          74.0,
+          "read_instrument"
+        ],
+        [
+          74.0,
+          80.0,
+          "hang_weight"
+        ],
+        [
+          80.0,
+          85.0,
+          "read_instrument"
+        ],
+        [
+          85.0,
+          90.0,
+          "hang_weight"
+        ],
+        [
+          90.0,
+          93.0,
+          "read_instrument"
+        ],
+        [
+          93.0,
+          99.0,
+          "hang_weight"
+        ],
+        [
+          99.0,
+          101.0,
+          "background"
+        ],
+        [
+          101.0,
+          151.0,
+          "write_record"
+        ],
+        [
+          151.0,
+          156.0,
+          "background"
+        ],
+        [
+          156.0,
+          177.0,
+          "write_record"
+        ],
+        [
+          177.0,
+          195.0,
+          "background"
+        ],
+        [
+          195.0,
+          201.0,
+          "write_record"
+        ],
+        [
+          201.0,
+          208.8,
+          "background"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV12e411E7MR",
+      "experiment": "hooke_spring",
+      "split": "train",
+      "duration_s": 246.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave1-physics-force-batch2-20261127\\hooke_spring\\raw\\BV12e411E7MR.mp4",
+      "segments": [
+        [
+          0.0,
+          97.0,
+          "background"
+        ],
+        [
+          97.0,
+          120.0,
+          "handle_equipment"
+        ],
+        [
+          120.0,
+          135.0,
+          "read_instrument"
+        ],
+        [
+          135.0,
+          146.0,
+          "hang_weight"
+        ],
+        [
+          146.0,
+          165.0,
+          "read_instrument"
+        ],
+        [
+          165.0,
+          174.0,
+          "hang_weight"
+        ],
+        [
+          174.0,
+          180.0,
+          "read_instrument"
+        ],
+        [
+          180.0,
+          246.0,
+          "background"
+        ]
+      ]
+    }
+  ]
+}

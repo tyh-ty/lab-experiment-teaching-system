@@ -1,0 +1,91 @@
+{
+  "experiment": "dna",
+  "videos": [
+    {
+      "bvid": "BV1ss421P7rt",
+      "uploader": "小镇的潘潘",
+      "duration_s": 195.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\confirm-v2-fresh-20261128\\dna\\raw\\BV1ss421P7rt.mp4",
+      "segments": [
+        [52, 57, "pour_transfer"],
+        [57, 77, "stir_mix"],
+        [77, 97, "filter"],
+        [97, 107, "pour_transfer"],
+        [107, 122, "observe_result"],
+        [127, 147, "observe_result"],
+        [152, 172, "pour_transfer"],
+        [172, 187, "heat"],
+        [187, 195.4, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1KW421d76i",
+      "uploader": "富沃克生物科技",
+      "duration_s": 275.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\confirm-v2-fresh-20261128\\dna\\raw\\BV1KW421d76i.mp4",
+      "segments": [
+        [2, 22, "pour_transfer"],
+        [22, 27, "stir_mix"],
+        [27, 32, "pour_transfer"],
+        [32, 47, "stir_mix"],
+        [47, 62, "pour_transfer"],
+        [62, 67, "pour_transfer"],
+        [67, 82, "stir_mix"],
+        [82, 107, "pour_transfer"],
+        [107, 122, "stir_mix"],
+        [122, 147, "pour_transfer"],
+        [197, 207, "pour_transfer"],
+        [207, 232, "heat"],
+        [232, 242, "stir_mix"],
+        [242, 262, "heat"],
+        [262, 275.0, "pour_transfer"]
+      ]
+    },
+    {
+      "bvid": "BV1gb421J7Gm",
+      "uploader": "实验加油站",
+      "duration_s": 280.8,
+      "local_path": "D:\\project_20260718_102644\\datasets\\confirm-v2-fresh-20261128\\dna\\raw\\BV1gb421J7Gm.mp4",
+      "segments": [
+        [27, 37, "stir_mix"],
+        [42, 72, "pour_transfer"],
+        [72, 92, "heat"],
+        [92, 122, "pour_transfer"],
+        [122, 142, "stir_mix"],
+        [242, 280.8, "pour_transfer"]
+      ]
+    },
+    {
+      "bvid": "BV19e411L7oT",
+      "uploader": "星际九宫格",
+      "duration_s": 118.9,
+      "local_path": "D:\\project_20260718_102644\\datasets\\confirm-v2-fresh-20261128\\dna\\raw\\BV19e411L7oT.mp4",
+      "segments": [
+        [17, 32, "stir_mix"],
+        [32, 47, "stir_mix"],
+        [47, 57, "pour_transfer"],
+        [57, 62, "stir_mix"],
+        [62, 82, "filter"],
+        [82, 92, "pour_transfer"],
+        [92, 97, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1QC4y1h75P",
+      "uploader": "魔方少年",
+      "duration_s": 203.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\confirm-v2-fresh-20261128\\dna\\raw\\BV1QC4y1h75P.mp4",
+      "segments": [
+        [7, 92, "stir_mix"],
+        [92, 102, "pour_transfer"],
+        [102, 127, "stir_mix"],
+        [127, 137, "pour_transfer"],
+        [137, 152, "stir_mix"],
+        [152, 177, "pour_transfer"],
+        [177, 192, "observe_result"],
+        [192, 197, "heat"],
+        [197, 203.0, "observe_result"]
+      ]
+    }
+  ]
+}

@@ -10,11 +10,12 @@ from experiment_evaluation import build_protocol
 def test_pendulum_worker_persists_automatic_scores_without_teacher_review(tmp_path):
     store = AnalysisTaskStore(tmp_path / "tasks.sqlite3")
     store.create("model-score")
-    labels = ["measure_length", "measure_diameter", "release_timing", "observe_timing", "record"]
+    segments = [("measure_length", 0, 6), ("measure_diameter", 8, 14), ("measure_length", 16, 22),
+                ("release_timing", 24, 26), ("observe_timing", 26, 90), ("write_record", 92, 96)]
     observer = Mock(return_value={
         "observations": [
-            {"id": str(i), "label": label, "start": i * 4, "end": i * 4 + 3, "confidence": 0.95}
-            for i, label in enumerate(labels)
+            {"id": str(i), "label": label, "start": start, "end": end, "confidence": 0.95}
+            for i, (label, start, end) in enumerate(segments)
         ],
         "modelInfo": {"name": "单摆动作识别模型"},
     })

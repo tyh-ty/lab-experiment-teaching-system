@@ -1,0 +1,86 @@
+{
+  "experiment": "redox",
+  "videos": [
+    {
+      "bvid": "BV1kfrNYAEtP",
+      "uploader": "乙醇-CH3CH2OH",
+      "duration_s": 99.2,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\redox\\raw\\BV1kfrNYAEtP.mp4",
+      "segments": [
+        [5, 14, "pour_transfer"],
+        [15, 30, "pour_transfer"],
+        [35, 55, "pour_transfer"],
+        [75, 99, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1va4y1D7Rg",
+      "uploader": "鳗鱼凝视",
+      "duration_s": 197.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\redox\\raw\\BV1va4y1D7Rg.mp4",
+      "segments": [
+        [2, 25, "drip_titrate"],
+        [25, 30, "observe_result"],
+        [30, 58, "drip_titrate"],
+        [58, 70, "observe_result"],
+        [70, 90, "drip_titrate"],
+        [90, 95, "observe_result"],
+        [95, 110, "drip_titrate"],
+        [110, 140, "observe_result"],
+        [140, 150, "heat"],
+        [150, 165, "drip_titrate"],
+        [165, 190, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1eD4y1t7eV",
+      "uploader": "老纪做实验",
+      "duration_s": 76.1,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\redox\\raw\\BV1eD4y1t7eV.mp4",
+      "segments": [
+        [10, 25, "pour_transfer"],
+        [25, 35, "pour_transfer"],
+        [35, 49, "pour_transfer"],
+        [50, 75, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1bp4y1g73y",
+      "uploader": "小何电子化学爱好者",
+      "duration_s": 141.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\redox\\raw\\BV1bp4y1g73y.mp4",
+      "segments": [
+        [35, 50, "heat"],
+        [55, 65, "heat"],
+        [70, 85, "pour_transfer"],
+        [85, 92, "heat"],
+        [92, 138, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1PW411E7ER",
+      "uploader": "JerryKing_",
+      "duration_s": 126.8,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\redox\\raw\\BV1PW411E7ER.mp4",
+      "segments": [
+        [55, 65, "pour_transfer"],
+        [65, 85, "pour_transfer"],
+        [90, 95, "pour_transfer"],
+        [95, 125, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1Qu7y6dEYS",
+      "uploader": "LOM-Leosmiku_互粉",
+      "duration_s": 136.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\redox\\raw\\BV1Qu7y6dEYS.mp4",
+      "segments": [
+        [35, 40, "pour_transfer"],
+        [40, 45, "drip_titrate"],
+        [45, 65, "observe_result"],
+        [65, 115, "heat"],
+        [115, 135, "observe_result"]
+      ]
+    }
+  ]
+}

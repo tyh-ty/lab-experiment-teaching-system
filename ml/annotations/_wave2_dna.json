@@ -1,0 +1,111 @@
+{
+  "experiment": "dna",
+  "videos": [
+    {
+      "bvid": "BV1CMLvzZE5r",
+      "uploader": "琼琼老师-高中生物",
+      "duration_s": 144.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\dna\\raw\\BV1CMLvzZE5r.mp4",
+      "segments": [
+        [0.0, 10.0, "stir_mix"],
+        [10.0, 15.0, "pour_transfer"],
+        [15.0, 40.0, "stir_mix"],
+        [40.0, 55.0, "filter"],
+        [55.0, 60.0, "pour_transfer"],
+        [70.0, 90.0, "pour_transfer"],
+        [90.0, 95.0, "observe_result"],
+        [95.0, 100.0, "stir_mix"],
+        [100.0, 110.0, "observe_result"],
+        [110.0, 120.0, "stir_mix"],
+        [120.0, 130.0, "pour_transfer"],
+        [130.0, 135.0, "stir_mix"],
+        [135.0, 140.0, "heat"],
+        [140.0, 144.4, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1mD5WziEX2",
+      "uploader": "哗啦啦198",
+      "duration_s": 135.9,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\dna\\raw\\BV1mD5WziEX2.mp4",
+      "segments": [
+        [0.0, 15.0, "pour_transfer"],
+        [15.0, 25.0, "stir_mix"],
+        [25.0, 40.0, "filter"],
+        [40.0, 50.0, "pour_transfer"],
+        [50.0, 55.0, "observe_result"],
+        [55.0, 70.0, "pour_transfer"],
+        [70.0, 90.0, "stir_mix"],
+        [90.0, 95.0, "observe_result"],
+        [95.0, 105.0, "pour_transfer"],
+        [105.0, 110.0, "observe_result"],
+        [110.0, 120.0, "heat"],
+        [120.0, 130.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1py4y1Z7yV",
+      "uploader": "生物使容快乐",
+      "duration_s": 101.9,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\dna\\raw\\BV1py4y1Z7yV.mp4",
+      "segments": [
+        [5.0, 15.0, "stir_mix"],
+        [15.0, 20.0, "pour_transfer"],
+        [20.0, 35.0, "stir_mix"],
+        [35.0, 45.0, "filter"],
+        [60.0, 65.0, "pour_transfer"],
+        [65.0, 70.0, "stir_mix"],
+        [70.0, 75.0, "observe_result"],
+        [75.0, 85.0, "pour_transfer"],
+        [85.0, 95.0, "heat"],
+        [95.0, 101.9, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV17t4y1e726",
+      "uploader": "半勺奶酪啊",
+      "duration_s": 142.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\dna\\raw\\BV17t4y1e726.mp4",
+      "segments": [
+        [0.0, 30.0, "stir_mix"],
+        [30.0, 65.0, "pour_transfer"],
+        [65.0, 75.0, "stir_mix"],
+        [75.0, 90.0, "pour_transfer"],
+        [90.0, 130.0, "filter"],
+        [130.0, 139.0, "pour_transfer"],
+        [139.0, 142.6, "stir_mix"]
+      ]
+    },
+    {
+      "bvid": "BV1wq4y1M7TW",
+      "uploader": "柚子木字幕组",
+      "duration_s": 153.7,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\dna\\raw\\BV1wq4y1M7TW.mp4",
+      "segments": [
+        [10.0, 20.0, "pour_transfer"],
+        [20.0, 30.0, "stir_mix"],
+        [35.0, 55.0, "stir_mix"],
+        [55.0, 60.0, "pour_transfer"],
+        [60.0, 85.0, "stir_mix"],
+        [85.0, 100.0, "filter"],
+        [100.0, 120.0, "pour_transfer"],
+        [120.0, 150.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1VE411f7Hq",
+      "uploader": "USTC_DigitalArt",
+      "duration_s": 126.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\dna\\raw\\BV1VE411f7Hq.mp4",
+      "segments": [
+        [15.0, 25.0, "pour_transfer"],
+        [25.0, 35.0, "stir_mix"],
+        [35.0, 50.0, "pour_transfer"],
+        [50.0, 60.0, "stir_mix"],
+        [60.0, 90.0, "filter"],
+        [90.0, 100.0, "pour_transfer"],
+        [105.0, 120.0, "observe_result"]
+      ]
+    }
+  ]
+}

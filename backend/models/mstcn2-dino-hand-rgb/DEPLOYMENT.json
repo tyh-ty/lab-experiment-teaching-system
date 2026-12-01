@@ -1,0 +1,238 @@
+{
+ "model_id": "mstcn2-dino-hand-rgb",
+ "arch": "mstcn2",
+ "feature_set": "dino_hand_rgb",
+ "base_head": "v3_dino_oof",
+ "model_config": {
+  "hidden": 128,
+  "layers": 6,
+  "stages": 1,
+  "dropout": 0.5,
+  "in_dim": 3841,
+  "num_classes": 26,
+  "members": 5
+ },
+ "contents": {
+  "mstcn2-dino-hand-rgb": {
+   "source": "output/mstcn2-dino-hand-rgb-20261126",
+   "files": [
+    {
+     "file": "config.json",
+     "bytes": 669,
+     "sha256_source": "6c3b8de6515a88abd334f859596721dada6fd247ae3018750ec1e82ca4d2dedc",
+     "sha256_copy": "6c3b8de6515a88abd334f859596721dada6fd247ae3018750ec1e82ca4d2dedc",
+     "identical": true
+    },
+    {
+     "file": "selection.json",
+     "bytes": 4497,
+     "sha256_source": "04e3f9fbe3e7c5cec76779cc194b1826eff5407e15cb381082fedcc91f7ae57f",
+     "sha256_copy": "04e3f9fbe3e7c5cec76779cc194b1826eff5407e15cb381082fedcc91f7ae57f",
+     "identical": true
+    },
+    {
+     "file": "postprocess_selection.json",
+     "bytes": 71565,
+     "sha256_source": "2f1d351e910c32e1e411807fe5eaf270b5ecf3bc0ed3e402a83b5a8dbd50a0ab",
+     "sha256_copy": "2f1d351e910c32e1e411807fe5eaf270b5ecf3bc0ed3e402a83b5a8dbd50a0ab",
+     "identical": true
+    },
+    {
+     "file": "member-0-normalization.npz",
+     "bytes": 27864,
+     "sha256_source": "89db521ffd4400581e2e94ed2f3605eda5b3a9d681344afbf353dbdb047c49de",
+     "sha256_copy": "89db521ffd4400581e2e94ed2f3605eda5b3a9d681344afbf353dbdb047c49de",
+     "identical": true
+    },
+    {
+     "file": "member-0.safetensors",
+     "bytes": 5139264,
+     "sha256_source": "fe188fe7dbdd0ddbf4fe8e18be23c66c3a8a96b1931ef88055c24228170f434c",
+     "sha256_copy": "fe188fe7dbdd0ddbf4fe8e18be23c66c3a8a96b1931ef88055c24228170f434c",
+     "identical": true
+    },
+    {
+     "file": "member-1-normalization.npz",
+     "bytes": 27864,
+     "sha256_source": "89db521ffd4400581e2e94ed2f3605eda5b3a9d681344afbf353dbdb047c49de",
+     "sha256_copy": "89db521ffd4400581e2e94ed2f3605eda5b3a9d681344afbf353dbdb047c49de",
+     "identical": true
+    },
+    {
+     "file": "member-1.safetensors",
+     "bytes": 5139264,
+     "sha256_source": "6c02c8dfd395f97537ac95198850eb75052b139bc522d01dba198dcfcdd75d35",
+     "sha256_copy": "6c02c8dfd395f97537ac95198850eb75052b139bc522d01dba198dcfcdd75d35",
+     "identical": true
+    },
+    {
+     "file": "member-2-normalization.npz",
+     "bytes": 27864,
+     "sha256_source": "89db521ffd4400581e2e94ed2f3605eda5b3a9d681344afbf353dbdb047c49de",
+     "sha256_copy": "89db521ffd4400581e2e94ed2f3605eda5b3a9d681344afbf353dbdb047c49de",
+     "identical": true
+    },
+    {
+     "file": "member-2.safetensors",
+     "bytes": 5139264,
+     "sha256_source": "97c4ae5207ce025a5eddbbdd99da0f19e30b327966bdaf108e1a2dea6c130bdd",
+     "sha256_copy": "97c4ae5207ce025a5eddbbdd99da0f19e30b327966bdaf108e1a2dea6c130bdd",
+     "identical": true
+    },
+    {
+     "file": "member-3-normalization.npz",
+     "bytes": 27864,
+     "sha256_source": "89db521ffd4400581e2e94ed2f3605eda5b3a9d681344afbf353dbdb047c49de",
+     "sha256_copy": "89db521ffd4400581e2e94ed2f3605eda5b3a9d681344afbf353dbdb047c49de",
+     "identical": true
+    },
+    {
+     "file": "member-3.safetensors",
+     "bytes": 5139264,
+     "sha256_source": "f3399217ab1a55daa2e6f988b4edf4d07a3ba6f052cf60bbc200cff1395942ae",
+     "sha256_copy": "f3399217ab1a55daa2e6f988b4edf4d07a3ba6f052cf60bbc200cff1395942ae",
+     "identical": true
+    },
+    {
+     "file": "member-4-normalization.npz",
+     "bytes": 27864,
+     "sha256_source": "89db521ffd4400581e2e94ed2f3605eda5b3a9d681344afbf353dbdb047c49de",
+     "sha256_copy": "89db521ffd4400581e2e94ed2f3605eda5b3a9d681344afbf353dbdb047c49de",
+     "identical": true
+    },
+    {
+     "file": "member-4.safetensors",
+     "bytes": 5139264,
+     "sha256_source": "212bfe576176c0f281c2585065ef33959f0c1509bcaa16b89c5246c2811b4cee",
+     "sha256_copy": "212bfe576176c0f281c2585065ef33959f0c1509bcaa16b89c5246c2811b4cee",
+     "identical": true
+    }
+   ],
+   "protocol": "5 种子 MS-TCN++ 时序分割集成，输入 3841 维帧级特征 (dino_global 1536 + dino_hand 768 + rgb 1536 + hand_present 1)，输出 26 类；窗口级与 v3+DINOv2 (w=0.58, T=0.9) 按 blend=0.50 线性融合"
+  }
+ },
+ "verification": {
+  "all_files_identical": true,
+  "file_count": 13,
+  "members": 5,
+  "max_abs_param_diff": 0.0
+ },
+ "blend": {
+  "mode": "v3_dino_mstcn2",
+  "base_mode": "v3_dino_blend",
+  "dino_blend_weight": 0.58,
+  "dino_blend_temperature": 0.9,
+  "mstcn2_blend_weight": 0.5,
+  "env_override": "MSTCN2_BLEND_WEIGHT"
+ },
+ "postprocess": {
+  "profile": "mstcn2_calibrated",
+  "smoothing_windows": 5,
+  "background_bias": 0.0,
+  "minimum_confidence": 0.4,
+  "minimum_segment_seconds": 1.0
+ },
+ "metrics": {
+  "oof_window_cv": {
+   "baseline_v3_dino": {
+    "accuracy": 0.38847838880533575,
+    "macro_recall": 0.26272294605597957
+   },
+   "mstcn2_blend_0.50": {
+    "accuracy": 0.4035833387824495,
+    "macro_recall": 0.28675665320157734,
+    "blend": 0.5
+   }
+  },
+  "oof_step_cv": {
+   "baseline_v3_dino_legacy": {
+    "step_agreement": 0.6825396825396826,
+    "detected_when_present": 0.6181818181818182,
+    "true_when_detected": 0.8571428571428571,
+    "mean_score_gap": 26.829787234042552,
+    "within_10_points": 10
+   },
+   "mstcn2_cv_calibrated": {
+    "step_agreement": 0.7698412698412699,
+    "detected_when_present": 0.7636363636363637,
+    "true_when_detected": 0.8689655172413793,
+    "mean_score_gap": 19.641509433962263,
+    "within_10_points": 20
+   }
+  },
+  "holdout": {
+   "baseline_v3_dino_legacy": {
+    "pendulum": {
+     "windows": 5635,
+     "correct": 3153,
+     "accuracy": 0.5595385980479148,
+     "macro_recall": 0.5101667390652379
+    },
+    "other": {
+     "windows": 49305,
+     "correct": 28330,
+     "accuracy": 0.5745867559071088,
+     "macro_recall": 0.5417411415506839
+    },
+    "other_restricted_to_experiment": {
+     "windows": 38431,
+     "correct": 22203,
+     "accuracy": 0.5777367229580287,
+     "macro_recall": 0.5120521881177187
+    },
+    "steps": {
+     "steps": 78,
+     "step_agreement": 0.782051282051282,
+     "detected_when_present": 0.7903225806451613,
+     "true_when_detected": 0.9245283018867925,
+     "hit": 49,
+     "miss": 13,
+     "false": 4,
+     "reject": 12,
+     "videos_scored": 18,
+     "mean_score_gap": 18.77777777777778,
+     "within_10_points": 8
+    }
+   },
+   "mstcn2_cv_calibrated": {
+    "pendulum": {
+     "windows": 5635,
+     "correct": 3365,
+     "accuracy": 0.5971606033717834,
+     "macro_recall": 0.5453770222337092
+    },
+    "other": {
+     "windows": 49305,
+     "correct": 28715,
+     "accuracy": 0.5823952945948687,
+     "macro_recall": 0.5341034227590198
+    },
+    "other_restricted_to_experiment": {
+     "windows": 38431,
+     "correct": 22736,
+     "accuracy": 0.5916057349535532,
+     "macro_recall": 0.5130528323891251
+    },
+    "steps": {
+     "steps": 78,
+     "step_agreement": 0.8333333333333334,
+     "detected_when_present": 0.8870967741935484,
+     "true_when_detected": 0.9016393442622951,
+     "hit": 55,
+     "miss": 7,
+     "false": 6,
+     "reject": 10,
+     "videos_scored": 19,
+     "mean_score_gap": 16.0,
+     "within_10_points": 10
+    }
+   }
+  }
+ },
+ "rollback": {
+  "env_to_v3_dino_blend": "LAB_ACTION_MODEL=v3_dino_blend（一键回退至原 v3+DINOv2 + legacy 后处理，不加载 MS-TCN++ 权重）",
+  "env_to_v3": "LAB_ACTION_MODEL=v3（一键回退至纯 v3 + legacy 后处理）",
+  "persistent_rollback": "python -m ml.blend_defaults --mode v3_dino_blend",
+  "persistent_rollback_v3": "python -m ml.blend_defaults --mode v3"
+ }
+}

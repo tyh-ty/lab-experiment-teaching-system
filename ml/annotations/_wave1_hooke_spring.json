@@ -1,0 +1,89 @@
+{
+  "experiment": "hooke_spring",
+  "keep_count": 3,
+  "reject_count": 15,
+  "rejected": {
+    "BV1Ab8C6MEK3": "Wrong experiment: elementary school elasticity demo using rubber bands, ballpoint pen, pole vault, and trampoline (no iron stand, spring, weights, or ruler)",
+    "BV1CcsozLEZF": "Digital whiteboard lecture deriving F=kx graphs; no physical camera footage or visible hands",
+    "BV1dd4y1R74z": "Wrong experiment: thick glass bottle deformation with capillary tube (no spring, slotted weights, or ruler)",
+    "BV1gK4y1E78X": "Slides/handwriting problem walkthrough ('two objects and one spring' model); no physical camera footage",
+    "BV1jZ4y1H74d": "Wrong experiment: heating a coil spring with a DC power supply; no slotted weights or vertical ruler",
+    "BV1K4Yp6fEsT": "Wrong experiment: rubber-band car distance vs turns ('探究小车行驶距离与橡皮筋缠绕圈数的关系')",
+    "BV1kq4y1g7wn": "Wrong apparatus (rubber band, plastic bag, books on wall) and >40% blackboard talking-head lecture",
+    "BV1N9TQ6CE9J": "Elementary elasticity demo (sponge, bent ruler, spring dynamometer) and >40% PPT slides",
+    "BV1NTYd6QEUs": "100% PPT/exam problem walkthrough with digital annotations; no physical camera footage",
+    "BV1nZpWz3EPc": "100% ClassIn PPT/textbook lecture; no physical camera footage",
+    "BV1PttVegEuy": "Wrong experiment: toy gel-blaster spring comparison on workbench (no iron stand, slotted weights, or vertical ruler)",
+    "BV1r6m6BPE45": "Wrong experiment: comparing two toy gun springs on a blanket (no iron stand, slotted weights, or vertical ruler)",
+    "BV1T84y1b7hS": "101LAB branded video with ~70% PPT/digital slides (0-113s and 217-346.9s)",
+    "BV1tQVw6pEx7": ">40% PPT slides (~62% slides/PIP-on-slides: 0-69s, 193-332s)",
+    "BV1WN411R7xk": "Wrong experiment and 100% PPT: mechanical drawing lecture on springs ('机械制图 第34讲 弹簧')"
+  },
+  "videos": [
+    {
+      "bvid": "BV1D1EUzDE2g",
+      "split": "blind",
+      "duration_s": 233.9,
+      "local_path": "d:\\project_20260718_102644\\datasets\\wave1-physics-force-20261127\\hooke_spring\\raw\\BV1D1EUzDE2g.mp4",
+      "segments": [
+        [0.0, 50.0, "background"],
+        [50.0, 75.0, "handle_equipment"],
+        [75.0, 82.0, "read_instrument"],
+        [82.0, 86.0, "write_record"],
+        [86.0, 89.0, "background"],
+        [89.0, 94.0, "hang_weight"],
+        [94.0, 110.0, "read_instrument"],
+        [110.0, 117.0, "write_record"],
+        [117.0, 122.0, "background"],
+        [122.0, 138.0, "hang_weight"],
+        [138.0, 170.0, "write_record"],
+        [170.0, 178.0, "background"],
+        [178.0, 196.0, "write_record"],
+        [196.0, 233.9, "background"]
+      ]
+    },
+    {
+      "bvid": "BV14q4y157em",
+      "split": "blind",
+      "duration_s": 174.0,
+      "local_path": "d:\\project_20260718_102644\\datasets\\wave1-physics-force-20261127\\hooke_spring\\raw\\BV14q4y157em.mp4",
+      "segments": [
+        [0.0, 34.0, "background"],
+        [34.0, 41.0, "read_instrument"],
+        [41.0, 48.0, "hang_weight"],
+        [48.0, 53.0, "read_instrument"],
+        [53.0, 62.0, "hang_weight"],
+        [62.0, 66.0, "read_instrument"],
+        [66.0, 74.0, "hang_weight"],
+        [74.0, 78.0, "read_instrument"],
+        [78.0, 86.0, "hang_weight"],
+        [86.0, 90.0, "read_instrument"],
+        [90.0, 97.0, "hang_weight"],
+        [97.0, 102.0, "read_instrument"],
+        [102.0, 174.0, "background"]
+      ]
+    },
+    {
+      "bvid": "BV1va4y1c7ZB",
+      "split": "blind",
+      "duration_s": 122.1,
+      "local_path": "d:\\project_20260718_102644\\datasets\\wave1-physics-force-20261127\\hooke_spring\\raw\\BV1va4y1c7ZB.mp4",
+      "segments": [
+        [0.0, 39.0, "background"],
+        [39.0, 45.0, "hang_weight"],
+        [45.0, 47.0, "read_instrument"],
+        [47.0, 52.0, "hang_weight"],
+        [52.0, 57.0, "read_instrument"],
+        [57.0, 63.0, "hang_weight"],
+        [63.0, 70.0, "read_instrument"],
+        [70.0, 77.0, "hang_weight"],
+        [77.0, 82.0, "read_instrument"],
+        [82.0, 88.0, "hang_weight"],
+        [88.0, 94.0, "read_instrument"],
+        [94.0, 100.0, "hang_weight"],
+        [100.0, 105.0, "read_instrument"],
+        [105.0, 122.1, "background"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "experiment": "thermodynamics",
+  "videos": [
+    {
+      "bvid": "BV1Z34y1D7Ff",
+      "uploader": "A大神",
+      "duration_s": 186.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\thermodynamics\\raw\\BV1Z34y1D7Ff.mp4",
+      "segments": [
+        [5.0, 20.0, "weigh"],
+        [20.0, 75.0, "heat"],
+        [75.0, 90.0, "read_instrument"],
+        [90.0, 105.0, "heat"],
+        [105.0, 125.0, "read_instrument"],
+        [160.0, 175.0, "heat"],
+        [175.0, 186.0, "read_instrument"]
+      ]
+    },
+    {
+      "bvid": "BV1ms411R7RM",
+      "uploader": "鸟花",
+      "duration_s": 267.2,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\thermodynamics\\raw\\BV1ms411R7RM.mp4",
+      "segments": [
+        [15.0, 30.0, "heat"],
+        [30.0, 55.0, "read_instrument"],
+        [55.0, 65.0, "heat"],
+        [65.0, 80.0, "read_instrument"],
+        [80.0, 85.0, "heat"],
+        [85.0, 95.0, "read_instrument"],
+        [95.0, 100.0, "heat"],
+        [145.0, 155.0, "heat"],
+        [155.0, 200.0, "read_instrument"],
+        [200.0, 205.0, "heat"],
+        [205.0, 230.0, "read_instrument"],
+        [230.0, 235.0, "heat"]
+      ]
+    },
+    {
+      "bvid": "BV1g41XByEuE",
+      "uploader": "脩唎",
+      "duration_s": 260.7,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\thermodynamics\\raw\\BV1g41XByEuE.mp4",
+      "segments": [
+        [45.0, 70.0, "weigh"],
+        [70.0, 85.0, "pour_transfer"],
+        [85.0, 95.0, "weigh"],
+        [95.0, 150.0, "heat"],
+        [150.0, 165.0, "read_instrument"],
+        [165.0, 170.0, "heat"],
+        [170.0, 190.0, "read_instrument"],
+        [225.0, 235.0, "heat"]
+      ]
+    },
+    {
+      "bvid": "BV1bwS9BsEk2",
+      "uploader": "bili-blwljs",
+      "duration_s": 64.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\thermodynamics\\raw\\BV1bwS9BsEk2.mp4",
+      "segments": [
+        [5.0, 10.0, "weigh"],
+        [10.0, 20.0, "pour_transfer"],
+        [20.0, 35.0, "heat"],
+        [35.0, 64.4, "read_instrument"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "model_id": "physics-force-wave3c-heads",
+  "experiment_types": [
+    "parallelogram",
+    "hooke_spring"
+  ],
+  "env_var": "LAB_PHYSICS_FORCE_MODEL",
+  "enable_value": "wave3c_heads",
+  "compatible_aliases": [
+    "wave1_heads",
+    "specialist",
+    "on",
+    "1",
+    "true"
+  ],
+  "default_value": "universal",
+  "rollback_artifact": "output/wave1-physics-force-20261127/heads",
+  "serving_config": {
+    "action_model": "v3_dino_blend",
+    "blend_weight": 0.58,
+    "blend_temperature": 0.9,
+    "redox_bg_adaptive": false,
+    "temporal_decoder": "viterbi",
+    "viterbi_stay_bonus": 2.0,
+    "viterbi_order_penalty": 1.0
+  },
+  "benchmarks": {
+    "hooke_spring_3videos": {
+      "wave1_threshold": {
+        "window_acc": 0.674573,
+        "macro_f1": 0.575852,
+        "grounded_step": 0.666667,
+        "f1@0.25": 0.410959,
+        "f1@0.50": 0.30137,
+        "edit": 0.566667
+      },
+      "wave3c_viterbi_o1": {
+        "window_acc": 0.783681,
+        "macro_f1": 0.708212,
+        "grounded_step": 0.777778,
+        "f1@0.25": 0.6,
+        "f1@0.50": 0.5,
+        "edit": 0.607744
+      },
+      "hang_weight_f1_wave1": 0.188341,
+      "hang_weight_f1_wave3c": 0.56129
+    },
+    "parallelogram_3videos": {
+      "wave1_viterbi_o1": {
+        "window_acc": 0.756691,
+        "macro_f1": 0.710973,
+        "grounded_step": 1.0,
+        "f1@0.25": 0.6875,
+        "f1@0.50": 0.4375,
+        "edit": 0.668254
+      },
+      "wave3c_viterbi_o1": {
+        "window_acc": 0.761557,
+        "macro_f1": 0.714027,
+        "grounded_step": 1.0,
+        "f1@0.25": 0.666667,
+        "f1@0.50": 0.424242,
+        "edit": 0.681481
+      },
+      "pull_scale_f1_wave1": 0.74269,
+      "pull_scale_f1_wave3c": 0.745205,
+      "tradeoff_note": "F1@0.25 -2.08pp and F1@0.50 -1.33pp vs Wave 1, while GrdStp holds at 100%, WinAcc +0.49pp, Edit +1.32pp, pull_scale +0.25pp."
+    }
+  },
+  "created_at": "2026-11-28T05:02:32.831821+00:00",
+  "total_files": 32,
+  "all_sha256_identical": true,
+  "contents": {
+    "universal-v3": {
+      "source": "output/wave3-expand-20261127/physics_force_v2_heads/universal-v3",
+      "file_count": 11,
+      "files": [
+        {
+          "file": "config.json",
+          "bytes": 562,
+          "sha256_source": "a38cf3ffacd8a276bfd8d741f5d1b49a4496da76148f0825bb39ca17b69f0fa2",
+          "sha256_copy": "a38cf3ffacd8a276bfd8d741f5d1b49a4496da76148f0825bb39ca17b69f0fa2",
+          "identical": true
+        },
+        {
+          "file": "member-0-normalization.npz",
+          "bytes": 33468,
+          "sha256_source": "5c385d9898f2a52dc3caf2a10119d232364847c8743f72259c7565e2a80bd814",
+          "sha256_copy": "5c385d9898f2a52dc3caf2a10119d232364847c8743f72259c7565e2a80bd814",
+          "identical": true
+        },
+        {
+          "file": "member-0.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "40e59c9a87a7bface853d4653953eba3c145b095c53c08b93c5b94baa65e92ad",
+          "sha256_copy": "40e59c9a87a7bface853d4653953eba3c145b095c53c08b93c5b94baa65e92ad",
+          "identical": true
+        },
+        {
+          "file": "member-1-normalization.npz",
+          "bytes": 33468,
+          "sha256_source": "5c385d9898f2a52dc3caf2a10119d232364847c8743f72259c7565e2a80bd814",
+          "sha256_copy": "5c385d9898f2a52dc3caf2a10119d232364847c8743f72259c7565e2a80bd814",
+          "identical": true
+        },
+        {
+          "file": "member-1.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "81d58b277c14b6829ac46d8a06cf99b2ce9c700b2b7e815a801dc930f5f95369",
+          "sha256_copy": "81d58b277c14b6829ac46d8a06cf99b2ce9c700b2b7e815a801dc930f5f95369",
+          "identical": true
+        },
+        {
+          "file": "member-2-normalization.npz",
+          "bytes": 33468,
+          "sha256_source": "5c385d9898f2a52dc3caf2a10119d232364847c8743f72259c7565e2a80bd814",
+          "sha256_copy": "5c385d9898f2a52dc3caf2a10119d232364847c8743f72259c7565e2a80bd814",
+          "identical": true
+        },
+        {
+          "file": "member-2.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "c6662bbc441001fa30c701e092aa08886f243a700ffca699455029946f6b4690",
+          "sha256_copy": "c6662bbc441001fa30c701e092aa08886f243a700ffca699455029946f6b4690",
+          "identical": true
+        },
+        {
+          "file": "member-3-normalization.npz",
+          "bytes": 33468,
+          "sha256_source": "5c385d9898f2a52dc3caf2a10119d232364847c8743f72259c7565e2a80bd814",
+          "sha256_copy": "5c385d9898f2a52dc3caf2a10119d232364847c8743f72259c7565e2a80bd814",
+          "identical": true
+        },
+        {
+          "file": "member-3.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "a5da8c0a36b273de920a361d8b836493f231db5cf002ead4a5387d6cf1e8f9c8",
+          "sha256_copy": "a5da8c0a36b273de920a361d8b836493f231db5cf002ead4a5387d6cf1e8f9c8",
+          "identical": true
+        },
+        {
+          "file": "member-4-normalization.npz",
+          "bytes": 33468,
+          "sha256_source": "5c385d9898f2a52dc3caf2a10119d232364847c8743f72259c7565e2a80bd814",
+          "sha256_copy": "5c385d9898f2a52dc3caf2a10119d232364847c8743f72259c7565e2a80bd814",
+          "identical": true
+        },
+        {
+          "file": "member-4.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "8dc08677907ee055aa234602018520a197f192d6420bacc62bacf917245cb2b5",
+          "sha256_copy": "8dc08677907ee055aa234602018520a197f192d6420bacc62bacf917245cb2b5",
+          "identical": true
+        }
+      ]
+    },
+    "dino-candidate": {
+      "source": "output/wave3-expand-20261127/physics_force_v2_heads/dino-candidate",
+      "file_count": 21,
+      "files": [
+        {
+          "file": "config.json",
+          "bytes": 1004,
+          "sha256_source": "e3b2491711e5363827c3753a8f503df48d08384228df19ce49ac59ac0d815df8",
+          "sha256_copy": "e3b2491711e5363827c3753a8f503df48d08384228df19ce49ac59ac0d815df8",
+          "identical": true
+        },
+        {
+          "file": "dino-member-0-normalization.npz",
+          "bytes": 33189,
+          "sha256_source": "7a21274d9dcd46f02604eae57ef82fabc8ef296d9f6b35a9200dbb20781e5450",
+          "sha256_copy": "7a21274d9dcd46f02604eae57ef82fabc8ef296d9f6b35a9200dbb20781e5450",
+          "identical": true
+        },
+        {
+          "file": "dino-member-0.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "583d812fda3a36b37d323ce7dedf4bd0b9a64f0eb352d5404836998d3c730132",
+          "sha256_copy": "583d812fda3a36b37d323ce7dedf4bd0b9a64f0eb352d5404836998d3c730132",
+          "identical": true
+        },
+        {
+          "file": "dino-member-1-normalization.npz",
+          "bytes": 33189,
+          "sha256_source": "7a21274d9dcd46f02604eae57ef82fabc8ef296d9f6b35a9200dbb20781e5450",
+          "sha256_copy": "7a21274d9dcd46f02604eae57ef82fabc8ef296d9f6b35a9200dbb20781e5450",
+          "identical": true
+        },
+        {
+          "file": "dino-member-1.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "9989bc125292d74337800a81455f90e82307b9cbab0cd49576ede7715e5276ad",
+          "sha256_copy": "9989bc125292d74337800a81455f90e82307b9cbab0cd49576ede7715e5276ad",
+          "identical": true
+        },
+        {
+          "file": "dino-member-2-normalization.npz",
+          "bytes": 33189,
+          "sha256_source": "7a21274d9dcd46f02604eae57ef82fabc8ef296d9f6b35a9200dbb20781e5450",
+          "sha256_copy": "7a21274d9dcd46f02604eae57ef82fabc8ef296d9f6b35a9200dbb20781e5450",
+          "identical": true
+        },
+        {
+          "file": "dino-member-2.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "c80526c20310c8e0daa4b7911c8e110e05a0cd5836572fb8e8b7c04f7dcee3ca",
+          "sha256_copy": "c80526c20310c8e0daa4b7911c8e110e05a0cd5836572fb8e8b7c04f7dcee3ca",
+          "identical": true
+        },
+        {
+          "file": "dino-member-3-normalization.npz",
+          "bytes": 33189,
+          "sha256_source": "7a21274d9dcd46f02604eae57ef82fabc8ef296d9f6b35a9200dbb20781e5450",
+          "sha256_copy": "7a21274d9dcd46f02604eae57ef82fabc8ef296d9f6b35a9200dbb20781e5450",
+          "identical": true
+        },
+        {
+          "file": "dino-member-3.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "8b90aa2fee0c4af42917b6979cee4ba53377e6bb8f1c3f361273ce249a33fef5",
+          "sha256_copy": "8b90aa2fee0c4af42917b6979cee4ba53377e6bb8f1c3f361273ce249a33fef5",
+          "identical": true
+        },
+        {
+          "file": "dino-member-4-normalization.npz",
+          "bytes": 33189,
+          "sha256_source": "7a21274d9dcd46f02604eae57ef82fabc8ef296d9f6b35a9200dbb20781e5450",
+          "sha256_copy": "7a21274d9dcd46f02604eae57ef82fabc8ef296d9f6b35a9200dbb20781e5450",
+          "identical": true
+        },
+        {
+          "file": "dino-member-4.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "68b643fdcc20888c6d7cf524e6e102b48de9edfb777ef0db59fe5ba8e265be5c",
+          "sha256_copy": "68b643fdcc20888c6d7cf524e6e102b48de9edfb777ef0db59fe5ba8e265be5c",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-0-normalization.npz",
+          "bytes": 16843,
+          "sha256_source": "f81ccbfbc43a5d7a1830bb52261ae2394ced82bc566378257a7f216c7b7ee576",
+          "sha256_copy": "f81ccbfbc43a5d7a1830bb52261ae2394ced82bc566378257a7f216c7b7ee576",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-0.safetensors",
+          "bytes": 2388416,
+          "sha256_source": "7f0356de95b4760e8b2b80a1a177159b7336628276a2510555c127cac7e3bf8b",
+          "sha256_copy": "7f0356de95b4760e8b2b80a1a177159b7336628276a2510555c127cac7e3bf8b",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-1-normalization.npz",
+          "bytes": 16843,
+          "sha256_source": "f81ccbfbc43a5d7a1830bb52261ae2394ced82bc566378257a7f216c7b7ee576",
+          "sha256_copy": "f81ccbfbc43a5d7a1830bb52261ae2394ced82bc566378257a7f216c7b7ee576",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-1.safetensors",
+          "bytes": 2388416,
+          "sha256_source": "a14363788602a84eaab5f554645a5c184bffb51174fb009c970817d2c4504d3a",
+          "sha256_copy": "a14363788602a84eaab5f554645a5c184bffb51174fb009c970817d2c4504d3a",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-2-normalization.npz",
+          "bytes": 16843,
+          "sha256_source": "f81ccbfbc43a5d7a1830bb52261ae2394ced82bc566378257a7f216c7b7ee576",
+          "sha256_copy": "f81ccbfbc43a5d7a1830bb52261ae2394ced82bc566378257a7f216c7b7ee576",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-2.safetensors",
+          "bytes": 2388416,
+          "sha256_source": "76bc7953dfa81627ba059c815483597c7f7ac1acd9726c0d51520bd9e156d026",
+          "sha256_copy": "76bc7953dfa81627ba059c815483597c7f7ac1acd9726c0d51520bd9e156d026",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-3-normalization.npz",
+          "bytes": 16843,
+          "sha256_source": "f81ccbfbc43a5d7a1830bb52261ae2394ced82bc566378257a7f216c7b7ee576",
+          "sha256_copy": "f81ccbfbc43a5d7a1830bb52261ae2394ced82bc566378257a7f216c7b7ee576",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-3.safetensors",
+          "bytes": 2388416,
+          "sha256_source": "acdadd6807c8ba2783df156d4e66c245857618a6302a27cc0c72cff9cdeb02b5",
+          "sha256_copy": "acdadd6807c8ba2783df156d4e66c245857618a6302a27cc0c72cff9cdeb02b5",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-4-normalization.npz",
+          "bytes": 16843,
+          "sha256_source": "f81ccbfbc43a5d7a1830bb52261ae2394ced82bc566378257a7f216c7b7ee576",
+          "sha256_copy": "f81ccbfbc43a5d7a1830bb52261ae2394ced82bc566378257a7f216c7b7ee576",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-4.safetensors",
+          "bytes": 2388416,
+          "sha256_source": "f87a94e092ba941ce27a539e4a3bccb0cfc9eafac2d1bff24bd3715408418b03",
+          "sha256_copy": "f87a94e092ba941ce27a539e4a3bccb0cfc9eafac2d1bff24bd3715408418b03",
+          "identical": true
+        }
+      ]
+    }
+  }
+}

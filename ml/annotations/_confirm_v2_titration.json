@@ -1,0 +1,32 @@
+{
+  "experiment": "titration",
+  "videos": [
+    {
+      "bvid": "BV1uP411X7zR",
+      "uploader": "BoBo掌上化学实验室",
+      "duration_s": 225.7,
+      "local_path": "D:\\project_20260718_102644\\datasets\\confirm-v2-fresh-20261128\\titration\\raw\\BV1uP411X7zR.mp4",
+      "segments": [
+        [22, 27, "handle_equipment"],
+        [27, 32, "pour_transfer"],
+        [32, 57, "handle_equipment"],
+        [72, 117, "pour_transfer"],
+        [117, 137, "handle_equipment"],
+        [137, 152, "read_instrument"],
+        [152, 187, "drip_titrate"],
+        [192, 212, "read_instrument"]
+      ]
+    },
+    {
+      "bvid": "BV1GzkuY4E3n",
+      "uploader": "CarbyneHuang",
+      "duration_s": 342.5,
+      "local_path": "D:\\project_20260718_102644\\datasets\\confirm-v2-fresh-20261128\\titration\\raw\\BV1GzkuY4E3n.mp4",
+      "segments": [
+        [2, 232, "handle_equipment"],
+        [232, 252, "read_instrument"],
+        [252, 302, "handle_equipment"]
+      ]
+    }
+  ]
+}

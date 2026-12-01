@@ -1,0 +1,41 @@
+{
+  "experiment": "hooke_spring",
+  "videos": [
+    {
+      "bvid": "BV1by411a7Bn",
+      "uploader": "Hey182",
+      "duration_s": 150.7,
+      "local_path": "D:\\project_20260718_102644\\datasets\\confirm-v2-fresh-20261128\\hooke_spring\\raw\\BV1by411a7Bn.mp4",
+      "segments": [
+        [5, 40, "handle_equipment"],
+        [44, 50, "read_instrument"],
+        [54, 60, "hang_weight"],
+        [65, 85, "hang_weight"],
+        [85, 90, "read_instrument"],
+        [90, 100, "hang_weight"],
+        [100, 105, "read_instrument"],
+        [105, 115, "hang_weight"],
+        [120, 150, "write_record"]
+      ]
+    },
+    {
+      "bvid": "BV1B94y1n7Zo",
+      "uploader": "jiner97531",
+      "duration_s": 196.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\confirm-v2-fresh-20261128\\hooke_spring\\raw\\BV1B94y1n7Zo.mp4",
+      "segments": [
+        [0, 80, "handle_equipment"],
+        [80, 103, "read_instrument"],
+        [103, 110, "hang_weight"],
+        [110, 118, "read_instrument"],
+        [118, 130, "hang_weight"],
+        [130, 136, "read_instrument"],
+        [136, 145, "hang_weight"],
+        [145, 160, "read_instrument"],
+        [160, 170, "hang_weight"],
+        [170, 180, "read_instrument"],
+        [180, 196, "write_record"]
+      ]
+    }
+  ]
+}

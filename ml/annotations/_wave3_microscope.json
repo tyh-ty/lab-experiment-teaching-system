@@ -1,0 +1,116 @@
+{
+  "experiment": "microscope",
+  "videos": [
+    {
+      "bvid": "BV1vL4y1g7EW",
+      "uploader": "ngxxczlwh",
+      "duration_s": 306.8,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\microscope\\raw\\BV1vL4y1g7EW.mp4",
+      "segments": [
+        [170, 180, "handle_equipment"],
+        [180, 215, "microscope_operate"],
+        [215, 220, "observe_result"],
+        [220, 235, "handle_equipment"],
+        [235, 270, "microscope_operate"],
+        [270, 285, "observe_result"],
+        [285, 300, "handle_equipment"]
+      ]
+    },
+    {
+      "bvid": "BV1cY4y177by",
+      "uploader": "-MaxFang-",
+      "duration_s": 131.5,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\microscope\\raw\\BV1cY4y177by.mp4",
+      "segments": [
+        [20, 30, "handle_equipment"],
+        [30, 40, "microscope_operate"],
+        [40, 50, "handle_equipment"],
+        [50, 85, "microscope_operate"],
+        [85, 90, "observe_result"],
+        [90, 115, "microscope_operate"],
+        [115, 125, "handle_equipment"]
+      ]
+    },
+    {
+      "bvid": "BV1ju411z7mj",
+      "uploader": "牛杂老师丶",
+      "duration_s": 299.1,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\microscope\\raw\\BV1ju411z7mj.mp4",
+      "segments": [
+        [40, 60, "handle_equipment"],
+        [60, 90, "microscope_operate"],
+        [95, 110, "handle_equipment"],
+        [115, 160, "microscope_operate"],
+        [165, 170, "handle_equipment"],
+        [170, 180, "observe_result"],
+        [180, 185, "microscope_operate"],
+        [190, 225, "write_record"],
+        [240, 245, "microscope_operate"],
+        [245, 250, "handle_equipment"],
+        [250, 260, "microscope_operate"],
+        [260, 275, "handle_equipment"]
+      ]
+    },
+    {
+      "bvid": "BV12gwHeYEPb",
+      "uploader": "心梦fly数理化",
+      "duration_s": 122.2,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\microscope\\raw\\BV12gwHeYEPb.mp4",
+      "segments": [
+        [22, 35, "handle_equipment"],
+        [37, 85, "microscope_operate"],
+        [95, 105, "handle_equipment"]
+      ]
+    },
+    {
+      "bvid": "BV1PH4y1s7wE",
+      "uploader": "神里降华",
+      "duration_s": 335.7,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\microscope\\raw\\BV1PH4y1s7wE.mp4",
+      "segments": [
+        [17, 35, "handle_equipment"],
+        [37, 105, "microscope_operate"],
+        [115, 140, "microscope_operate"],
+        [140, 150, "observe_result"],
+        [155, 162, "handle_equipment"],
+        [162, 180, "microscope_operate"],
+        [180, 186, "observe_result"],
+        [190, 200, "handle_equipment"],
+        [200, 245, "microscope_operate"],
+        [250, 295, "handle_equipment"]
+      ]
+    },
+    {
+      "bvid": "BV1KK411p7ME",
+      "uploader": "刘一手老师",
+      "duration_s": 255.7,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\microscope\\raw\\BV1KK411p7ME.mp4",
+      "segments": [
+        [52, 65, "handle_equipment"],
+        [72, 100, "microscope_operate"],
+        [100, 105, "observe_result"],
+        [110, 125, "handle_equipment"],
+        [125, 160, "microscope_operate"],
+        [160, 165, "observe_result"],
+        [170, 185, "handle_equipment"],
+        [185, 215, "microscope_operate"],
+        [215, 225, "handle_equipment"]
+      ]
+    },
+    {
+      "bvid": "BV1Zh4y1b7Qp",
+      "uploader": "酒陌汀",
+      "duration_s": 128.2,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\microscope\\raw\\BV1Zh4y1b7Qp.mp4",
+      "segments": [
+        [17, 35, "microscope_operate"],
+        [35, 50, "handle_equipment"],
+        [50, 90, "microscope_operate"],
+        [100, 106, "observe_result"],
+        [108, 115, "microscope_operate"],
+        [115, 124, "handle_equipment"],
+        [124, 128, "microscope_operate"]
+      ]
+    }
+  ]
+}

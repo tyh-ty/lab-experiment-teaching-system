@@ -1,0 +1,46 @@
+{
+  "experiment": "parallelogram",
+  "videos": [
+    {
+      "bvid": "BV15p4y1w7av",
+      "uploader": "万户生",
+      "duration_s": 215.2,
+      "local_path": "D:\\project_20260718_102644\\datasets\\confirm-v2-fresh-20261128\\parallelogram\\raw\\BV15p4y1w7av.mp4",
+      "segments": [
+        [0, 54, "handle_equipment"],
+        [54, 84, "pull_scale"],
+        [84, 105, "write_record"],
+        [105, 125, "pull_scale"],
+        [125, 185, "write_record"]
+      ]
+    },
+    {
+      "bvid": "BV1sG4y1T7Db",
+      "uploader": "MonkeyDLuffy-hzw",
+      "duration_s": 222.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\confirm-v2-fresh-20261128\\parallelogram\\raw\\BV1sG4y1T7Db.mp4",
+      "segments": [
+        [5, 35, "handle_equipment"],
+        [35, 55, "pull_scale"],
+        [55, 78, "write_record"],
+        [78, 86, "pull_scale"],
+        [86, 210, "write_record"]
+      ]
+    },
+    {
+      "bvid": "BV18k4y1y7Pq",
+      "uploader": "佐菲科威道尔",
+      "duration_s": 199.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\confirm-v2-fresh-20261128\\parallelogram\\raw\\BV18k4y1y7Pq.mp4",
+      "segments": [
+        [15, 50, "handle_equipment"],
+        [50, 60, "pull_scale"],
+        [60, 75, "write_record"],
+        [75, 96, "pull_scale"],
+        [96, 170, "write_record"],
+        [170, 177, "pull_scale"],
+        [177, 194, "write_record"]
+      ]
+    }
+  ]
+}

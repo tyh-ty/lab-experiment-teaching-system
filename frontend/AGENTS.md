@@ -18,8 +18,10 @@
 - /api/analyze 带 typeId 的页面请求走 Flask /api/analyze/experiment，按所选实验生成步骤评分表，再轮询任务并以 SSE 返回。无 typeId 的历史请求保留旧语义关键帧接口。
 - 制作明矾、水螅酸影响、水螅麻醉、涡虫切割、色谱具有独立实验评分草案，可调用现有动作候选提供证据；动作不自动判为规范完成，逐步分数由教师确认。其他实验保留其真实步骤供人工复核；证据不足不填分、不自动扣分。具体约定见根目录 EXPERIMENT_EVALUATION.md。推理在 Python 后端运行，主链路不使用 S3、Coze LLM 或 FrameExtractorClient。
 - 实验管理调用后端 /api/experiments/custom，数据保存在 SQLite；浏览器 userId 不构成身份认证。
+- 任务初始化与兼容任务接口在 backend/task_api.py，可独立导入测试，不初始化视觉模型；worker 仍在原模块，通过参数注入。
 - 分析任务通过 backend/analysis_tasks.py 写入 backend/output/analysis-tasks.sqlite3，完整结果保存到相邻 task-results/。重启时 pending/processing 标为 interrupted，前端发送 error SSE 并提示重试，不自动恢复执行。保留现有已删除的 task_store.py 和动作评分模块状态。
 - 人工评分单独保存在 analysis_task_reviews 表，revision 防止旧页面覆盖。浏览器记录最近任务并提供恢复入口；不要改写模型原始结果或把待复核转换为 0/默认高分。新步骤评价 UI 在 experiment-evaluation-view.tsx。
+- 2026-10-31 用户明确要求恢复模型评分：单摆及已支持的五种生化实验自动计算步骤分数与总分，教师改分可选；当前行为以 EXPERIMENT_EVALUATION.md 顶部说明为准，覆盖上文历史人工评分限制。单摆通过 action_recognition.py、action_pipeline.py 运行本地模型；这些已恢复文件应保留。旧人工结果提供原视频重新评分入口，不直接修改历史结果。
 - 完整系统从根目录 start-demo.cmd/启动系统.cmd 启动；frontend/start-system.cmd 只启动前端。
 
 ## 包管理规范
@@ -54,3 +56,5 @@
 
 - 模板默认预装核心组件库 `shadcn/ui`，位于`src/components/ui/`目录下
 - Next.js 项目**必须默认**采用 shadcn/ui 组件、风格和规范，**除非用户指定用其他的组件和规范。**
+
+- 任务结果损坏返回 error JSON；错误写入重试后仍失败时，查询优先进程内失败记录。手动保留期清理脚本为 backend/cleanup_analysis_tasks.py，默认 dry-run，只有 --apply 执行删除，不自动运行。

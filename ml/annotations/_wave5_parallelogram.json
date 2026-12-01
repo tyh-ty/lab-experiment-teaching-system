@@ -1,0 +1,100 @@
+{
+  "experiment": "parallelogram",
+  "videos": [
+    {
+      "bvid": "BV1AT1FzBEo4",
+      "uploader": "炯哥物理",
+      "duration_s": 296.5,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave5-force-microscope-20261130\\parallelogram\\raw\\BV1AT1FzBEo4.mp4",
+      "segments": [
+        [30.0, 40.0, "pull_scale"],
+        [55.0, 60.0, "pull_scale"],
+        [75.0, 110.0, "handle_equipment"],
+        [135.0, 150.0, "pull_scale"],
+        [150.0, 185.0, "handle_equipment"]
+      ]
+    },
+    {
+      "bvid": "BV1kny1BrEsG",
+      "uploader": "50530121656_bili",
+      "duration_s": 189.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave5-force-microscope-20261130\\parallelogram\\raw\\BV1kny1BrEsG.mp4",
+      "segments": [
+        [5.0, 45.0, "handle_equipment"],
+        [45.0, 50.0, "pull_scale"],
+        [50.0, 70.0, "write_record"],
+        [70.0, 85.0, "pull_scale"],
+        [85.0, 100.0, "write_record"],
+        [100.0, 110.0, "pull_scale"],
+        [110.0, 189.4, "write_record"]
+      ]
+    },
+    {
+      "bvid": "BV1BnTs6HELX",
+      "uploader": "上海中将科教",
+      "duration_s": 103.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave5-force-microscope-20261130\\parallelogram\\raw\\BV1BnTs6HELX.mp4",
+      "segments": [
+        [30.0, 65.0, "pull_scale"]
+      ]
+    },
+    {
+      "bvid": "BV19HyPYnEHj",
+      "uploader": "后飞㤫笨鸟",
+      "duration_s": 193.2,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave5-force-microscope-20261130\\parallelogram\\raw\\BV19HyPYnEHj.mp4",
+      "segments": [
+        [20.0, 50.0, "handle_equipment"],
+        [50.0, 55.0, "pull_scale"],
+        [55.0, 65.0, "write_record"],
+        [65.0, 80.0, "pull_scale"],
+        [100.0, 125.0, "write_record"],
+        [130.0, 150.0, "write_record"]
+      ]
+    },
+    {
+      "bvid": "BV1hN4y1s79z",
+      "uploader": "二外物理学科示范基地",
+      "duration_s": 171.2,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave5-force-microscope-20261130\\parallelogram\\raw\\BV1hN4y1s79z.mp4",
+      "segments": [
+        [15.0, 65.0, "handle_equipment"],
+        [65.0, 100.0, "pull_scale"],
+        [115.0, 145.0, "pull_scale"]
+      ]
+    },
+    {
+      "bvid": "BV1rAm3Y4Eyv",
+      "uploader": "Teachxu",
+      "duration_s": 324.7,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave5-force-microscope-20261130\\parallelogram\\raw\\BV1rAm3Y4Eyv.mp4",
+      "segments": [
+        [50.0, 70.0, "handle_equipment"],
+        [70.0, 115.0, "pull_scale"],
+        [115.0, 130.0, "write_record"],
+        [130.0, 140.0, "pull_scale"],
+        [155.0, 175.0, "write_record"],
+        [190.0, 210.0, "pull_scale"],
+        [210.0, 225.0, "write_record"],
+        [235.0, 255.0, "write_record"]
+      ]
+    },
+    {
+      "bvid": "BV14DKPz4Evm",
+      "uploader": "人文木水",
+      "duration_s": 164.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave5-force-microscope-20261130\\parallelogram\\raw\\BV14DKPz4Evm.mp4",
+      "segments": [
+        [5.0, 30.0, "handle_equipment"],
+        [30.0, 40.0, "pull_scale"],
+        [40.0, 60.0, "write_record"],
+        [60.0, 80.0, "pull_scale"],
+        [80.0, 85.0, "write_record"],
+        [85.0, 100.0, "pull_scale"],
+        [100.0, 140.0, "write_record"],
+        [145.0, 150.0, "pull_scale"],
+        [150.0, 164.4, "write_record"]
+      ]
+    }
+  ]
+}

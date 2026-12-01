@@ -25,7 +25,15 @@ export interface EmotionDataPoint {
   emotion: string;
   label: string;
   confidence: number;
-  probabilities?: Partial<Record<EmotionKey, number>>;
+  probabilities?: {
+    anger?: number;
+    disgust?: number;
+    fear?: number;
+    happiness?: number;
+    neutral?: number;
+    sadness?: number;
+    surprise?: number;
+  };
   stepIndex?: number | null;
   stepName?: string;
 }
@@ -38,18 +46,11 @@ export interface StepEmotionSummary {
   sampleCount: number;
   dominant: string;
   dominantLabel: string;
-  averageProbabilities: Partial<Record<EmotionKey, number>>;
+  avgCalm: number;
+  avgTense: number;
+  avgHappy: number;
   diagnostic: string;
 }
-
-export type EmotionKey =
-  | 'anger'
-  | 'disgust'
-  | 'fear'
-  | 'happiness'
-  | 'neutral'
-  | 'sadness'
-  | 'surprise';
 
 export interface EmotionAnalysisData {
   dominant?: string;
@@ -77,49 +78,55 @@ interface EmotionTimelineChartProps {
 const EMOTION_CONFIG = {
   anger: {
     label: '愤怒',
-    color: '#dc2626',
+    color: '#dc2626', // 红
     emoji: '😠',
     bg: 'bg-red-50 text-red-700 border-red-200',
   },
   disgust: {
     label: '厌恶',
-    color: '#65a30d',
+    color: '#84cc16', // 黄绿
     emoji: '🤢',
     bg: 'bg-lime-50 text-lime-700 border-lime-200',
   },
   fear: {
     label: '恐惧',
-    color: '#7c3aed',
+    color: '#ea580c', // 橙
     emoji: '😨',
-    bg: 'bg-violet-50 text-violet-700 border-violet-200',
+    bg: 'bg-orange-50 text-orange-700 border-orange-200',
   },
   happiness: {
     label: '开心',
-    color: '#16a34a',
+    color: '#16a34a', // 绿
     emoji: '😄',
     bg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
   },
   neutral: {
     label: '中性',
-    color: '#2563eb',
+    color: '#2563eb', // 蓝
     emoji: '😐',
     bg: 'bg-blue-50 text-blue-700 border-blue-200',
   },
   sadness: {
     label: '悲伤',
-    color: '#0891b2',
+    color: '#0ea5e9', // 天蓝
     emoji: '😢',
-    bg: 'bg-cyan-50 text-cyan-700 border-cyan-200',
+    bg: 'bg-sky-50 text-sky-700 border-sky-200',
   },
   surprise: {
     label: '惊讶',
-    color: '#d97706',
+    color: '#9333ea', // 紫
     emoji: '😲',
-    bg: 'bg-amber-50 text-amber-700 border-amber-200',
+    bg: 'bg-purple-50 text-purple-700 border-purple-200',
+  },
+  uncertain: {
+    label: '表情不确定',
+    color: '#64748b',
+    emoji: '•',
+    bg: 'bg-slate-50 text-slate-700 border-slate-200',
   },
 } as const;
 
-const PLOTTED_EMOTIONS = Object.keys(EMOTION_CONFIG) as EmotionKey[];
+const PLOTTED_EMOTIONS = ['neutral', 'happiness', 'surprise', 'fear', 'anger', 'sadness', 'disgust'] as const;
 
 export function EmotionTimelineChart({
   emotionAnalysis,
@@ -127,9 +134,15 @@ export function EmotionTimelineChart({
 }: EmotionTimelineChartProps) {
   const [isMounted, setIsMounted] = useState(false);
   const [activeTab, setActiveTab] = useState<'chart' | 'steps'>('chart');
-  const [visibleLines, setVisibleLines] = useState<Record<EmotionKey, boolean>>(
-    () => Object.fromEntries(PLOTTED_EMOTIONS.map((key) => [key, true])) as Record<EmotionKey, boolean>,
-  );
+  const [visibleLines, setVisibleLines] = useState<Record<string, boolean>>({
+    neutral: true,
+    happiness: true,
+    surprise: true,
+    fear: false,
+    anger: false,
+    sadness: false,
+    disgust: false,
+  });
 
   useEffect(() => {
     setIsMounted(true);
@@ -142,12 +155,16 @@ export function EmotionTimelineChart({
 
     return rawList.map((pt) => {
       const probs = pt.probabilities || {};
-      const plottedProbabilities = Object.fromEntries(
-        PLOTTED_EMOTIONS.map((key) => [
-          key,
-          Math.round((probs[key] ?? (pt.emotion === key ? pt.confidence : 0)) * 100),
-        ]),
-      ) as Record<EmotionKey, number>;
+      const pct = (key: keyof NonNullable<EmotionDataPoint['probabilities']>) => {
+        const raw = probs[key];
+        if (typeof raw === 'number' && Number.isFinite(raw)) {
+          return Math.round(raw * 100);
+        }
+        if (pt.emotion === key && typeof pt.confidence === 'number' && Number.isFinite(pt.confidence)) {
+          return Math.round(pt.confidence * 100);
+        }
+        return 0;
+      };
 
       return {
         time: pt.time,
@@ -156,7 +173,13 @@ export function EmotionTimelineChart({
         stepIndex: pt.stepIndex,
         dominant: pt.emotion,
         dominantLabel: pt.label || pt.emotion,
-        ...plottedProbabilities,
+        anger: pct('anger'),
+        disgust: pct('disgust'),
+        fear: pct('fear'),
+        happiness: pct('happiness'),
+        neutral: pct('neutral'),
+        sadness: pct('sadness'),
+        surprise: pct('surprise'),
       };
     });
   }, [emotionAnalysis]);
@@ -174,12 +197,12 @@ export function EmotionTimelineChart({
       }));
   }, [steps]);
 
-  const toggleLine = (key: EmotionKey) => {
+  const toggleLine = (key: string) => {
     setVisibleLines((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
   const totalFrames = Object.values(emotionAnalysis?.distribution || {}).reduce((a, b) => a + b, 0) || 1;
-  const domConfig = EMOTION_CONFIG[emotionAnalysis?.dominant as EmotionKey] || EMOTION_CONFIG.neutral;
+  const domConfig = EMOTION_CONFIG[emotionAnalysis?.dominant as keyof typeof EMOTION_CONFIG] || EMOTION_CONFIG.uncertain;
 
   if (!isMounted) {
     return (
@@ -345,18 +368,83 @@ export function EmotionTimelineChart({
 
                   <Tooltip content={<CustomTooltip />} />
 
-                  {PLOTTED_EMOTIONS.filter((key) => visibleLines[key]).map((key) => (
+                  {visibleLines.neutral && (
                     <Line
-                      key={key}
                       type="monotone"
-                      dataKey={key}
-                      name={EMOTION_CONFIG[key].label}
-                      stroke={EMOTION_CONFIG[key].color}
-                      strokeWidth={key === 'neutral' ? 2.5 : 1.8}
-                      dot={false}
-                      activeDot={{ r: 4 }}
+                      dataKey="neutral"
+                      name="中性"
+                      stroke={EMOTION_CONFIG.neutral.color}
+                      strokeWidth={2.5}
+                      dot={{ r: 2.5, fill: EMOTION_CONFIG.neutral.color }}
+                      activeDot={{ r: 5 }}
                     />
-                  ))}
+                  )}
+                  {visibleLines.happiness && (
+                    <Line
+                      type="monotone"
+                      dataKey="happiness"
+                      name="开心"
+                      stroke={EMOTION_CONFIG.happiness.color}
+                      strokeWidth={2}
+                      dot={{ r: 2, fill: EMOTION_CONFIG.happiness.color }}
+                      activeDot={{ r: 5 }}
+                    />
+                  )}
+                  {visibleLines.surprise && (
+                    <Line
+                      type="monotone"
+                      dataKey="surprise"
+                      name="惊讶"
+                      stroke={EMOTION_CONFIG.surprise.color}
+                      strokeWidth={2}
+                      dot={{ r: 2, fill: EMOTION_CONFIG.surprise.color }}
+                      activeDot={{ r: 5 }}
+                    />
+                  )}
+                  {visibleLines.fear && (
+                    <Line
+                      type="monotone"
+                      dataKey="fear"
+                      name="恐惧"
+                      stroke={EMOTION_CONFIG.fear.color}
+                      strokeWidth={1.5}
+                      strokeDasharray="4 2"
+                      dot={false}
+                    />
+                  )}
+                  {visibleLines.anger && (
+                    <Line
+                      type="monotone"
+                      dataKey="anger"
+                      name="愤怒"
+                      stroke={EMOTION_CONFIG.anger.color}
+                      strokeWidth={1.5}
+                      strokeDasharray="4 2"
+                      dot={false}
+                    />
+                  )}
+                  {visibleLines.sadness && (
+                    <Line
+                      type="monotone"
+                      dataKey="sadness"
+                      name="悲伤"
+                      stroke={EMOTION_CONFIG.sadness.color}
+                      strokeWidth={1.5}
+                      strokeDasharray="4 2"
+                      dot={false}
+                    />
+                  )}
+                  {visibleLines.disgust && (
+                    <Line
+                      type="monotone"
+                      dataKey="disgust"
+                      name="厌恶"
+                      stroke={EMOTION_CONFIG.disgust.color}
+                      strokeWidth={1.5}
+                      strokeDasharray="4 2"
+                      dot={false}
+                    />
+                  )}
                 </LineChart>
               </ResponsiveContainer>
             </div>
@@ -376,16 +464,7 @@ export function EmotionTimelineChart({
           {(emotionAnalysis?.stepSummary && emotionAnalysis.stepSummary.length > 0) ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {emotionAnalysis.stepSummary.map((step) => {
-                const conf = EMOTION_CONFIG[step.dominant as EmotionKey] || EMOTION_CONFIG.neutral;
-                const averages = step.averageProbabilities || {};
-                const neutral = Math.round((averages.neutral || 0) * 100);
-                const happiness = Math.round((averages.happiness || 0) * 100);
-                const negative = Math.round(
-                  ((averages.anger || 0) +
-                    (averages.disgust || 0) +
-                    (averages.fear || 0) +
-                    (averages.sadness || 0)) * 100,
-                );
+                const conf = EMOTION_CONFIG[step.dominant as keyof typeof EMOTION_CONFIG] || EMOTION_CONFIG.uncertain;
                 return (
                   <div
                     key={step.stepIndex}
@@ -413,28 +492,28 @@ export function EmotionTimelineChart({
                       </span>
                     </div>
 
-                    {/* 七类表情的重点概率摘要 */}
+                    {/* 专注度/平稳度微进度条 */}
                     <div className="space-y-1">
                       <div className="flex justify-between text-[11px] text-slate-400">
-                        <span>中性 {neutral}% · 开心 {happiness}%</span>
-                        {negative > 20 && (
+                        <span>平静专注度 {Math.round(step.avgCalm * 100)}%</span>
+                        {step.avgTense > 0.2 && (
                           <span className="text-orange-500 font-medium">
-                            负向表情 {negative}%
+                            紧张度 {Math.round(step.avgTense * 100)}%
                           </span>
                         )}
                       </div>
                       <div className="h-1.5 w-full rounded-full bg-slate-200 overflow-hidden flex">
                         <div
                           className="h-full bg-blue-500"
-                          style={{ width: `${neutral}%` }}
+                          style={{ width: `${Math.round(step.avgCalm * 100)}%` }}
+                        />
+                        <div
+                          className="h-full bg-orange-500"
+                          style={{ width: `${Math.round(step.avgTense * 100)}%` }}
                         />
                         <div
                           className="h-full bg-emerald-500"
-                          style={{ width: `${happiness}%` }}
-                        />
-                        <div
-                          className="h-full bg-rose-500"
-                          style={{ width: `${negative}%` }}
+                          style={{ width: `${Math.round(step.avgHappy * 100)}%` }}
                         />
                       </div>
                     </div>
@@ -484,7 +563,13 @@ interface TooltipPayloadItem {
     dominant: string;
     stepIndex?: number | null;
     stepName: string;
-    [key: string]: string | number | null | undefined;
+    anger: number;
+    disgust: number;
+    fear: number;
+    happiness: number;
+    neutral: number;
+    sadness: number;
+    surprise: number;
   };
 }
 
@@ -497,7 +582,7 @@ function CustomTooltip({ active, payload }: CustomTooltipProps) {
   if (!active || !payload || !payload.length) return null;
 
   const data = payload[0].payload;
-  const domConfig = EMOTION_CONFIG[data.dominant as EmotionKey] || EMOTION_CONFIG.neutral;
+  const domConfig = EMOTION_CONFIG[data.dominant as keyof typeof EMOTION_CONFIG] || EMOTION_CONFIG.uncertain;
 
   return (
     <div className="rounded-xl border border-slate-200 bg-white/95 p-3.5 shadow-xl backdrop-blur-md text-xs space-y-2.5 min-w-56">
@@ -520,17 +605,43 @@ function CustomTooltip({ active, payload }: CustomTooltipProps) {
         </div>
       </div>
 
-      {/* 七类情绪置信度数值 */}
+      {/* 各情绪置信度数值 */}
       <div className="space-y-1 pt-0.5">
-        {PLOTTED_EMOTIONS.map((key) => (
-          <div key={key} className="flex items-center justify-between text-slate-600">
-            <span className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full" style={{ backgroundColor: EMOTION_CONFIG[key].color }} />
-              {EMOTION_CONFIG[key].label}:
+        <div className="flex items-center justify-between text-slate-600">
+          <span className="flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-blue-600" />
+            中性:
+          </span>
+          <span className="font-semibold">{data.neutral}%</span>
+        </div>
+
+        <div className="flex items-center justify-between text-slate-600">
+          <span className="flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-emerald-600" />
+            开心:
+          </span>
+          <span className="font-semibold">{data.happiness}%</span>
+        </div>
+
+        <div className="flex items-center justify-between text-slate-600">
+          <span className="flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-purple-600" />
+            惊讶:
+          </span>
+          <span className="font-semibold">{data.surprise}%</span>
+        </div>
+
+        {(data.fear > 15 || data.anger > 15 || data.sadness > 15 || data.disgust > 15) && (
+          <div className="flex items-center justify-between text-slate-500 border-t border-slate-100 pt-1">
+            <span>其他表情波动:</span>
+            <span>
+              {data.fear > 15 ? `恐惧 ${data.fear}% ` : ''}
+              {data.anger > 15 ? `愤怒 ${data.anger}% ` : ''}
+              {data.sadness > 15 ? `悲伤 ${data.sadness}% ` : ''}
+              {data.disgust > 15 ? `厌恶 ${data.disgust}%` : ''}
             </span>
-            <span className="font-semibold">{data[key]}%</span>
           </div>
-        ))}
+        )}
       </div>
     </div>
   );

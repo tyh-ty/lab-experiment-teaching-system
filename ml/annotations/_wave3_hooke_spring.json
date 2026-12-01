@@ -1,0 +1,70 @@
+{
+  "experiment": "hooke_spring",
+  "videos": [
+    {
+      "bvid": "BV1gD4y1S76j",
+      "uploader": "账号已注销",
+      "duration_s": 325.1,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\hooke_spring\\raw\\BV1gD4y1S76j.mp4",
+      "segments": [
+        [15, 50, "handle_equipment"],
+        [50, 56, "read_instrument"],
+        [58, 79, "hang_weight"],
+        [80, 85, "read_instrument"],
+        [85, 95, "hang_weight"],
+        [95, 100, "read_instrument"],
+        [102, 160, "write_record"],
+        [190, 195, "handle_equipment"],
+        [195, 200, "read_instrument"],
+        [200, 205, "hang_weight"],
+        [205, 210, "read_instrument"],
+        [210, 215, "hang_weight"],
+        [215, 220, "read_instrument"],
+        [220, 225, "handle_equipment"],
+        [225, 230, "read_instrument"],
+        [230, 235, "handle_equipment"],
+        [235, 240, "hang_weight"],
+        [240, 245, "read_instrument"],
+        [245, 250, "hang_weight"],
+        [250, 255, "read_instrument"],
+        [257, 300, "write_record"]
+      ]
+    },
+    {
+      "bvid": "BV1tG41177BY",
+      "uploader": "学物理的小吴",
+      "duration_s": 165.1,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\hooke_spring\\raw\\BV1tG41177BY.mp4",
+      "segments": [
+        [20, 26, "handle_equipment"],
+        [40, 55, "hang_weight"],
+        [55, 70, "handle_equipment"],
+        [70, 76, "hang_weight"],
+        [76, 80, "handle_equipment"],
+        [90, 96, "hang_weight"],
+        [105, 116, "hang_weight"],
+        [125, 130, "hang_weight"],
+        [145, 150, "read_instrument"],
+        [155, 160, "read_instrument"]
+      ]
+    },
+    {
+      "bvid": "BV18y2xB3E94",
+      "uploader": "唐长老收了神通吧",
+      "duration_s": 290.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\hooke_spring\\raw\\BV18y2xB3E94.mp4",
+      "segments": [
+        [60, 85, "handle_equipment"],
+        [85, 105, "read_instrument"],
+        [105, 110, "hang_weight"],
+        [110, 115, "read_instrument"],
+        [115, 125, "handle_equipment"],
+        [125, 130, "read_instrument"],
+        [130, 220, "write_record"],
+        [220, 226, "hang_weight"],
+        [226, 240, "handle_equipment"],
+        [260, 290, "write_record"]
+      ]
+    }
+  ]
+}

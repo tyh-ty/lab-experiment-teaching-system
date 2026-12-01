@@ -1,0 +1,11 @@
+{
+  "mode": "v3_dino_mstcn2",
+  "fallback": "v3_dino_blend",
+  "blend_weight": 0.58,
+  "temperature": 0.9,
+  "redox_bg_adaptive": false,
+  "mstcn2_blend_weight": 0.5,
+  "adoption": "mstcn2_deployment_2026-11-26",
+  "evidence_grade": "B",
+  "note": "Default MS-TCN++ (5-seed) + v3_dino_blend (blend=0.50) with calibrated postprocessing. Rollback via LAB_ACTION_MODEL=v3_dino_blend or LAB_ACTION_MODEL=v3."
+}

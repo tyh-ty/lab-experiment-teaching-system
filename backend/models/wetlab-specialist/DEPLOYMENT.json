@@ -1,0 +1,327 @@
+{
+  "model_id": "wetlab-wave2-heads",
+  "experiment_types": [
+    "dna",
+    "thermodynamics",
+    "titration"
+  ],
+  "excluded_experiments": [
+    "redox",
+    "precipitation",
+    "enzyme"
+  ],
+  "created_at": "2026-11-27T13:37:54.418447+00:00",
+  "env_var": "LAB_WETLAB_MODEL",
+  "enable_value": "wave2_heads",
+  "default_value": "universal",
+  "serving_config": {
+    "action_model": "v3_dino_blend",
+    "blend_weight": 0.58,
+    "blend_temperature": 0.9,
+    "redox_bg_adaptive": false,
+    "temporal_decoder": "viterbi",
+    "viterbi_stay_bonus": 2.0,
+    "viterbi_order_penalty": 1.0
+  },
+  "benchmarks": {
+    "dna_blind_2videos": {
+      "before_universal": {
+        "window_acc": 0.267504,
+        "macro_f1": 0.330549,
+        "grounded_step": 0.9,
+        "f1@0.25": 0.340426,
+        "f1@0.50": 0.170213,
+        "edit": 0.439103
+      },
+      "after_viterbi_o1": {
+        "window_acc": 0.373429,
+        "macro_f1": 0.442391,
+        "grounded_step": 1.0,
+        "f1@0.25": 0.55814,
+        "f1@0.50": 0.232558,
+        "edit": 0.522436
+      }
+    },
+    "thermodynamics_blind_2videos": {
+      "before_universal": {
+        "window_acc": 0.38206,
+        "macro_f1": 0.169791,
+        "grounded_step": 0.5,
+        "f1@0.25": 0.210526,
+        "f1@0.50": 0.052632,
+        "edit": 0.324675
+      },
+      "after_viterbi_o1": {
+        "window_acc": 0.469546,
+        "macro_f1": 0.335976,
+        "grounded_step": 0.75,
+        "f1@0.25": 0.461538,
+        "f1@0.50": 0.410256,
+        "edit": 0.579545
+      }
+    },
+    "titration_blind_2videos": {
+      "before_universal": {
+        "window_acc": 0.074906,
+        "macro_f1": 0.027372,
+        "grounded_step": 0.5,
+        "f1@0.25": 0.0,
+        "f1@0.50": 0.0,
+        "edit": 0.125
+      },
+      "after_viterbi_o1": {
+        "window_acc": 0.383895,
+        "macro_f1": 0.275585,
+        "grounded_step": 0.875,
+        "f1@0.25": 0.428571,
+        "f1@0.50": 0.142857,
+        "edit": 0.3
+      }
+    },
+    "excluded_experiments": {
+      "redox": "F1@0.50 remained 0.00% and grounded_step unchanged; kept on universal pending boundary refinement",
+      "precipitation": "F1@0.25 and Edit regressed under Viterbi; kept on universal",
+      "enzyme": "Deployed universal MS-TCN++ outperformed Wave 2 heads on F1@0.50 and Edit; kept on universal"
+    }
+  },
+  "total_files": 32,
+  "all_sha256_identical": true,
+  "contents": {
+    "universal-v3": {
+      "source": "output/wave2-wetlab-20261127/heads/universal-v3",
+      "file_count": 11,
+      "files": [
+        {
+          "file": "config.json",
+          "bytes": 562,
+          "sha256_source": "a38cf3ffacd8a276bfd8d741f5d1b49a4496da76148f0825bb39ca17b69f0fa2",
+          "sha256_copy": "a38cf3ffacd8a276bfd8d741f5d1b49a4496da76148f0825bb39ca17b69f0fa2",
+          "identical": true
+        },
+        {
+          "file": "member-0-normalization.npz",
+          "bytes": 33477,
+          "sha256_source": "d13576e16e00b827e8fcf967ef247e275295b04988039637c39f02d724beaf80",
+          "sha256_copy": "d13576e16e00b827e8fcf967ef247e275295b04988039637c39f02d724beaf80",
+          "identical": true
+        },
+        {
+          "file": "member-0.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "a8b9166a8178d6cb9b6f5b76997621aabcd315f6040adf3ff00d43b2f8d371ae",
+          "sha256_copy": "a8b9166a8178d6cb9b6f5b76997621aabcd315f6040adf3ff00d43b2f8d371ae",
+          "identical": true
+        },
+        {
+          "file": "member-1-normalization.npz",
+          "bytes": 33477,
+          "sha256_source": "d13576e16e00b827e8fcf967ef247e275295b04988039637c39f02d724beaf80",
+          "sha256_copy": "d13576e16e00b827e8fcf967ef247e275295b04988039637c39f02d724beaf80",
+          "identical": true
+        },
+        {
+          "file": "member-1.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "e291349b51cc0e9d058b824c11d698cd0c257096015d7a3b21a4618751c02664",
+          "sha256_copy": "e291349b51cc0e9d058b824c11d698cd0c257096015d7a3b21a4618751c02664",
+          "identical": true
+        },
+        {
+          "file": "member-2-normalization.npz",
+          "bytes": 33477,
+          "sha256_source": "d13576e16e00b827e8fcf967ef247e275295b04988039637c39f02d724beaf80",
+          "sha256_copy": "d13576e16e00b827e8fcf967ef247e275295b04988039637c39f02d724beaf80",
+          "identical": true
+        },
+        {
+          "file": "member-2.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "53687b4b9be8c171373ccbbdfc4803fae40508efd77378c26e50bd4fcad74ba7",
+          "sha256_copy": "53687b4b9be8c171373ccbbdfc4803fae40508efd77378c26e50bd4fcad74ba7",
+          "identical": true
+        },
+        {
+          "file": "member-3-normalization.npz",
+          "bytes": 33477,
+          "sha256_source": "d13576e16e00b827e8fcf967ef247e275295b04988039637c39f02d724beaf80",
+          "sha256_copy": "d13576e16e00b827e8fcf967ef247e275295b04988039637c39f02d724beaf80",
+          "identical": true
+        },
+        {
+          "file": "member-3.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "0809a985029432efa3c201fd31200339f1b0c46edf1ff174799da40819239c87",
+          "sha256_copy": "0809a985029432efa3c201fd31200339f1b0c46edf1ff174799da40819239c87",
+          "identical": true
+        },
+        {
+          "file": "member-4-normalization.npz",
+          "bytes": 33477,
+          "sha256_source": "d13576e16e00b827e8fcf967ef247e275295b04988039637c39f02d724beaf80",
+          "sha256_copy": "d13576e16e00b827e8fcf967ef247e275295b04988039637c39f02d724beaf80",
+          "identical": true
+        },
+        {
+          "file": "member-4.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "14c8ad50aed71ff694414be41b91d80b1956e7c8a15c29f6dd95e0393a1e9854",
+          "sha256_copy": "14c8ad50aed71ff694414be41b91d80b1956e7c8a15c29f6dd95e0393a1e9854",
+          "identical": true
+        }
+      ]
+    },
+    "dino-candidate": {
+      "source": "output/wave2-wetlab-20261127/heads/dino-candidate",
+      "file_count": 21,
+      "files": [
+        {
+          "file": "config.json",
+          "bytes": 1004,
+          "sha256_source": "e3b2491711e5363827c3753a8f503df48d08384228df19ce49ac59ac0d815df8",
+          "sha256_copy": "e3b2491711e5363827c3753a8f503df48d08384228df19ce49ac59ac0d815df8",
+          "identical": true
+        },
+        {
+          "file": "dino-member-0-normalization.npz",
+          "bytes": 33199,
+          "sha256_source": "e304c4088336313926d310bc55c55864a32c8e335cf316e519e5311e5c7ca30c",
+          "sha256_copy": "e304c4088336313926d310bc55c55864a32c8e335cf316e519e5311e5c7ca30c",
+          "identical": true
+        },
+        {
+          "file": "dino-member-0.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "31407aca4519076941bd1783ceba935709f504495d8b8b07780c276360a8e0d6",
+          "sha256_copy": "31407aca4519076941bd1783ceba935709f504495d8b8b07780c276360a8e0d6",
+          "identical": true
+        },
+        {
+          "file": "dino-member-1-normalization.npz",
+          "bytes": 33199,
+          "sha256_source": "e304c4088336313926d310bc55c55864a32c8e335cf316e519e5311e5c7ca30c",
+          "sha256_copy": "e304c4088336313926d310bc55c55864a32c8e335cf316e519e5311e5c7ca30c",
+          "identical": true
+        },
+        {
+          "file": "dino-member-1.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "1e0da97c25e6a8da5a7329e6c76790b34c6c78a9b78e79c6583f2b87d469caa1",
+          "sha256_copy": "1e0da97c25e6a8da5a7329e6c76790b34c6c78a9b78e79c6583f2b87d469caa1",
+          "identical": true
+        },
+        {
+          "file": "dino-member-2-normalization.npz",
+          "bytes": 33199,
+          "sha256_source": "e304c4088336313926d310bc55c55864a32c8e335cf316e519e5311e5c7ca30c",
+          "sha256_copy": "e304c4088336313926d310bc55c55864a32c8e335cf316e519e5311e5c7ca30c",
+          "identical": true
+        },
+        {
+          "file": "dino-member-2.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "7c790e8a159fae7ecf0ef0b2d40a0be2c63c85c04f01158f62f640d3fbb02b80",
+          "sha256_copy": "7c790e8a159fae7ecf0ef0b2d40a0be2c63c85c04f01158f62f640d3fbb02b80",
+          "identical": true
+        },
+        {
+          "file": "dino-member-3-normalization.npz",
+          "bytes": 33199,
+          "sha256_source": "e304c4088336313926d310bc55c55864a32c8e335cf316e519e5311e5c7ca30c",
+          "sha256_copy": "e304c4088336313926d310bc55c55864a32c8e335cf316e519e5311e5c7ca30c",
+          "identical": true
+        },
+        {
+          "file": "dino-member-3.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "2bfaa96cc43f92a3da87387fea35240a4b287cafe7e3662b0896f9e480ccb5d9",
+          "sha256_copy": "2bfaa96cc43f92a3da87387fea35240a4b287cafe7e3662b0896f9e480ccb5d9",
+          "identical": true
+        },
+        {
+          "file": "dino-member-4-normalization.npz",
+          "bytes": 33199,
+          "sha256_source": "e304c4088336313926d310bc55c55864a32c8e335cf316e519e5311e5c7ca30c",
+          "sha256_copy": "e304c4088336313926d310bc55c55864a32c8e335cf316e519e5311e5c7ca30c",
+          "identical": true
+        },
+        {
+          "file": "dino-member-4.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "966c2fb8f598f5924dbede1007bcc3a86bf9336ca6a4bdf082ade8266359802a",
+          "sha256_copy": "966c2fb8f598f5924dbede1007bcc3a86bf9336ca6a4bdf082ade8266359802a",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-0-normalization.npz",
+          "bytes": 16834,
+          "sha256_source": "c7ad2f21f4e272b8de21535b2b73c18af68538f5b6d5af288dca457039a50b1d",
+          "sha256_copy": "c7ad2f21f4e272b8de21535b2b73c18af68538f5b6d5af288dca457039a50b1d",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-0.safetensors",
+          "bytes": 2388416,
+          "sha256_source": "c40c1c68065dd5ed45ce7938fa5216acf64aa34e788f86f92fbbc590b829b2df",
+          "sha256_copy": "c40c1c68065dd5ed45ce7938fa5216acf64aa34e788f86f92fbbc590b829b2df",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-1-normalization.npz",
+          "bytes": 16834,
+          "sha256_source": "c7ad2f21f4e272b8de21535b2b73c18af68538f5b6d5af288dca457039a50b1d",
+          "sha256_copy": "c7ad2f21f4e272b8de21535b2b73c18af68538f5b6d5af288dca457039a50b1d",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-1.safetensors",
+          "bytes": 2388416,
+          "sha256_source": "8b0223b1124c753ed117046dc618418cd11919aecf7f6c0d0ea5839aff5707ab",
+          "sha256_copy": "8b0223b1124c753ed117046dc618418cd11919aecf7f6c0d0ea5839aff5707ab",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-2-normalization.npz",
+          "bytes": 16834,
+          "sha256_source": "c7ad2f21f4e272b8de21535b2b73c18af68538f5b6d5af288dca457039a50b1d",
+          "sha256_copy": "c7ad2f21f4e272b8de21535b2b73c18af68538f5b6d5af288dca457039a50b1d",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-2.safetensors",
+          "bytes": 2388416,
+          "sha256_source": "3daecdbcde14a80654a1bc1c7c1e2e5509e61db940f6b7fcb8b6a568f4952d8d",
+          "sha256_copy": "3daecdbcde14a80654a1bc1c7c1e2e5509e61db940f6b7fcb8b6a568f4952d8d",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-3-normalization.npz",
+          "bytes": 16834,
+          "sha256_source": "c7ad2f21f4e272b8de21535b2b73c18af68538f5b6d5af288dca457039a50b1d",
+          "sha256_copy": "c7ad2f21f4e272b8de21535b2b73c18af68538f5b6d5af288dca457039a50b1d",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-3.safetensors",
+          "bytes": 2388416,
+          "sha256_source": "390055302b15f842e77c24c73e338770eedc9104d86ed501f590fe00bc50d2aa",
+          "sha256_copy": "390055302b15f842e77c24c73e338770eedc9104d86ed501f590fe00bc50d2aa",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-4-normalization.npz",
+          "bytes": 16834,
+          "sha256_source": "c7ad2f21f4e272b8de21535b2b73c18af68538f5b6d5af288dca457039a50b1d",
+          "sha256_copy": "c7ad2f21f4e272b8de21535b2b73c18af68538f5b6d5af288dca457039a50b1d",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-4.safetensors",
+          "bytes": 2388416,
+          "sha256_source": "96de73b86511cba22307d40d4c13c29ec16f9c388cecc8e855155660a6471851",
+          "sha256_copy": "96de73b86511cba22307d40d4c13c29ec16f9c388cecc8e855155660a6471851",
+          "identical": true
+        }
+      ]
+    }
+  }
+}

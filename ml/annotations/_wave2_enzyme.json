@@ -1,0 +1,128 @@
+{
+  "experiment": "enzyme",
+  "videos": [
+    {
+      "bvid": "BV1tE41117UW",
+      "uploader": "生物实验教师易任远",
+      "duration_s": 238.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\enzyme\\raw\\BV1tE41117UW.mp4",
+      "segments": [
+        [20, 44, "drip_titrate"],
+        [45, 65, "heat"],
+        [65, 72, "handle_equipment"],
+        [72, 80, "drip_titrate"],
+        [80, 135, "observe_result"],
+        [135, 146, "drip_titrate"],
+        [158, 175, "drip_titrate"],
+        [175, 210, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1Hd4y1F7nx",
+      "uploader": "青青的叶绿素a",
+      "duration_s": 193.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\enzyme\\raw\\BV1Hd4y1F7nx.mp4",
+      "segments": [
+        [35, 45, "handle_equipment"],
+        [45, 90, "drip_titrate"],
+        [90, 110, "heat"],
+        [110, 125, "pour_transfer"],
+        [125, 130, "handle_equipment"],
+        [130, 140, "drip_titrate"],
+        [140, 160, "heat"],
+        [160, 193, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1v64y1J7Ac",
+      "uploader": "小梦讲生物",
+      "duration_s": 193.3,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\enzyme\\raw\\BV1v64y1J7Ac.mp4",
+      "segments": [
+        [35, 45, "handle_equipment"],
+        [45, 90, "drip_titrate"],
+        [90, 110, "heat"],
+        [110, 125, "pour_transfer"],
+        [125, 130, "handle_equipment"],
+        [130, 140, "drip_titrate"],
+        [140, 160, "heat"],
+        [160, 193, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1UM411w7kV",
+      "uploader": "记医鼠乐园",
+      "duration_s": 269.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\enzyme\\raw\\BV1UM411w7kV.mp4",
+      "segments": [
+        [92, 100, "handle_equipment"],
+        [100, 135, "drip_titrate"],
+        [135, 145, "handle_equipment"],
+        [145, 175, "drip_titrate"],
+        [175, 215, "heat"],
+        [215, 255, "drip_titrate"],
+        [255, 269, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV19QRKBVERF",
+      "uploader": "四倍体番茄老师",
+      "duration_s": 148.7,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\enzyme\\raw\\BV19QRKBVERF.mp4",
+      "segments": [
+        [10, 20, "handle_equipment"],
+        [20, 30, "drip_titrate"],
+        [30, 70, "pour_transfer"],
+        [75, 105, "pour_transfer"],
+        [105, 130, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1sv411j71S",
+      "uploader": "小怡同学--",
+      "duration_s": 143.8,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\enzyme\\raw\\BV1sv411j71S.mp4",
+      "segments": [
+        [5, 15, "drip_titrate"],
+        [15, 35, "observe_result"],
+        [40, 55, "handle_equipment"],
+        [55, 65, "pour_transfer"],
+        [65, 85, "handle_equipment"],
+        [85, 110, "observe_result"],
+        [115, 121, "drip_titrate"],
+        [121, 143, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1cZ421p7Zp",
+      "uploader": "机智的肖当家",
+      "duration_s": 153.1,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\enzyme\\raw\\BV1cZ421p7Zp.mp4",
+      "segments": [
+        [25, 30, "handle_equipment"],
+        [30, 50, "drip_titrate"],
+        [50, 85, "pour_transfer"],
+        [85, 95, "drip_titrate"],
+        [95, 115, "pour_transfer"],
+        [115, 140, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1D44y1x7n3",
+      "uploader": "zhaoqingping",
+      "duration_s": 337.7,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\enzyme\\raw\\BV1D44y1x7n3.mp4",
+      "segments": [
+        [2, 25, "heat"],
+        [27, 62, "handle_equipment"],
+        [62, 112, "handle_equipment"],
+        [112, 124, "observe_result"],
+        [125, 140, "handle_equipment"],
+        [140, 175, "observe_result"],
+        [175, 225, "handle_equipment"],
+        [235, 255, "heat"],
+        [260, 297, "handle_equipment"]
+      ]
+    }
+  ]
+}

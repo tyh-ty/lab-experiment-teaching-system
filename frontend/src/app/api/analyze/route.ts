@@ -2,11 +2,10 @@ import { NextRequest } from 'next/server';
 import { isAbsolute, relative, resolve } from 'node:path';
 import { experimentReport, type ExperimentEvaluation } from '../../../lib/experiment-evaluation';
 import { SUBJECT_CONFIGS } from '../../../lib/experiment-config';
+import { getBackendBaseUrl } from '../../../lib/server-session';
 
 export const runtime = 'nodejs';
 export const maxDuration = 1800;
-
-const BACKEND_URL = 'http://localhost:5001';
 
 interface LegacyStep {
   name: string; score?: number | null; status?: string; issue?: string;
@@ -18,7 +17,7 @@ interface BackendResult {
   keyframes?: LegacyKeyframe[]; steps?: LegacyStep[];
   dimensionScores?: { normativity: number; precision: number; fluency: number; angle_control: number; marking: number };
   violations?: { name: string; count: number }[];
-  overallScore?: number | null; cycleCount?: number; keyframeCount?: number; summary?: string;
+  overallScore?: number | null; requiresReview?: boolean; cycleCount?: number; keyframeCount?: number; summary?: string;
   emotionAnalysis?: unknown; safetyAnalysis?: unknown;
 }
 
@@ -35,23 +34,49 @@ export async function POST(request: NextRequest) {
   } catch {
     return Response.json({ error: '请求必须为 JSON 对象' }, { status: 400 });
   }
-  const { videoUrl, videoPath, typeId, customSteps, keySteps, analysisConfig } = body;
-  const selectedExperiment = typeof typeId === 'string' && typeId.length > 0;
-  const preset = Object.values(SUBJECT_CONFIGS).flatMap((subject) => subject.types).find((item) => item.id === typeId);
+  const { videoUrl, videoPath, typeId, customSteps, keySteps, analysisConfig, settings } = body;
+  let forwardedSettings: { confidenceThreshold: number } | undefined;
+  if (settings !== undefined && settings !== null) {
+    if (typeof settings !== 'object' || Array.isArray(settings)) {
+      return Response.json({ error: 'settings 必须为对象' }, { status: 400 });
+    }
+    const rawConf = (settings as Record<string, unknown>).confidenceThreshold;
+    if (rawConf !== undefined && rawConf !== null) {
+      if (typeof rawConf !== 'number' || !Number.isFinite(rawConf) || rawConf < 0.1 || rawConf > 0.9) {
+        return Response.json({ error: 'confidenceThreshold 必须介于 0.10 与 0.90 之间' }, { status: 400 });
+      }
+      forwardedSettings = { confidenceThreshold: rawConf };
+    }
+  }
+  const trimmedTypeId = typeof typeId === 'string' ? typeId.trim() : '';
+  const preset = Object.values(SUBJECT_CONFIGS).flatMap((subject) => subject.types).find((item) => item.id === trimmedTypeId);
+  const hasKeySteps = Array.isArray(keySteps) && keySteps.length >= 2;
+  const hasCustomSteps = Array.isArray(customSteps) && customSteps.length >= 2;
+  // 自定义实验（非预置且携带结构化 customSteps）走通用分析器以使 analysisConfig 真正生效。
+  const useCustomGeneric = hasCustomSteps && !preset;
+  const selectedExperiment = trimmedTypeId.length > 0 && !useCustomGeneric;
 
   // 以下模式仅用于兼容没有 typeId 的历史请求；页面请求按实验评分表处理。
   // 1. keySteps（预置实验步骤）→ 后端自动映射动作类型，通用分析器打分
   // 2. customSteps（自定义实验）→ 通用分析器
-  // 3. 都没有 → 内置状态机（spring/parallelogram）
-  let experiment = 'spring';
-  if (keySteps && Array.isArray(keySteps) && keySteps.length >= 2) {
+  // 3. 均缺失且无有效 typeId → 直接返回 400，不再静默回退到 spring 实验
+  let experiment: string | null = null;
+  if (hasKeySteps) {
     experiment = 'key-steps';
-  } else if (customSteps && Array.isArray(customSteps) && customSteps.length >= 2) {
+  } else if (hasCustomSteps) {
     experiment = 'custom';
-  } else if (typeId && typeof typeId === 'string') {
-    const t = typeId.toLowerCase();
+  } else if (selectedExperiment) {
+    const t = trimmedTypeId.toLowerCase();
     if (t.includes('parallelogram')) experiment = 'parallelogram';
     else if (t.includes('hooke') || t.includes('spring')) experiment = 'spring';
+    else experiment = trimmedTypeId;
+  }
+
+  if (!selectedExperiment && !experiment) {
+    return Response.json(
+      { error: '未指定有效的实验类型或自定义步骤（请提供 typeId、keySteps 或 customSteps）' },
+      { status: 400 },
+    );
   }
 
   // 路径解析
@@ -81,7 +106,8 @@ export async function POST(request: NextRequest) {
         // Step 1: 提交检测任务
         sendSSE(controller, 'status', { step: 'submitting', message: '正在提交分析任务...', progress: 5 });
 
-        const submitRes = await fetch(`${BACKEND_URL}/api/analyze/${selectedExperiment ? 'experiment' : 'semantic-keyframes'}`, {
+        const backendUrl = getBackendBaseUrl();
+        const submitRes = await fetch(`${backendUrl}/api/analyze/${selectedExperiment ? 'experiment' : 'semantic-keyframes'}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -91,7 +117,8 @@ export async function POST(request: NextRequest) {
             experiment,
             keySteps: selectedExperiment ? (preset?.keySteps || keySteps) : experiment === 'key-steps' ? keySteps : undefined,
             customSteps: selectedExperiment ? customSteps : experiment === 'custom' ? customSteps : undefined,
-            analysisConfig,
+            settings: forwardedSettings,
+            analysisConfig: selectedExperiment && preset ? undefined : analysisConfig,
           }),
         });
 
@@ -110,7 +137,7 @@ export async function POST(request: NextRequest) {
         for (let i = 0; i < (selectedExperiment ? 850 : 240); i++) {
           await new Promise(r => setTimeout(r, 2000));
 
-          const pollRes = await fetch(`${BACKEND_URL}/api/analyze/async/${taskId}`);
+          const pollRes = await fetch(`${backendUrl}/api/analyze/async/${taskId}`);
           if (!pollRes.ok) throw new Error(`任务查询失败（${pollRes.status}），任务编号 ${taskId}`);
           const pollData = await pollRes.json() as { status: string; result?: BackendResult; progress?: number; message?: string };
 
@@ -148,8 +175,13 @@ export async function POST(request: NextRequest) {
             const missingSteps = steps.filter((s) => (s.score ?? 0) === 0);
             const issueSteps = steps.filter((s) => s.issue);
 
+            const overallScore = typeof result.overallScore === 'number' && Number.isFinite(result.overallScore)
+              ? result.overallScore
+              : null;
+
             const report = {
-              overallScore: result.overallScore ?? 70,
+              overallScore,
+              requiresReview: Boolean(result.requiresReview) || overallScore === null,
               // 完整性 = 检测到的步骤比例（关键动作都识别到即满分）
               completenessScore: Math.round(
                 detectedSteps.length / Math.max(1, steps.length) * 100
@@ -180,7 +212,11 @@ export async function POST(request: NextRequest) {
                 `动作质量5维评分: 规范性${dims.normativity} | 精度${dims.precision} | 角度${dims.angle_control} | 描点${dims.marking} | 流畅度${dims.fluency}`,
                 '系统已完成自动检测，请人工复核关键帧标注和步骤评分',
               ] : ['系统已完成自动检测，请人工复核关键帧标注和步骤评分'],
-              summary: result.summary || `检测到 ${result.keyframeCount} 个语义关键帧。`,
+              summary: result.summary || (
+                overallScore === null
+                  ? `检测到 ${result.keyframeCount ?? keyframes.length} 个语义关键帧，综合评分待复核。`
+                  : `检测到 ${result.keyframeCount} 个语义关键帧。`
+              ),
             };
 
             sendSSE(controller, 'result', {

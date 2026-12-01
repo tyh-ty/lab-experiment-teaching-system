@@ -1,0 +1,230 @@
+{
+  "experiment": "precipitation",
+  "videos": [
+    {
+      "bvid": "BV14r54zgER8",
+      "uploader": "麦克阿柴311",
+      "duration_s": 327.8,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\precipitation\\raw\\BV14r54zgER8.mp4",
+      "segments": [
+        [30.0, 36.0, "pour_transfer"],
+        [45.0, 100.0, "pour_transfer"],
+        [125.0, 180.0, "filter"],
+        [185.0, 200.0, "observe_result"],
+        [200.0, 215.0, "pour_transfer"]
+      ]
+    },
+    {
+      "bvid": "BV1fU1tzGE1e",
+      "uploader": "逐梦未来的路很长",
+      "duration_s": 286.1,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\precipitation\\raw\\BV1fU1tzGE1e.mp4",
+      "segments": [
+        [10.0, 35.0, "pour_transfer"],
+        [35.0, 95.0, "filter"],
+        [95.0, 100.0, "pour_transfer"]
+      ]
+    },
+    {
+      "bvid": "BV1RwyBBrEMx",
+      "uploader": "化学脉动",
+      "duration_s": 266.2,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\precipitation\\raw\\BV1RwyBBrEMx.mp4",
+      "segments": [
+        [70.0, 86.0, "pour_transfer"],
+        [90.0, 100.0, "drip_titrate"],
+        [100.0, 105.0, "observe_result"],
+        [105.0, 110.0, "drip_titrate"],
+        [110.0, 120.0, "observe_result"],
+        [120.0, 170.0, "drip_titrate"],
+        [170.0, 185.0, "filter"],
+        [185.0, 195.0, "drip_titrate"],
+        [195.0, 205.0, "observe_result"],
+        [205.0, 210.0, "pour_transfer"]
+      ]
+    },
+    {
+      "bvid": "BV1Hb411K7Bx",
+      "uploader": "B爷只认钱",
+      "duration_s": 312.7,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\precipitation\\raw\\BV1Hb411K7Bx.mp4",
+      "segments": [
+        [5.0, 85.0, "pour_transfer"],
+        [85.0, 235.0, "filter"]
+      ]
+    },
+    {
+      "bvid": "BV14EnoeSEf5",
+      "uploader": "黑胶化学",
+      "duration_s": 165.9,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\precipitation\\raw\\BV14EnoeSEf5.mp4",
+      "segments": [
+        [0.0, 5.0, "drip_titrate"],
+        [5.0, 10.0, "observe_result"],
+        [10.0, 15.0, "drip_titrate"],
+        [15.0, 20.0, "observe_result"],
+        [20.0, 30.0, "drip_titrate"],
+        [30.0, 35.0, "observe_result"],
+        [35.0, 40.0, "drip_titrate"],
+        [40.0, 45.0, "observe_result"],
+        [45.0, 50.0, "drip_titrate"],
+        [50.0, 55.0, "observe_result"],
+        [55.0, 65.0, "pour_transfer"],
+        [65.0, 80.0, "drip_titrate"],
+        [80.0, 85.0, "observe_result"],
+        [85.0, 95.0, "pour_transfer"],
+        [95.0, 100.0, "drip_titrate"],
+        [100.0, 125.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1P44y1r7kG",
+      "uploader": "TSVI",
+      "duration_s": 174.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\precipitation\\raw\\BV1P44y1r7kG.mp4",
+      "segments": [
+        [5.0, 140.0, "filter"]
+      ]
+    },
+    {
+      "bvid": "BV1MSxW67ErF",
+      "uploader": "跟着亮亮学化学",
+      "duration_s": 290.9,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\precipitation\\raw\\BV1MSxW67ErF.mp4",
+      "segments": [
+        [35.0, 70.0, "pour_transfer"],
+        [70.0, 150.0, "filter"],
+        [150.0, 155.0, "observe_result"],
+        [160.0, 170.0, "pour_transfer"],
+        [245.0, 260.0, "pour_transfer"],
+        [260.0, 280.0, "drip_titrate"],
+        [280.0, 290.9, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1FPq1YbEGF",
+      "uploader": "喵噗喵普",
+      "duration_s": 267.3,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\precipitation\\raw\\BV1FPq1YbEGF.mp4",
+      "segments": [
+        [25.0, 35.0, "pour_transfer"],
+        [55.0, 65.0, "drip_titrate"],
+        [65.0, 80.0, "observe_result"],
+        [90.0, 120.0, "filter"],
+        [120.0, 125.0, "drip_titrate"],
+        [125.0, 135.0, "observe_result"],
+        [135.0, 140.0, "filter"],
+        [140.0, 145.0, "observe_result"],
+        [155.0, 210.0, "filter"],
+        [230.0, 245.0, "pour_transfer"],
+        [245.0, 255.0, "observe_result"],
+        [255.0, 265.0, "drip_titrate"]
+      ]
+    },
+    {
+      "bvid": "BV1xK4y187Dx",
+      "uploader": "自主发现教学团队",
+      "duration_s": 174.2,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\precipitation\\raw\\BV1xK4y187Dx.mp4",
+      "segments": [
+        [25.0, 35.0, "pour_transfer"],
+        [35.0, 40.0, "observe_result"],
+        [40.0, 45.0, "drip_titrate"],
+        [45.0, 60.0, "filter"],
+        [60.0, 65.0, "observe_result"],
+        [65.0, 75.0, "drip_titrate"],
+        [75.0, 80.0, "filter"],
+        [80.0, 85.0, "observe_result"],
+        [85.0, 90.0, "drip_titrate"],
+        [90.0, 100.0, "filter"],
+        [100.0, 115.0, "drip_titrate"],
+        [115.0, 125.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1eJ411Y73d",
+      "uploader": "starcu",
+      "duration_s": 122.5,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\precipitation\\raw\\BV1eJ411Y73d.mp4",
+      "segments": [
+        [5.0, 90.0, "filter"],
+        [90.0, 100.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1xK4y1t7Ev",
+      "uploader": "梅沙学堂",
+      "duration_s": 66.3,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\precipitation\\raw\\BV1xK4y1t7Ev.mp4",
+      "segments": [
+        [5.0, 60.0, "filter"],
+        [60.0, 66.3, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1sF41147gG",
+      "uploader": "十一首诗",
+      "duration_s": 221.7,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\precipitation\\raw\\BV1sF41147gG.mp4",
+      "segments": [
+        [20.0, 75.0, "drip_titrate"],
+        [80.0, 155.0, "filter"],
+        [155.0, 170.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV18W411R7UV",
+      "uploader": "AuPt",
+      "duration_s": 176.3,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\precipitation\\raw\\BV18W411R7UV.mp4",
+      "segments": [
+        [35.0, 85.0, "filter"],
+        [85.0, 90.0, "observe_result"],
+        [105.0, 170.0, "filter"],
+        [170.0, 176.3, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1Hz1hY2Evb",
+      "uploader": "zhen_HNU",
+      "duration_s": 350.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\precipitation\\raw\\BV1Hz1hY2Evb.mp4",
+      "segments": [
+        [105.0, 210.0, "filter"],
+        [210.0, 215.0, "observe_result"],
+        [215.0, 295.0, "filter"]
+      ]
+    },
+    {
+      "bvid": "BV1Yg4y187dp",
+      "uploader": "化学氢君",
+      "duration_s": 221.1,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\precipitation\\raw\\BV1Yg4y187dp.mp4",
+      "segments": [
+        [75.0, 135.0, "filter"],
+        [135.0, 150.0, "observe_result"],
+        [160.0, 185.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1kb411J7Nw",
+      "uploader": "化学小莫",
+      "duration_s": 168.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\precipitation\\raw\\BV1kb411J7Nw.mp4",
+      "segments": [
+        [15.0, 140.0, "drip_titrate"],
+        [140.0, 168.6, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1JfqJYRELC",
+      "uploader": "面馆啃面包",
+      "duration_s": 103.8,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\precipitation\\raw\\BV1JfqJYRELC.mp4",
+      "segments": [
+        [5.0, 95.0, "filter"],
+        [95.0, 103.8, "observe_result"]
+      ]
+    }
+  ]
+}

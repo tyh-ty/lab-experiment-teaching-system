@@ -5,6 +5,8 @@ import { SubjectId, SUBJECT_CONFIGS } from '@/lib/experiment-config';
 import { CustomExperiment, useCustomExperiments } from './custom-experiment-form';
 import { EmotionTimelineChart, StepItem, type EmotionAnalysisData } from './emotion-timeline-chart';
 import { ExperimentEvaluationView } from './experiment-evaluation-view';
+import { VideoDropZone } from './video-drop-zone';
+import { ignoreStrayFileDrag, videoFileError } from '@/lib/video-upload';
 import { uploadedVideoPlaybackUrl, type ExperimentEvaluation } from '@/lib/experiment-evaluation';
 import {
   DEFAULT_SYSTEM_SETTINGS,
@@ -42,7 +44,8 @@ interface ActionItem {
 }
 
 interface AnalysisReport {
-  overallScore: number;
+  overallScore: number | null;
+  requiresReview?: boolean;
   completenessScore: number;
   complianceScore: number;
   operationScore: number;
@@ -150,6 +153,15 @@ export function AnalysisPanel({ subject, initialTypeId, initialCustom }: {
     return () => restoreController.current?.abort();
   }, [subject]);
 
+  useEffect(() => {
+    window.addEventListener('dragover', ignoreStrayFileDrag);
+    window.addEventListener('drop', ignoreStrayFileDrag);
+    return () => {
+      window.removeEventListener('dragover', ignoreStrayFileDrag);
+      window.removeEventListener('drop', ignoreStrayFileDrag);
+    };
+  }, []);
+
   async function restoreRecentEvaluation() {
     if (!recentEvaluation) return;
     restoreController.current?.abort();
@@ -187,6 +199,11 @@ export function AnalysisPanel({ subject, initialTypeId, initialCustom }: {
 
   // File upload handler
   const handleFileUpload = useCallback(async (file: File) => {
+    const invalidFile = videoFileError(file.name);
+    if (invalidFile) {
+      setUploadError(invalidFile);
+      return;
+    }
     const maxSize = systemSettings.maxVideoSize * 1024 * 1024;
     if (file.size > maxSize) {
       setUploadError(`视频大小不能超过 ${systemSettings.maxVideoSize} MB`);
@@ -345,12 +362,14 @@ export function AnalysisPanel({ subject, initialTypeId, initialCustom }: {
           keySteps: selectedCustom ? undefined : selectedType?.keySteps,
           customSteps: selectedCustom?.steps || undefined,
           customExperimentName: selectedCustom?.name || undefined,
-          // 评分标准配置（时长范围 + 手部严格程度）
-          analysisConfig: {
-            durationMin: systemSettings.durationMin || undefined,
-            durationMax: systemSettings.durationMax || undefined,
-            handStrictness: systemSettings.handStrictness,
-          },
+          // 自定义实验评分规则（仅自定义实验生效，预置实验固定按内置评分规程评分）
+          analysisConfig: selectedCustom
+            ? {
+                durationMin: systemSettings.durationMin || undefined,
+                durationMax: systemSettings.durationMax || undefined,
+                handStrictness: systemSettings.handStrictness,
+              }
+            : undefined,
         }),
       });
 
@@ -596,29 +615,12 @@ export function AnalysisPanel({ subject, initialTypeId, initialCustom }: {
               )}
 
               {!videoUrl ? (
-                <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-6 py-12 text-center transition-colors hover:border-primary hover:bg-primary/5 cursor-pointer">
-                  {uploading ? (
-                    <>
-                      <Loader2 className="h-8 w-8 animate-spin text-primary" />
-                      <p className="mt-3 text-sm text-slate-500">正在上传视频...</p>
-                    </>
-                  ) : (
-                    <>
-                      <Upload className="h-8 w-8 text-slate-400" />
-                      <p className="mt-3 text-sm font-medium text-slate-700">点击或拖放上传视频</p>
-                      <p className="mt-1 text-xs text-slate-400">支持 MP4, WebM, AVI, MOV | 最大 {systemSettings.maxVideoSize}MB</p>
-                    </>
-                  )}
-                  <input
-                    type="file"
-                    accept="video/*"
-                    className="hidden"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (file) handleFileUpload(file);
-                    }}
-                  />
-                </label>
+                <VideoDropZone
+                  uploading={uploading}
+                  maxSizeMb={systemSettings.maxVideoSize}
+                  onFile={handleFileUpload}
+                  onError={setUploadError}
+                />
               ) : (
                 <div className="space-y-3">
                   <div className="flex items-center gap-2 text-sm text-green-600">
@@ -837,7 +839,7 @@ export function AnalysisPanel({ subject, initialTypeId, initialCustom }: {
           ) : evaluation && evaluationTaskId ? (
             <>
               <ExperimentEvaluationView key={evaluationTaskId} evaluation={evaluation} revision={reviewRevision}
-                taskId={evaluationTaskId} videoUrl={videoUrl} onReset={reset} safetyAnalysis={safetyAnalysis}
+                taskId={evaluationTaskId} videoUrl={videoUrl} onReset={reset} onReanalyze={() => void startAnalysis()} safetyAnalysis={safetyAnalysis}
                 onSaved={(updated, revision) => { setEvaluation(updated); setReviewRevision(revision); }} />
               {emotionAnalysis && <EmotionTimelineChart emotionAnalysis={emotionAnalysis as EmotionAnalysisData} steps={analysisSteps} />}
             </>
@@ -948,15 +950,26 @@ function AnalysisReportView({ report, subject, onReset, emotionAnalysis, safetyA
             <p className="mt-1 text-sm text-slate-500">{config.name} - 智能评价报告</p>
           </div>
           <div className="text-right">
-            <div className={`text-4xl font-bold font-mono tabular-nums ${
-              report.overallScore >= 90 ? 'text-green-600'
-              : report.overallScore >= 80 ? 'text-blue-600'
-              : report.overallScore >= 60 ? 'text-orange-500'
-              : 'text-red-500'
-            }`}>
-              {report.overallScore}
-            </div>
-            <p className="text-xs text-slate-400">综合评分 / 100</p>
+            {report.overallScore === null ? (
+              <>
+                <div className="text-2xl font-bold text-amber-600">待复核</div>
+                <p className="text-xs text-slate-400">未生成自动总分</p>
+              </>
+            ) : (
+              <>
+                <div className={`text-4xl font-bold font-mono tabular-nums ${
+                  report.overallScore >= 90 ? 'text-green-600'
+                  : report.overallScore >= 80 ? 'text-blue-600'
+                  : report.overallScore >= 60 ? 'text-orange-500'
+                  : 'text-red-500'
+                }`}>
+                  {report.overallScore}
+                </div>
+                <p className="text-xs text-slate-400">
+                  {report.requiresReview ? '综合评分 / 100 · 待复核' : '综合评分 / 100'}
+                </p>
+              </>
+            )}
           </div>
         </div>
         {report.summary && (

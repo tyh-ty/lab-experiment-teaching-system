@@ -1,0 +1,1555 @@
+{
+  "schema_version": 1,
+  "videos": [
+    {
+      "bvid": "BV1CMLvzZE5r",
+      "uploader": "琼琼老师-高中生物",
+      "experiment": "dna",
+      "split": "blind",
+      "duration_s": 144.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\dna\\raw\\BV1CMLvzZE5r.mp4",
+      "segments": [
+        [
+          0.0,
+          10.0,
+          "stir_mix"
+        ],
+        [
+          10.0,
+          15.0,
+          "pour_transfer"
+        ],
+        [
+          15.0,
+          40.0,
+          "stir_mix"
+        ],
+        [
+          40.0,
+          55.0,
+          "filter"
+        ],
+        [
+          55.0,
+          60.0,
+          "pour_transfer"
+        ],
+        [
+          70.0,
+          90.0,
+          "pour_transfer"
+        ],
+        [
+          90.0,
+          95.0,
+          "observe_result"
+        ],
+        [
+          95.0,
+          100.0,
+          "stir_mix"
+        ],
+        [
+          100.0,
+          110.0,
+          "observe_result"
+        ],
+        [
+          110.0,
+          120.0,
+          "stir_mix"
+        ],
+        [
+          120.0,
+          130.0,
+          "pour_transfer"
+        ],
+        [
+          130.0,
+          135.0,
+          "stir_mix"
+        ],
+        [
+          135.0,
+          140.0,
+          "heat"
+        ],
+        [
+          140.0,
+          144.4,
+          "observe_result"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1mD5WziEX2",
+      "uploader": "哗啦啦198",
+      "experiment": "dna",
+      "split": "blind",
+      "duration_s": 135.9,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\dna\\raw\\BV1mD5WziEX2.mp4",
+      "segments": [
+        [
+          0.0,
+          15.0,
+          "pour_transfer"
+        ],
+        [
+          15.0,
+          25.0,
+          "stir_mix"
+        ],
+        [
+          25.0,
+          40.0,
+          "filter"
+        ],
+        [
+          40.0,
+          50.0,
+          "pour_transfer"
+        ],
+        [
+          50.0,
+          55.0,
+          "observe_result"
+        ],
+        [
+          55.0,
+          70.0,
+          "pour_transfer"
+        ],
+        [
+          70.0,
+          90.0,
+          "stir_mix"
+        ],
+        [
+          90.0,
+          95.0,
+          "observe_result"
+        ],
+        [
+          95.0,
+          105.0,
+          "pour_transfer"
+        ],
+        [
+          105.0,
+          110.0,
+          "observe_result"
+        ],
+        [
+          110.0,
+          120.0,
+          "heat"
+        ],
+        [
+          120.0,
+          130.0,
+          "observe_result"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1py4y1Z7yV",
+      "uploader": "生物使容快乐",
+      "experiment": "dna",
+      "split": "train",
+      "duration_s": 101.9,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\dna\\raw\\BV1py4y1Z7yV.mp4",
+      "segments": [
+        [
+          5.0,
+          15.0,
+          "stir_mix"
+        ],
+        [
+          15.0,
+          20.0,
+          "pour_transfer"
+        ],
+        [
+          20.0,
+          35.0,
+          "stir_mix"
+        ],
+        [
+          35.0,
+          45.0,
+          "filter"
+        ],
+        [
+          60.0,
+          65.0,
+          "pour_transfer"
+        ],
+        [
+          65.0,
+          70.0,
+          "stir_mix"
+        ],
+        [
+          70.0,
+          75.0,
+          "observe_result"
+        ],
+        [
+          75.0,
+          85.0,
+          "pour_transfer"
+        ],
+        [
+          85.0,
+          95.0,
+          "heat"
+        ],
+        [
+          95.0,
+          101.9,
+          "observe_result"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV17t4y1e726",
+      "uploader": "半勺奶酪啊",
+      "experiment": "dna",
+      "split": "train",
+      "duration_s": 142.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\dna\\raw\\BV17t4y1e726.mp4",
+      "segments": [
+        [
+          0.0,
+          30.0,
+          "stir_mix"
+        ],
+        [
+          30.0,
+          65.0,
+          "pour_transfer"
+        ],
+        [
+          65.0,
+          75.0,
+          "stir_mix"
+        ],
+        [
+          75.0,
+          90.0,
+          "pour_transfer"
+        ],
+        [
+          90.0,
+          130.0,
+          "filter"
+        ],
+        [
+          130.0,
+          139.0,
+          "pour_transfer"
+        ],
+        [
+          139.0,
+          142.6,
+          "stir_mix"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1wq4y1M7TW",
+      "uploader": "柚子木字幕组",
+      "experiment": "dna",
+      "split": "train",
+      "duration_s": 153.7,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\dna\\raw\\BV1wq4y1M7TW.mp4",
+      "segments": [
+        [
+          10.0,
+          20.0,
+          "pour_transfer"
+        ],
+        [
+          20.0,
+          30.0,
+          "stir_mix"
+        ],
+        [
+          35.0,
+          55.0,
+          "stir_mix"
+        ],
+        [
+          55.0,
+          60.0,
+          "pour_transfer"
+        ],
+        [
+          60.0,
+          85.0,
+          "stir_mix"
+        ],
+        [
+          85.0,
+          100.0,
+          "filter"
+        ],
+        [
+          100.0,
+          120.0,
+          "pour_transfer"
+        ],
+        [
+          120.0,
+          150.0,
+          "observe_result"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1VE411f7Hq",
+      "uploader": "USTC_DigitalArt",
+      "experiment": "dna",
+      "split": "train",
+      "duration_s": 126.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\dna\\raw\\BV1VE411f7Hq.mp4",
+      "segments": [
+        [
+          15.0,
+          25.0,
+          "pour_transfer"
+        ],
+        [
+          25.0,
+          35.0,
+          "stir_mix"
+        ],
+        [
+          35.0,
+          50.0,
+          "pour_transfer"
+        ],
+        [
+          50.0,
+          60.0,
+          "stir_mix"
+        ],
+        [
+          60.0,
+          90.0,
+          "filter"
+        ],
+        [
+          90.0,
+          100.0,
+          "pour_transfer"
+        ],
+        [
+          105.0,
+          120.0,
+          "observe_result"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1Z34y1D7Ff",
+      "uploader": "A大神",
+      "experiment": "thermodynamics",
+      "split": "blind",
+      "duration_s": 186.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\thermodynamics\\raw\\BV1Z34y1D7Ff.mp4",
+      "segments": [
+        [
+          5.0,
+          20.0,
+          "weigh"
+        ],
+        [
+          20.0,
+          75.0,
+          "heat"
+        ],
+        [
+          75.0,
+          90.0,
+          "read_instrument"
+        ],
+        [
+          90.0,
+          105.0,
+          "heat"
+        ],
+        [
+          105.0,
+          125.0,
+          "read_instrument"
+        ],
+        [
+          160.0,
+          175.0,
+          "heat"
+        ],
+        [
+          175.0,
+          186.0,
+          "read_instrument"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1ms411R7RM",
+      "uploader": "鸟花",
+      "experiment": "thermodynamics",
+      "split": "blind",
+      "duration_s": 267.2,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\thermodynamics\\raw\\BV1ms411R7RM.mp4",
+      "segments": [
+        [
+          15.0,
+          30.0,
+          "heat"
+        ],
+        [
+          30.0,
+          55.0,
+          "read_instrument"
+        ],
+        [
+          55.0,
+          65.0,
+          "heat"
+        ],
+        [
+          65.0,
+          80.0,
+          "read_instrument"
+        ],
+        [
+          80.0,
+          85.0,
+          "heat"
+        ],
+        [
+          85.0,
+          95.0,
+          "read_instrument"
+        ],
+        [
+          95.0,
+          100.0,
+          "heat"
+        ],
+        [
+          145.0,
+          155.0,
+          "heat"
+        ],
+        [
+          155.0,
+          200.0,
+          "read_instrument"
+        ],
+        [
+          200.0,
+          205.0,
+          "heat"
+        ],
+        [
+          205.0,
+          230.0,
+          "read_instrument"
+        ],
+        [
+          230.0,
+          235.0,
+          "heat"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1g41XByEuE",
+      "uploader": "脩唎",
+      "experiment": "thermodynamics",
+      "split": "train",
+      "duration_s": 260.7,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\thermodynamics\\raw\\BV1g41XByEuE.mp4",
+      "segments": [
+        [
+          45.0,
+          70.0,
+          "weigh"
+        ],
+        [
+          70.0,
+          85.0,
+          "pour_transfer"
+        ],
+        [
+          85.0,
+          95.0,
+          "weigh"
+        ],
+        [
+          95.0,
+          150.0,
+          "heat"
+        ],
+        [
+          150.0,
+          165.0,
+          "read_instrument"
+        ],
+        [
+          165.0,
+          170.0,
+          "heat"
+        ],
+        [
+          170.0,
+          190.0,
+          "read_instrument"
+        ],
+        [
+          225.0,
+          235.0,
+          "heat"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1bwS9BsEk2",
+      "uploader": "bili-blwljs",
+      "experiment": "thermodynamics",
+      "split": "train",
+      "duration_s": 64.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\thermodynamics\\raw\\BV1bwS9BsEk2.mp4",
+      "segments": [
+        [
+          5.0,
+          10.0,
+          "weigh"
+        ],
+        [
+          10.0,
+          20.0,
+          "pour_transfer"
+        ],
+        [
+          20.0,
+          35.0,
+          "heat"
+        ],
+        [
+          35.0,
+          64.4,
+          "read_instrument"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1omNB6nEFj",
+      "uploader": "学而优课堂",
+      "experiment": "precipitation",
+      "split": "blind",
+      "duration_s": 127.9,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\precipitation\\raw\\BV1omNB6nEFj.mp4",
+      "segments": [
+        [
+          0,
+          75,
+          "filter"
+        ],
+        [
+          90,
+          116,
+          "filter"
+        ],
+        [
+          116,
+          127.9,
+          "observe_result"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1f64y1a7vM",
+      "uploader": "冬瓜化学",
+      "experiment": "precipitation",
+      "split": "blind",
+      "duration_s": 231.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\precipitation\\raw\\BV1f64y1a7vM.mp4",
+      "segments": [
+        [
+          75,
+          86,
+          "drip_titrate"
+        ],
+        [
+          86,
+          95,
+          "observe_result"
+        ],
+        [
+          95,
+          110,
+          "drip_titrate"
+        ],
+        [
+          115,
+          125,
+          "observe_result"
+        ],
+        [
+          135,
+          146,
+          "drip_titrate"
+        ],
+        [
+          146,
+          156,
+          "observe_result"
+        ],
+        [
+          156,
+          166,
+          "drip_titrate"
+        ],
+        [
+          166,
+          180,
+          "observe_result"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1No4y1F7Pn",
+      "uploader": "人生海海山山已川",
+      "experiment": "precipitation",
+      "split": "train",
+      "duration_s": 259.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\precipitation\\raw\\BV1No4y1F7Pn.mp4",
+      "segments": [
+        [
+          30,
+          50,
+          "pour_transfer"
+        ],
+        [
+          50,
+          65,
+          "drip_titrate"
+        ],
+        [
+          65,
+          76,
+          "pour_transfer"
+        ],
+        [
+          77,
+          100,
+          "stir_mix"
+        ],
+        [
+          102,
+          185,
+          "filter"
+        ],
+        [
+          187,
+          250,
+          "filter"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1tf4y1g71B",
+      "uploader": "大工无机",
+      "experiment": "precipitation",
+      "split": "train",
+      "duration_s": 254.8,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\precipitation\\raw\\BV1tf4y1g71B.mp4",
+      "segments": [
+        [
+          5,
+          60,
+          "filter"
+        ],
+        [
+          75,
+          110,
+          "filter"
+        ],
+        [
+          110,
+          118,
+          "pour_transfer"
+        ],
+        [
+          118,
+          182,
+          "filter"
+        ],
+        [
+          225,
+          240,
+          "observe_result"
+        ],
+        [
+          240,
+          250,
+          "pour_transfer"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1yy4y1b73d",
+      "uploader": "乐乐课堂-天天练APP",
+      "experiment": "precipitation",
+      "split": "train",
+      "duration_s": 193.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\precipitation\\raw\\BV1yy4y1b73d.mp4",
+      "segments": [
+        [
+          35,
+          45,
+          "pour_transfer"
+        ],
+        [
+          45,
+          55,
+          "stir_mix"
+        ],
+        [
+          55,
+          100,
+          "filter"
+        ],
+        [
+          115,
+          142,
+          "stir_mix"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1tS4y1Y7wo",
+      "uploader": "从不0721",
+      "experiment": "precipitation",
+      "split": "train",
+      "duration_s": 261.2,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\precipitation\\raw\\BV1tS4y1Y7wo.mp4",
+      "segments": [
+        [
+          15,
+          105,
+          "filter"
+        ],
+        [
+          105,
+          155,
+          "filter"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1hxar6EE74",
+      "uploader": "学术报告和讲座",
+      "experiment": "titration",
+      "split": "blind",
+      "duration_s": 177.9,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\titration\\raw\\BV1hxar6EE74.mp4",
+      "segments": [
+        [
+          10,
+          20,
+          "handle_equipment"
+        ],
+        [
+          20,
+          130,
+          "drip_titrate"
+        ],
+        [
+          140,
+          167,
+          "read_instrument"
+        ],
+        [
+          167,
+          170,
+          "handle_equipment"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1XLy6z8EVn",
+      "uploader": "一位Johnny",
+      "experiment": "titration",
+      "split": "blind",
+      "duration_s": 90.8,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\titration\\raw\\BV1XLy6z8EVn.mp4",
+      "segments": [
+        [
+          0,
+          15,
+          "handle_equipment"
+        ],
+        [
+          15,
+          90.8,
+          "drip_titrate"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1iGTX68E17",
+      "uploader": "梦求真wdl",
+      "experiment": "titration",
+      "split": "train",
+      "duration_s": 274.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\titration\\raw\\BV1iGTX68E17.mp4",
+      "segments": [
+        [
+          0,
+          35,
+          "pour_transfer"
+        ],
+        [
+          35,
+          45,
+          "pour_transfer"
+        ],
+        [
+          45,
+          60,
+          "handle_equipment"
+        ],
+        [
+          60,
+          110,
+          "pour_transfer"
+        ],
+        [
+          110,
+          118,
+          "read_instrument"
+        ],
+        [
+          118,
+          155,
+          "pour_transfer"
+        ],
+        [
+          155,
+          170,
+          "read_instrument"
+        ],
+        [
+          170,
+          205,
+          "handle_equipment"
+        ],
+        [
+          205,
+          270,
+          "drip_titrate"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV14hxe6gEBE",
+      "uploader": "hsrxb",
+      "experiment": "titration",
+      "split": "train",
+      "duration_s": 156.2,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\titration\\raw\\BV14hxe6gEBE.mp4",
+      "segments": [
+        [
+          0,
+          42,
+          "pour_transfer"
+        ],
+        [
+          42,
+          50,
+          "handle_equipment"
+        ],
+        [
+          50,
+          65,
+          "pour_transfer"
+        ],
+        [
+          65,
+          80,
+          "handle_equipment"
+        ],
+        [
+          80,
+          95,
+          "pour_transfer"
+        ],
+        [
+          95,
+          105,
+          "read_instrument"
+        ],
+        [
+          105,
+          110,
+          "handle_equipment"
+        ],
+        [
+          110,
+          120,
+          "pour_transfer"
+        ],
+        [
+          120,
+          156.2,
+          "drip_titrate"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1Z5411S79H",
+      "uploader": "疯狂的姜江浸月",
+      "experiment": "titration",
+      "split": "train",
+      "duration_s": 81.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\titration\\raw\\BV1Z5411S79H.mp4",
+      "segments": [
+        [
+          0,
+          15,
+          "pour_transfer"
+        ],
+        [
+          15,
+          20,
+          "handle_equipment"
+        ],
+        [
+          20,
+          42,
+          "drip_titrate"
+        ],
+        [
+          42,
+          50,
+          "pour_transfer"
+        ],
+        [
+          50,
+          60,
+          "drip_titrate"
+        ],
+        [
+          60,
+          70,
+          "read_instrument"
+        ],
+        [
+          70,
+          75,
+          "write_record"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1uy4y1U7V8",
+      "uploader": "疯扬清",
+      "experiment": "titration",
+      "split": "train",
+      "duration_s": 169.5,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\titration\\raw\\BV1uy4y1U7V8.mp4",
+      "segments": [
+        [
+          5,
+          15,
+          "pour_transfer"
+        ],
+        [
+          15,
+          55,
+          "handle_equipment"
+        ],
+        [
+          55,
+          155,
+          "pour_transfer"
+        ],
+        [
+          155,
+          165,
+          "handle_equipment"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1u4411c7c2",
+      "uploader": "黄金町之鱼",
+      "experiment": "titration",
+      "split": "train",
+      "duration_s": 145.5,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\titration\\raw\\BV1u4411c7c2.mp4",
+      "segments": [
+        [
+          0,
+          145.5,
+          "drip_titrate"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1tE41117UW",
+      "uploader": "生物实验教师易任远",
+      "experiment": "enzyme",
+      "split": "blind",
+      "duration_s": 238.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\enzyme\\raw\\BV1tE41117UW.mp4",
+      "segments": [
+        [
+          20,
+          44,
+          "drip_titrate"
+        ],
+        [
+          45,
+          65,
+          "heat"
+        ],
+        [
+          65,
+          72,
+          "handle_equipment"
+        ],
+        [
+          72,
+          80,
+          "drip_titrate"
+        ],
+        [
+          80,
+          135,
+          "observe_result"
+        ],
+        [
+          135,
+          146,
+          "drip_titrate"
+        ],
+        [
+          158,
+          175,
+          "drip_titrate"
+        ],
+        [
+          175,
+          210,
+          "observe_result"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1Hd4y1F7nx",
+      "uploader": "青青的叶绿素a",
+      "experiment": "enzyme",
+      "split": "blind",
+      "duration_s": 193.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\enzyme\\raw\\BV1Hd4y1F7nx.mp4",
+      "segments": [
+        [
+          35,
+          45,
+          "handle_equipment"
+        ],
+        [
+          45,
+          90,
+          "drip_titrate"
+        ],
+        [
+          90,
+          110,
+          "heat"
+        ],
+        [
+          110,
+          125,
+          "pour_transfer"
+        ],
+        [
+          125,
+          130,
+          "handle_equipment"
+        ],
+        [
+          130,
+          140,
+          "drip_titrate"
+        ],
+        [
+          140,
+          160,
+          "heat"
+        ],
+        [
+          160,
+          193,
+          "observe_result"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1UM411w7kV",
+      "uploader": "记医鼠乐园",
+      "experiment": "enzyme",
+      "split": "train",
+      "duration_s": 269.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\enzyme\\raw\\BV1UM411w7kV.mp4",
+      "segments": [
+        [
+          92,
+          100,
+          "handle_equipment"
+        ],
+        [
+          100,
+          135,
+          "drip_titrate"
+        ],
+        [
+          135,
+          145,
+          "handle_equipment"
+        ],
+        [
+          145,
+          175,
+          "drip_titrate"
+        ],
+        [
+          175,
+          215,
+          "heat"
+        ],
+        [
+          215,
+          255,
+          "drip_titrate"
+        ],
+        [
+          255,
+          269,
+          "observe_result"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV19QRKBVERF",
+      "uploader": "四倍体番茄老师",
+      "experiment": "enzyme",
+      "split": "train",
+      "duration_s": 148.7,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\enzyme\\raw\\BV19QRKBVERF.mp4",
+      "segments": [
+        [
+          10,
+          20,
+          "handle_equipment"
+        ],
+        [
+          20,
+          30,
+          "drip_titrate"
+        ],
+        [
+          30,
+          70,
+          "pour_transfer"
+        ],
+        [
+          75,
+          105,
+          "pour_transfer"
+        ],
+        [
+          105,
+          130,
+          "observe_result"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1sv411j71S",
+      "uploader": "小怡同学--",
+      "experiment": "enzyme",
+      "split": "train",
+      "duration_s": 143.8,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\enzyme\\raw\\BV1sv411j71S.mp4",
+      "segments": [
+        [
+          5,
+          15,
+          "drip_titrate"
+        ],
+        [
+          15,
+          35,
+          "observe_result"
+        ],
+        [
+          40,
+          55,
+          "handle_equipment"
+        ],
+        [
+          55,
+          65,
+          "pour_transfer"
+        ],
+        [
+          65,
+          85,
+          "handle_equipment"
+        ],
+        [
+          85,
+          110,
+          "observe_result"
+        ],
+        [
+          115,
+          121,
+          "drip_titrate"
+        ],
+        [
+          121,
+          143,
+          "observe_result"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1cZ421p7Zp",
+      "uploader": "机智的肖当家",
+      "experiment": "enzyme",
+      "split": "train",
+      "duration_s": 153.1,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\enzyme\\raw\\BV1cZ421p7Zp.mp4",
+      "segments": [
+        [
+          25,
+          30,
+          "handle_equipment"
+        ],
+        [
+          30,
+          50,
+          "drip_titrate"
+        ],
+        [
+          50,
+          85,
+          "pour_transfer"
+        ],
+        [
+          85,
+          95,
+          "drip_titrate"
+        ],
+        [
+          95,
+          115,
+          "pour_transfer"
+        ],
+        [
+          115,
+          140,
+          "observe_result"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1D44y1x7n3",
+      "uploader": "zhaoqingping",
+      "experiment": "enzyme",
+      "split": "train",
+      "duration_s": 337.7,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\enzyme\\raw\\BV1D44y1x7n3.mp4",
+      "segments": [
+        [
+          2,
+          25,
+          "heat"
+        ],
+        [
+          27,
+          62,
+          "handle_equipment"
+        ],
+        [
+          62,
+          112,
+          "handle_equipment"
+        ],
+        [
+          112,
+          124,
+          "observe_result"
+        ],
+        [
+          125,
+          140,
+          "handle_equipment"
+        ],
+        [
+          140,
+          175,
+          "observe_result"
+        ],
+        [
+          175,
+          225,
+          "handle_equipment"
+        ],
+        [
+          235,
+          255,
+          "heat"
+        ],
+        [
+          260,
+          297,
+          "handle_equipment"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1kfrNYAEtP",
+      "uploader": "乙醇-CH3CH2OH",
+      "experiment": "redox",
+      "split": "blind",
+      "duration_s": 99.2,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\redox\\raw\\BV1kfrNYAEtP.mp4",
+      "segments": [
+        [
+          5,
+          14,
+          "pour_transfer"
+        ],
+        [
+          15,
+          30,
+          "pour_transfer"
+        ],
+        [
+          35,
+          55,
+          "pour_transfer"
+        ],
+        [
+          75,
+          99,
+          "observe_result"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1va4y1D7Rg",
+      "uploader": "鳗鱼凝视",
+      "experiment": "redox",
+      "split": "blind",
+      "duration_s": 197.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\redox\\raw\\BV1va4y1D7Rg.mp4",
+      "segments": [
+        [
+          2,
+          25,
+          "drip_titrate"
+        ],
+        [
+          25,
+          30,
+          "observe_result"
+        ],
+        [
+          30,
+          58,
+          "drip_titrate"
+        ],
+        [
+          58,
+          70,
+          "observe_result"
+        ],
+        [
+          70,
+          90,
+          "drip_titrate"
+        ],
+        [
+          90,
+          95,
+          "observe_result"
+        ],
+        [
+          95,
+          110,
+          "drip_titrate"
+        ],
+        [
+          110,
+          140,
+          "observe_result"
+        ],
+        [
+          140,
+          150,
+          "heat"
+        ],
+        [
+          150,
+          165,
+          "drip_titrate"
+        ],
+        [
+          165,
+          190,
+          "observe_result"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1eD4y1t7eV",
+      "uploader": "老纪做实验",
+      "experiment": "redox",
+      "split": "train",
+      "duration_s": 76.1,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\redox\\raw\\BV1eD4y1t7eV.mp4",
+      "segments": [
+        [
+          10,
+          25,
+          "pour_transfer"
+        ],
+        [
+          25,
+          35,
+          "pour_transfer"
+        ],
+        [
+          35,
+          49,
+          "pour_transfer"
+        ],
+        [
+          50,
+          75,
+          "observe_result"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1bp4y1g73y",
+      "uploader": "小何电子化学爱好者",
+      "experiment": "redox",
+      "split": "train",
+      "duration_s": 141.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\redox\\raw\\BV1bp4y1g73y.mp4",
+      "segments": [
+        [
+          35,
+          50,
+          "heat"
+        ],
+        [
+          55,
+          65,
+          "heat"
+        ],
+        [
+          70,
+          85,
+          "pour_transfer"
+        ],
+        [
+          85,
+          92,
+          "heat"
+        ],
+        [
+          92,
+          138,
+          "observe_result"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1PW411E7ER",
+      "uploader": "JerryKing_",
+      "experiment": "redox",
+      "split": "train",
+      "duration_s": 126.8,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\redox\\raw\\BV1PW411E7ER.mp4",
+      "segments": [
+        [
+          55,
+          65,
+          "pour_transfer"
+        ],
+        [
+          65,
+          85,
+          "pour_transfer"
+        ],
+        [
+          90,
+          95,
+          "pour_transfer"
+        ],
+        [
+          95,
+          125,
+          "observe_result"
+        ]
+      ]
+    },
+    {
+      "bvid": "BV1Qu7y6dEYS",
+      "uploader": "LOM-Leosmiku_互粉",
+      "experiment": "redox",
+      "split": "train",
+      "duration_s": 136.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\redox\\raw\\BV1Qu7y6dEYS.mp4",
+      "segments": [
+        [
+          35,
+          40,
+          "pour_transfer"
+        ],
+        [
+          40,
+          45,
+          "drip_titrate"
+        ],
+        [
+          45,
+          65,
+          "observe_result"
+        ],
+        [
+          65,
+          115,
+          "heat"
+        ],
+        [
+          115,
+          135,
+          "observe_result"
+        ]
+      ]
+    }
+  ]
+}

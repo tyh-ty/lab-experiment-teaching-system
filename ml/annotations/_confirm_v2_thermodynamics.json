@@ -1,0 +1,48 @@
+{
+  "experiment": "thermodynamics",
+  "videos": [
+    {
+      "bvid": "BV1sTJU6hECX",
+      "uploader": "陈老师爱讲课",
+      "duration_s": 184.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\confirm-v2-fresh-20261128\\thermodynamics\\raw\\BV1sTJU6hECX.mp4",
+      "segments": [
+        [7, 17, "weigh"],
+        [17, 22, "pour_transfer"],
+        [57, 92, "heat"],
+        [92, 127, "read_instrument"],
+        [162, 184.4, "heat"]
+      ]
+    },
+    {
+      "bvid": "BV1viUSBQEEt",
+      "uploader": "AI译片君",
+      "duration_s": 55.2,
+      "local_path": "D:\\project_20260718_102644\\datasets\\confirm-v2-fresh-20261128\\thermodynamics\\raw\\BV1viUSBQEEt.mp4",
+      "segments": [
+        [27, 47, "weigh"],
+        [47, 52, "pour_transfer"],
+        [52, 55.2, "weigh"]
+      ]
+    },
+    {
+      "bvid": "BV1bE41117Kt",
+      "uploader": "好北京长城",
+      "duration_s": 284.8,
+      "local_path": "D:\\project_20260718_102644\\datasets\\confirm-v2-fresh-20261128\\thermodynamics\\raw\\BV1bE41117Kt.mp4",
+      "segments": [
+        [27, 57, "weigh"],
+        [57, 67, "pour_transfer"],
+        [67, 82, "weigh"],
+        [122, 127, "read_instrument"],
+        [127, 142, "heat"],
+        [142, 192, "read_instrument"],
+        [192, 232, "heat"],
+        [232, 257, "read_instrument"],
+        [257, 272, "heat"],
+        [272, 282, "read_instrument"],
+        [282, 284.8, "heat"]
+      ]
+    }
+  ]
+}

@@ -1,57 +1,19 @@
-# 实验教学系统模型包
+# 后端情绪与安全模型
 
-本压缩包包含当前部署的两类本地模型：
+当前运行入口为 backend/emotion_safety.py，由 backend_api.py 调用，在本机 Python 服务内推理。视频先上传到本机 Next.js 服务；本目录不是浏览器端模型安装说明。
 
-- `emotion/`：可见表情检测
-- `danger/`：实验安全检测，包含危险动作、姿态风险和危险物品三个组件
+## 实际加载位置
 
-## 情绪模型
+路径相对于 backend/emotion_danger/：
 
-- `vit_emotion_seven_int8.onnx`：与 C 盘七类系统相同的 ViT-S/16 INT8 模型，当前后端默认使用
-- `vit_emotion_seven.json`：七类标签、输入输出形状和评测元数据
-- `emotion-model.json`：旧版五类备用分类器，保留作历史兼容，不参与当前默认推理
-- `metrics-summary.json`：旧版模型评测文件；七类模型的指标见 `vit_emotion_seven.json`
+- emotion/face_detection_yunet_2023mar.onnx：人脸检测。
+- emotion/vit_emotion_seven_int8.onnx：七类表情候选概率。
+- danger/objects/detector.onnx：手套和饮料等物品检测。
+- danger/posture/posture-model.json：姿态风险 MLP。
+- danger/behavior/behavior-model.json：时序危险行为 MLP。
 
-七类输出顺序固定为：`anger`、`disgust`、`fear`、`happiness`、`neutral`、`sadness`、`surprise`。
-输入使用 YuNet 扩展方形人脸裁剪，转灰度后重复为三通道，再进行 ImageNet 归一化。结果表示可见面部表情模式，不代表真实心理状态或医学诊断。
+面部动作细化另需 backend/models/face_landmarker.task。运行依赖包括 OpenCV、MediaPipe、NumPy、ONNX Runtime，见根目录 requirements.txt。
 
-## 危险检测模型
+情绪结果使用 anger/disgust/fear/happiness/neutral/sadness/surprise，并可输出 uncertain。实际结果会结合面部动作及短时历史细化，不应使用旧五类说明或旧模型验证数字描述当前整体效果。可见表情候选不代表心理状态诊断。
 
-### 危险动作
-
-`danger/behavior/` 使用 MediaPipe Pose 人体关键点生成时序特征，识别：
-
-- 疑似打架或冲突
-- 疑似推搡
-- 疑似摔倒
-- 疑似快速奔跑
-
-当前危险行为告警阈值为 `0.75`。验证数据为合成运动特征，不能作为真实实验室准确率。
-
-### 姿态风险
-
-`danger/posture/` 识别持续低头、身体前倾、躯干偏斜等姿态风险。
-
-### 危险物品
-
-`danger/objects/` 使用 YOLO11n ONNX，重点检测：
-
-- 防护实验室手套
-- 个人水杯、饮料瓶
-
-当前配置中的检测阈值为手套 `0.70`、水杯或饮料瓶 `0.80`。
-
-## 在当前项目中使用
-
-将对应目录复制到项目的 `public/models/` 下，并保持以下目录名：
-
-```text
-public/models/lab-emotion/
-public/models/lab-behavior/
-public/models/lab-posture/
-public/models/lab-safety-yolo/
-```
-
-本模型包只包含模型和评测文件，不包含 MediaPipe Pose、Face、Hand 模型及 ONNX Runtime。接收方如果要运行完整系统，还需要对应的前端推理代码和这些运行时依赖。
-
-所有模型均设计为浏览器本地推理，视频不需要上传服务器。
+物品、姿态和危险行为阈值以 emotion_safety.py 及加载的模型 JSON 为准。旧模型包的合成数据指标不能当作真实实验室准确率。完整评分流程及启动步骤见根目录 使用说明.md。

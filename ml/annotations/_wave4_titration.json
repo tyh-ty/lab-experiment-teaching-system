@@ -1,0 +1,262 @@
+{
+  "experiment": "titration",
+  "videos": [
+    {
+      "bvid": "BV1RysGzMEs3",
+      "uploader": "诚荷化工",
+      "duration_s": 77.2,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\titration\\raw\\BV1RysGzMEs3.mp4",
+      "segments": [
+        [5.0, 65.0, "drip_titrate"]
+      ]
+    },
+    {
+      "bvid": "BV1ju4y187tF",
+      "uploader": "萌混过关の蓝孩纸",
+      "duration_s": 172.9,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\titration\\raw\\BV1ju4y187tF.mp4",
+      "segments": [
+        [25.0, 30.0, "read_instrument"],
+        [30.0, 45.0, "handle_equipment"],
+        [45.0, 55.0, "read_instrument"],
+        [55.0, 65.0, "handle_equipment"],
+        [65.0, 75.0, "read_instrument"],
+        [75.0, 85.0, "handle_equipment"],
+        [85.0, 100.0, "pour_transfer"],
+        [100.0, 130.0, "drip_titrate"],
+        [135.0, 145.0, "drip_titrate"],
+        [145.0, 150.0, "pour_transfer"],
+        [150.0, 170.0, "drip_titrate"],
+        [170.0, 172.9, "read_instrument"]
+      ]
+    },
+    {
+      "bvid": "BV1vF411W7en",
+      "uploader": "矢音er",
+      "duration_s": 155.7,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\titration\\raw\\BV1vF411W7en.mp4",
+      "segments": [
+        [0.0, 15.0, "drip_titrate"],
+        [95.0, 155.7, "drip_titrate"]
+      ]
+    },
+    {
+      "bvid": "BV1hu4y1C7Td",
+      "uploader": "BS-Ammonia",
+      "duration_s": 214.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\titration\\raw\\BV1hu4y1C7Td.mp4",
+      "segments": [
+        [30.0, 50.0, "pour_transfer"],
+        [50.0, 70.0, "handle_equipment"],
+        [70.0, 95.0, "pour_transfer"],
+        [95.0, 100.0, "handle_equipment"],
+        [100.0, 105.0, "read_instrument"],
+        [105.0, 115.0, "pour_transfer"],
+        [120.0, 135.0, "pour_transfer"],
+        [135.0, 140.0, "handle_equipment"],
+        [140.0, 190.0, "drip_titrate"],
+        [190.0, 195.0, "read_instrument"],
+        [195.0, 200.0, "write_record"]
+      ]
+    },
+    {
+      "bvid": "BV1C8s56LEs9",
+      "uploader": "Ruiting_Chen",
+      "duration_s": 99.7,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\titration\\raw\\BV1C8s56LEs9.mp4",
+      "segments": [
+        [0.0, 10.0, "pour_transfer"],
+        [10.0, 35.0, "drip_titrate"],
+        [45.0, 50.0, "pour_transfer"],
+        [50.0, 90.0, "drip_titrate"]
+      ]
+    },
+    {
+      "bvid": "BV1JF411B7nu",
+      "uploader": "芦藜杜英天空组团",
+      "duration_s": 230.8,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\titration\\raw\\BV1JF411B7nu.mp4",
+      "segments": [
+        [30.0, 65.0, "read_instrument"],
+        [70.0, 125.0, "pour_transfer"],
+        [125.0, 205.0, "drip_titrate"],
+        [210.0, 230.8, "read_instrument"]
+      ]
+    },
+    {
+      "bvid": "BV1iK411Q73Q",
+      "uploader": "我只是个文弱书生啊",
+      "duration_s": 86.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\titration\\raw\\BV1iK411Q73Q.mp4",
+      "segments": [
+        [0.0, 85.0, "drip_titrate"]
+      ]
+    },
+    {
+      "bvid": "BV1cg41197V4",
+      "uploader": "化学学科",
+      "duration_s": 148.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\titration\\raw\\BV1cg41197V4.mp4",
+      "segments": [
+        [15.0, 35.0, "pour_transfer"],
+        [35.0, 40.0, "read_instrument"],
+        [40.0, 45.0, "pour_transfer"],
+        [45.0, 50.0, "read_instrument"],
+        [50.0, 80.0, "pour_transfer"],
+        [80.0, 85.0, "handle_equipment"],
+        [85.0, 130.0, "drip_titrate"],
+        [130.0, 140.0, "read_instrument"]
+      ]
+    },
+    {
+      "bvid": "BV1zh2qBSE3L",
+      "uploader": "哈基憨Official",
+      "duration_s": 151.9,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\titration\\raw\\BV1zh2qBSE3L.mp4",
+      "segments": [
+        [20.0, 30.0, "pour_transfer"],
+        [35.0, 40.0, "pour_transfer"],
+        [45.0, 55.0, "pour_transfer"],
+        [55.0, 65.0, "read_instrument"],
+        [65.0, 115.0, "drip_titrate"],
+        [115.0, 120.0, "read_instrument"],
+        [120.0, 145.0, "drip_titrate"],
+        [145.0, 151.9, "read_instrument"]
+      ]
+    },
+    {
+      "bvid": "BV1to4y1d7V3",
+      "uploader": "域与雨玉",
+      "duration_s": 309.7,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\titration\\raw\\BV1to4y1d7V3.mp4",
+      "segments": [
+        [25.0, 30.0, "handle_equipment"],
+        [35.0, 60.0, "pour_transfer"],
+        [60.0, 80.0, "handle_equipment"],
+        [80.0, 100.0, "read_instrument"],
+        [100.0, 105.0, "handle_equipment"],
+        [110.0, 135.0, "pour_transfer"],
+        [135.0, 160.0, "handle_equipment"],
+        [160.0, 175.0, "read_instrument"],
+        [175.0, 185.0, "pour_transfer"],
+        [185.0, 190.0, "read_instrument"],
+        [190.0, 195.0, "pour_transfer"],
+        [195.0, 210.0, "read_instrument"],
+        [210.0, 225.0, "pour_transfer"],
+        [225.0, 245.0, "drip_titrate"],
+        [245.0, 255.0, "read_instrument"],
+        [255.0, 260.0, "drip_titrate"],
+        [260.0, 270.0, "read_instrument"],
+        [270.0, 280.0, "drip_titrate"],
+        [280.0, 285.0, "read_instrument"]
+      ]
+    },
+    {
+      "bvid": "BV1dEHjenEsq",
+      "uploader": "飞扬梦工厂",
+      "duration_s": 75.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\titration\\raw\\BV1dEHjenEsq.mp4",
+      "segments": [
+        [5.0, 35.0, "pour_transfer"],
+        [35.0, 40.0, "read_instrument"],
+        [40.0, 55.0, "pour_transfer"],
+        [55.0, 75.0, "drip_titrate"]
+      ]
+    },
+    {
+      "bvid": "BV1P64y1h7Vf",
+      "uploader": "Qiaozz-_-",
+      "duration_s": 192.3,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\titration\\raw\\BV1P64y1h7Vf.mp4",
+      "segments": [
+        [0.0, 7.0, "handle_equipment"],
+        [10.0, 25.0, "drip_titrate"],
+        [35.0, 50.0, "pour_transfer"],
+        [50.0, 60.0, "drip_titrate"],
+        [80.0, 85.0, "drip_titrate"],
+        [90.0, 95.0, "drip_titrate"],
+        [95.0, 100.0, "pour_transfer"],
+        [120.0, 150.0, "drip_titrate"],
+        [150.0, 180.0, "pour_transfer"],
+        [180.0, 185.0, "drip_titrate"]
+      ]
+    },
+    {
+      "bvid": "BV16p4y1H7Yi",
+      "uploader": "坤坤坤坤坤___",
+      "duration_s": 346.7,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\titration\\raw\\BV16p4y1H7Yi.mp4",
+      "segments": [
+        [10.0, 25.0, "handle_equipment"],
+        [25.0, 110.0, "pour_transfer"],
+        [110.0, 115.0, "handle_equipment"],
+        [115.0, 135.0, "read_instrument"],
+        [135.0, 150.0, "handle_equipment"],
+        [150.0, 165.0, "drip_titrate"],
+        [170.0, 175.0, "handle_equipment"],
+        [185.0, 190.0, "handle_equipment"],
+        [190.0, 225.0, "drip_titrate"],
+        [230.0, 300.0, "pour_transfer"]
+      ]
+    },
+    {
+      "bvid": "BV1fP41117Kn",
+      "uploader": "趣味化学邱老师",
+      "duration_s": 341.3,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\titration\\raw\\BV1fP41117Kn.mp4",
+      "segments": [
+        [105.0, 110.0, "handle_equipment"],
+        [125.0, 135.0, "pour_transfer"],
+        [140.0, 145.0, "pour_transfer"],
+        [150.0, 170.0, "pour_transfer"],
+        [170.0, 185.0, "handle_equipment"],
+        [185.0, 190.0, "read_instrument"],
+        [200.0, 225.0, "pour_transfer"],
+        [225.0, 230.0, "handle_equipment"],
+        [230.0, 260.0, "drip_titrate"],
+        [260.0, 265.0, "read_instrument"]
+      ]
+    },
+    {
+      "bvid": "BV1XQ4BzLEMG",
+      "uploader": "gwane",
+      "duration_s": 147.1,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\titration\\raw\\BV1XQ4BzLEMG.mp4",
+      "segments": [
+        [10.0, 15.0, "handle_equipment"],
+        [15.0, 20.0, "read_instrument"],
+        [20.0, 40.0, "handle_equipment"],
+        [40.0, 45.0, "read_instrument"],
+        [45.0, 55.0, "handle_equipment"],
+        [55.0, 147.1, "pour_transfer"]
+      ]
+    },
+    {
+      "bvid": "BV1MU1LzREif",
+      "uploader": "叶子未来要加油",
+      "duration_s": 167.5,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\titration\\raw\\BV1MU1LzREif.mp4",
+      "segments": [
+        [5.0, 50.0, "handle_equipment"],
+        [50.0, 115.0, "pour_transfer"],
+        [115.0, 130.0, "handle_equipment"],
+        [130.0, 135.0, "read_instrument"],
+        [135.0, 160.0, "handle_equipment"],
+        [160.0, 167.5, "drip_titrate"]
+      ]
+    },
+    {
+      "bvid": "BV1h14y1S7ns",
+      "uploader": "我是不急大王",
+      "duration_s": 67.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\titration\\raw\\BV1h14y1S7ns.mp4",
+      "segments": [
+        [5.0, 10.0, "pour_transfer"],
+        [10.0, 20.0, "handle_equipment"],
+        [20.0, 25.0, "pour_transfer"],
+        [25.0, 35.0, "handle_equipment"],
+        [35.0, 60.0, "drip_titrate"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "experiment": "microscope",
+  "videos": [
+    {
+      "bvid": "BV11b411o7aP",
+      "uploader": "蘑菇球Mugoture",
+      "duration_s": 150.3,
+      "local_path": "D:\\project_20260718_102644\\datasets\\confirm-v2-fresh-20261128\\microscope\\raw\\BV11b411o7aP.mp4",
+      "segments": [
+        [0, 5, "observe_result"],
+        [10, 16, "handle_equipment"],
+        [30, 55, "handle_equipment"],
+        [55, 60, "observe_result"],
+        [60, 80, "microscope_operate"],
+        [80, 95, "handle_equipment"],
+        [95, 135, "observe_result"],
+        [135, 145, "microscope_operate"],
+        [145, 150, "write_record"]
+      ]
+    },
+    {
+      "bvid": "BV15Q4y1N7CK",
+      "uploader": "灵犀妈",
+      "duration_s": 219.3,
+      "local_path": "D:\\project_20260718_102644\\datasets\\confirm-v2-fresh-20261128\\microscope\\raw\\BV15Q4y1N7CK.mp4",
+      "segments": [
+        [30, 65, "handle_equipment"],
+        [65, 80, "microscope_operate"],
+        [80, 85, "observe_result"],
+        [85, 95, "microscope_operate"],
+        [95, 105, "observe_result"],
+        [115, 140, "handle_equipment"],
+        [140, 170, "microscope_operate"],
+        [170, 180, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1Vs4y1H7uZ",
+      "uploader": "生命灿烂如星空如月光",
+      "duration_s": 107.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\confirm-v2-fresh-20261128\\microscope\\raw\\BV1Vs4y1H7uZ.mp4",
+      "segments": [
+        [5, 30, "handle_equipment"],
+        [30, 65, "microscope_operate"],
+        [65, 70, "observe_result"],
+        [70, 100, "microscope_operate"],
+        [100, 107, "handle_equipment"]
+      ]
+    },
+    {
+      "bvid": "BV15741157nN",
+      "uploader": "火花学院",
+      "duration_s": 205.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\confirm-v2-fresh-20261128\\microscope\\raw\\BV15741157nN.mp4",
+      "segments": [
+        [5, 30, "handle_equipment"],
+        [40, 50, "handle_equipment"],
+        [60, 100, "microscope_operate"],
+        [100, 115, "handle_equipment"],
+        [115, 165, "microscope_operate"],
+        [165, 195, "handle_equipment"]
+      ]
+    },
+    {
+      "bvid": "BV1gf4y1g7zc",
+      "uploader": "废土低徊",
+      "duration_s": 204.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\confirm-v2-fresh-20261128\\microscope\\raw\\BV1gf4y1g7zc.mp4",
+      "segments": [
+        [20, 35, "handle_equipment"],
+        [35, 75, "microscope_operate"],
+        [75, 100, "handle_equipment"],
+        [100, 140, "microscope_operate"],
+        [140, 204, "handle_equipment"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "experiment": "dna",
+  "videos": [
+    {
+      "bvid": "BV1Ym4y1B7WY",
+      "uploader": "冉冉老师学生物",
+      "duration_s": 184.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\dna\\raw\\BV1Ym4y1B7WY.mp4",
+      "segments": [
+        [20.0, 25.0, "pour_transfer"],
+        [25.0, 40.0, "stir_mix"],
+        [40.0, 55.0, "filter"],
+        [55.0, 65.0, "pour_transfer"],
+        [75.0, 105.0, "pour_transfer"],
+        [105.0, 135.0, "observe_result"],
+        [135.0, 150.0, "pour_transfer"],
+        [150.0, 165.0, "stir_mix"],
+        [165.0, 175.0, "heat"],
+        [175.0, 180.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1me4y1w7os",
+      "uploader": "钟小王",
+      "duration_s": 212.3,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\dna\\raw\\BV1me4y1w7os.mp4",
+      "segments": [
+        [5.0, 20.0, "stir_mix"],
+        [20.0, 25.0, "pour_transfer"],
+        [25.0, 30.0, "stir_mix"],
+        [35.0, 45.0, "heat"],
+        [45.0, 55.0, "pour_transfer"],
+        [55.0, 60.0, "stir_mix"],
+        [70.0, 75.0, "pour_transfer"],
+        [80.0, 115.0, "pour_transfer"],
+        [120.0, 145.0, "pour_transfer"],
+        [145.0, 150.0, "stir_mix"],
+        [150.0, 165.0, "pour_transfer"],
+        [170.0, 180.0, "pour_transfer"],
+        [185.0, 195.0, "pour_transfer"]
+      ]
+    },
+    {
+      "bvid": "BV15f4y1N78t",
+      "uploader": "YouTube精选字幕组",
+      "duration_s": 153.8,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\dna\\raw\\BV15f4y1N78t.mp4",
+      "segments": [
+        [15.0, 20.0, "pour_transfer"],
+        [20.0, 30.0, "stir_mix"],
+        [40.0, 55.0, "stir_mix"],
+        [55.0, 60.0, "pour_transfer"],
+        [60.0, 80.0, "stir_mix"],
+        [85.0, 100.0, "filter"],
+        [100.0, 120.0, "pour_transfer"],
+        [120.0, 130.0, "stir_mix"],
+        [130.0, 150.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1tH4y1N7r7",
+      "uploader": "是Eric啊haa",
+      "duration_s": 105.8,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\dna\\raw\\BV1tH4y1N7r7.mp4",
+      "segments": [
+        [5.0, 15.0, "stir_mix"],
+        [15.0, 50.0, "pour_transfer"],
+        [50.0, 65.0, "stir_mix"],
+        [65.0, 70.0, "pour_transfer"],
+        [70.0, 80.0, "heat"],
+        [80.0, 85.0, "pour_transfer"],
+        [85.0, 90.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1XW4y1C7ds",
+      "uploader": "科现教育",
+      "duration_s": 330.5,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\dna\\raw\\BV1XW4y1C7ds.mp4",
+      "segments": [
+        [0.0, 10.0, "observe_result"],
+        [40.0, 50.0, "stir_mix"],
+        [60.0, 80.0, "stir_mix"],
+        [100.0, 110.0, "pour_transfer"],
+        [110.0, 120.0, "stir_mix"],
+        [145.0, 155.0, "stir_mix"],
+        [155.0, 170.0, "filter"],
+        [170.0, 185.0, "pour_transfer"],
+        [185.0, 200.0, "observe_result"],
+        [200.0, 210.0, "stir_mix"],
+        [210.0, 215.0, "filter"],
+        [215.0, 270.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1tQuC6fEF9",
+      "uploader": "lRees2",
+      "duration_s": 119.9,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\dna\\raw\\BV1tQuC6fEF9.mp4",
+      "segments": [
+        [10.0, 30.0, "stir_mix"],
+        [30.0, 35.0, "pour_transfer"],
+        [35.0, 50.0, "stir_mix"],
+        [50.0, 60.0, "pour_transfer"],
+        [60.0, 65.0, "stir_mix"],
+        [65.0, 85.0, "filter"],
+        [90.0, 100.0, "pour_transfer"],
+        [100.0, 119.9, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1Z5tz65EqT",
+      "uploader": "卤鸭今天学习了吗",
+      "duration_s": 79.8,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\dna\\raw\\BV1Z5tz65EqT.mp4",
+      "segments": [
+        [30.0, 40.0, "stir_mix"],
+        [40.0, 50.0, "pour_transfer"],
+        [50.0, 55.0, "stir_mix"],
+        [55.0, 60.0, "filter"],
+        [60.0, 65.0, "stir_mix"]
+      ]
+    },
+    {
+      "bvid": "BV1o34y1v7fo",
+      "uploader": "是觞觞鸭",
+      "duration_s": 137.2,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\dna\\raw\\BV1o34y1v7fo.mp4",
+      "segments": [
+        [20.0, 35.0, "stir_mix"],
+        [40.0, 45.0, "pour_transfer"],
+        [55.0, 65.0, "stir_mix"],
+        [65.0, 70.0, "pour_transfer"],
+        [75.0, 85.0, "stir_mix"],
+        [85.0, 105.0, "filter"],
+        [110.0, 115.0, "pour_transfer"],
+        [115.0, 125.0, "stir_mix"],
+        [125.0, 130.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1M54y1G7mw",
+      "uploader": "钔龙MEL_Science",
+      "duration_s": 89.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\dna\\raw\\BV1M54y1G7mw.mp4",
+      "segments": [
+        [5.0, 15.0, "pour_transfer"],
+        [15.0, 20.0, "stir_mix"],
+        [20.0, 30.0, "pour_transfer"],
+        [30.0, 35.0, "stir_mix"],
+        [35.0, 45.0, "filter"],
+        [45.0, 50.0, "pour_transfer"],
+        [50.0, 75.0, "observe_result"],
+        [75.0, 85.0, "stir_mix"]
+      ]
+    },
+    {
+      "bvid": "BV1EpUoByECS",
+      "uploader": "纪录片之家科技控",
+      "duration_s": 183.7,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\dna\\raw\\BV1EpUoByECS.mp4",
+      "segments": [
+        [125.0, 135.0, "stir_mix"],
+        [135.0, 140.0, "filter"],
+        [140.0, 145.0, "pour_transfer"],
+        [145.0, 170.0, "observe_result"],
+        [170.0, 180.0, "stir_mix"]
+      ]
+    },
+    {
+      "bvid": "BV1rT4y1G7a5",
+      "uploader": "Euize丿制衡",
+      "duration_s": 271.1,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\dna\\raw\\BV1rT4y1G7a5.mp4",
+      "segments": [
+        [25.0, 50.0, "stir_mix"],
+        [50.0, 65.0, "pour_transfer"],
+        [65.0, 85.0, "stir_mix"],
+        [90.0, 95.0, "pour_transfer"],
+        [100.0, 125.0, "stir_mix"],
+        [130.0, 135.0, "pour_transfer"],
+        [145.0, 160.0, "stir_mix"],
+        [170.0, 210.0, "filter"],
+        [220.0, 225.0, "pour_transfer"],
+        [230.0, 235.0, "observe_result"],
+        [235.0, 260.0, "stir_mix"],
+        [260.0, 271.1, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1ucViziE8r",
+      "uploader": "-稳态与调节-",
+      "duration_s": 77.7,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\dna\\raw\\BV1ucViziE8r.mp4",
+      "segments": [
+        [10.0, 35.0, "pour_transfer"],
+        [35.0, 55.0, "stir_mix"],
+        [55.0, 60.0, "filter"],
+        [60.0, 70.0, "pour_transfer"],
+        [70.0, 77.7, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1tJ411v7bp",
+      "uploader": "Wonderfulshhs",
+      "duration_s": 159.2,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\dna\\raw\\BV1tJ411v7bp.mp4",
+      "segments": [
+        [25.0, 40.0, "stir_mix"],
+        [40.0, 45.0, "pour_transfer"],
+        [45.0, 70.0, "stir_mix"],
+        [70.0, 110.0, "filter"],
+        [110.0, 115.0, "pour_transfer"],
+        [115.0, 140.0, "stir_mix"],
+        [140.0, 155.0, "pour_transfer"],
+        [155.0, 159.2, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1WL4y1L7y2",
+      "uploader": "猎豹君liebaojun",
+      "duration_s": 125.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\dna\\raw\\BV1WL4y1L7y2.mp4",
+      "segments": [
+        [30.0, 40.0, "stir_mix"],
+        [40.0, 45.0, "pour_transfer"],
+        [45.0, 55.0, "stir_mix"],
+        [55.0, 80.0, "filter"],
+        [85.0, 95.0, "pour_transfer"],
+        [95.0, 105.0, "observe_result"],
+        [105.0, 120.0, "stir_mix"]
+      ]
+    },
+    {
+      "bvid": "BV1Ns411Z744",
+      "uploader": "kirooooo",
+      "duration_s": 334.1,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\dna\\raw\\BV1Ns411Z744.mp4",
+      "segments": [
+        [20.0, 60.0, "pour_transfer"],
+        [60.0, 85.0, "stir_mix"],
+        [90.0, 105.0, "pour_transfer"],
+        [125.0, 175.0, "stir_mix"],
+        [175.0, 245.0, "filter"],
+        [250.0, 255.0, "stir_mix"],
+        [260.0, 275.0, "pour_transfer"],
+        [275.0, 295.0, "observe_result"],
+        [295.0, 300.0, "stir_mix"]
+      ]
+    },
+    {
+      "bvid": "BV1Y9E1zUE3G",
+      "uploader": "无欲则刚清心寡欲",
+      "duration_s": 132.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\dna\\raw\\BV1Y9E1zUE3G.mp4",
+      "segments": [
+        [20.0, 55.0, "pour_transfer"],
+        [60.0, 65.0, "stir_mix"],
+        [65.0, 80.0, "filter"],
+        [85.0, 95.0, "pour_transfer"],
+        [95.0, 100.0, "stir_mix"],
+        [100.0, 110.0, "heat"],
+        [110.0, 120.0, "pour_transfer"],
+        [120.0, 132.4, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1yA4m1A7Cp",
+      "uploader": "tabbllx",
+      "duration_s": 282.9,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\dna\\raw\\BV1yA4m1A7Cp.mp4",
+      "segments": [
+        [35.0, 40.0, "stir_mix"],
+        [45.0, 90.0, "pour_transfer"],
+        [90.0, 115.0, "stir_mix"],
+        [115.0, 120.0, "pour_transfer"],
+        [120.0, 145.0, "stir_mix"],
+        [145.0, 160.0, "pour_transfer"],
+        [160.0, 200.0, "stir_mix"],
+        [200.0, 240.0, "filter"],
+        [240.0, 245.0, "observe_result"],
+        [245.0, 275.0, "pour_transfer"],
+        [275.0, 280.0, "stir_mix"]
+      ]
+    },
+    {
+      "bvid": "BV1Uf4y1u7De",
+      "uploader": "润木灵溪漫星河",
+      "duration_s": 145.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\dna\\raw\\BV1Uf4y1u7De.mp4",
+      "segments": [
+        [30.0, 35.0, "stir_mix"],
+        [40.0, 45.0, "pour_transfer"],
+        [45.0, 50.0, "stir_mix"],
+        [60.0, 65.0, "pour_transfer"],
+        [65.0, 70.0, "stir_mix"],
+        [70.0, 85.0, "filter"],
+        [85.0, 90.0, "pour_transfer"],
+        [90.0, 95.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1iJ5fzyERr",
+      "uploader": "bili-zz晗",
+      "duration_s": 108.2,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\dna\\raw\\BV1iJ5fzyERr.mp4",
+      "segments": [
+        [0.0, 10.0, "stir_mix"],
+        [10.0, 20.0, "pour_transfer"],
+        [20.0, 35.0, "filter"],
+        [35.0, 40.0, "pour_transfer"],
+        [40.0, 60.0, "observe_result"],
+        [60.0, 75.0, "stir_mix"],
+        [75.0, 90.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1oy9eBZEJo",
+      "uploader": "电电电电懒",
+      "duration_s": 125.8,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\dna\\raw\\BV1oy9eBZEJo.mp4",
+      "segments": [
+        [10.0, 20.0, "stir_mix"],
+        [20.0, 40.0, "pour_transfer"],
+        [40.0, 55.0, "stir_mix"],
+        [55.0, 65.0, "filter"],
+        [65.0, 80.0, "pour_transfer"],
+        [80.0, 95.0, "observe_result"],
+        [95.0, 110.0, "stir_mix"],
+        [110.0, 120.0, "observe_result"]
+      ]
+    }
+  ]
+}

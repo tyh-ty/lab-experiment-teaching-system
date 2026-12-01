@@ -1,0 +1,240 @@
+{
+  "experiment": "enzyme",
+  "videos": [
+    {
+      "bvid": "BV1Vu4y1N7SQ",
+      "uploader": "鱼七七七七七七七八",
+      "duration_s": 117.1,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\enzyme\\raw\\BV1Vu4y1N7SQ.mp4",
+      "segments": [
+        [20.0, 30.0, "pour_transfer"],
+        [35.0, 60.0, "heat"],
+        [60.0, 65.0, "pour_transfer"],
+        [65.0, 70.0, "heat"],
+        [70.0, 75.0, "pour_transfer"],
+        [75.0, 80.0, "heat"],
+        [80.0, 85.0, "pour_transfer"],
+        [85.0, 100.0, "heat"],
+        [105.0, 110.0, "drip_titrate"],
+        [110.0, 117.1, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1oA4y197RC",
+      "uploader": "泉心泉意学生物",
+      "duration_s": 287.8,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\enzyme\\raw\\BV1oA4y197RC.mp4",
+      "segments": [
+        [75.0, 80.0, "handle_equipment"],
+        [80.0, 175.0, "drip_titrate"],
+        [175.0, 210.0, "handle_equipment"],
+        [210.0, 220.0, "drip_titrate"],
+        [250.0, 265.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1EB4y1u7dh",
+      "uploader": "不明单细胞爬行动物",
+      "duration_s": 347.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\enzyme\\raw\\BV1EB4y1u7dh.mp4",
+      "segments": [
+        [15.0, 30.0, "pour_transfer"],
+        [30.0, 115.0, "handle_equipment"],
+        [115.0, 135.0, "pour_transfer"],
+        [135.0, 140.0, "drip_titrate"],
+        [140.0, 190.0, "handle_equipment"],
+        [190.0, 245.0, "heat"],
+        [245.0, 275.0, "pour_transfer"],
+        [275.0, 285.0, "observe_result"],
+        [285.0, 300.0, "pour_transfer"]
+      ]
+    },
+    {
+      "bvid": "BV1fN411B7jb",
+      "uploader": "14和大蚂蚁搬迁不费力",
+      "duration_s": 193.3,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\enzyme\\raw\\BV1fN411B7jb.mp4",
+      "segments": [
+        [35.0, 45.0, "handle_equipment"],
+        [45.0, 90.0, "drip_titrate"],
+        [90.0, 110.0, "heat"],
+        [110.0, 120.0, "pour_transfer"],
+        [120.0, 125.0, "heat"],
+        [125.0, 140.0, "drip_titrate"],
+        [140.0, 160.0, "heat"],
+        [160.0, 193.3, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1UJ41177Pd",
+      "uploader": "北大附中高中生物组",
+      "duration_s": 308.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\enzyme\\raw\\BV1UJ41177Pd.mp4",
+      "segments": [
+        [10.0, 15.0, "write_record"],
+        [25.0, 35.0, "handle_equipment"],
+        [40.0, 50.0, "drip_titrate"],
+        [60.0, 75.0, "drip_titrate"],
+        [75.0, 95.0, "handle_equipment"],
+        [95.0, 105.0, "heat"],
+        [110.0, 125.0, "drip_titrate"],
+        [125.0, 150.0, "handle_equipment"],
+        [150.0, 190.0, "observe_result"],
+        [195.0, 205.0, "handle_equipment"],
+        [215.0, 235.0, "drip_titrate"],
+        [235.0, 250.0, "handle_equipment"],
+        [260.0, 265.0, "heat"],
+        [265.0, 290.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1JG4y1K7ys",
+      "uploader": "高中生物学春春老师",
+      "duration_s": 173.7,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\enzyme\\raw\\BV1JG4y1K7ys.mp4",
+      "segments": [
+        [0.0, 30.0, "drip_titrate"],
+        [30.0, 35.0, "handle_equipment"],
+        [35.0, 50.0, "drip_titrate"],
+        [50.0, 55.0, "handle_equipment"],
+        [55.0, 70.0, "heat"],
+        [70.0, 85.0, "pour_transfer"],
+        [85.0, 95.0, "drip_titrate"],
+        [95.0, 105.0, "handle_equipment"],
+        [105.0, 115.0, "drip_titrate"],
+        [115.0, 125.0, "handle_equipment"],
+        [125.0, 145.0, "heat"],
+        [145.0, 173.7, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1h6jX6CE5k",
+      "uploader": "赛思GPA",
+      "duration_s": 258.1,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\enzyme\\raw\\BV1h6jX6CE5k.mp4",
+      "segments": [
+        [15.0, 25.0, "handle_equipment"],
+        [25.0, 100.0, "drip_titrate"],
+        [100.0, 115.0, "handle_equipment"],
+        [115.0, 150.0, "drip_titrate"],
+        [155.0, 180.0, "observe_result"],
+        [180.0, 190.0, "handle_equipment"]
+      ]
+    },
+    {
+      "bvid": "BV1bp4y1r7rE",
+      "uploader": "扒拉扒拉n",
+      "duration_s": 342.7,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\enzyme\\raw\\BV1bp4y1r7rE.mp4",
+      "segments": [
+        [10.0, 45.0, "handle_equipment"],
+        [45.0, 60.0, "drip_titrate"],
+        [70.0, 155.0, "drip_titrate"],
+        [155.0, 165.0, "handle_equipment"],
+        [165.0, 185.0, "heat"],
+        [210.0, 225.0, "handle_equipment"],
+        [225.0, 285.0, "drip_titrate"],
+        [285.0, 300.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1Cz4y1G7aq",
+      "uploader": "学而思网校高中官方号",
+      "duration_s": 77.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\enzyme\\raw\\BV1Cz4y1G7aq.mp4",
+      "segments": [
+        [15.0, 20.0, "handle_equipment"],
+        [20.0, 35.0, "heat"],
+        [35.0, 40.0, "pour_transfer"],
+        [40.0, 50.0, "heat"],
+        [50.0, 55.0, "pour_transfer"],
+        [55.0, 65.0, "heat"],
+        [65.0, 70.0, "handle_equipment"],
+        [70.0, 75.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1MsaE6DEC4",
+      "uploader": "伊势久生化试剂盒",
+      "duration_s": 120.1,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\enzyme\\raw\\BV1MsaE6DEC4.mp4",
+      "segments": [
+        [55.0, 65.0, "handle_equipment"],
+        [65.0, 80.0, "drip_titrate"],
+        [80.0, 85.0, "heat"],
+        [85.0, 90.0, "observe_result"],
+        [90.0, 100.0, "drip_titrate"]
+      ]
+    },
+    {
+      "bvid": "BV1rK411Z7f1",
+      "uploader": "杜老师生物讲堂",
+      "duration_s": 221.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\enzyme\\raw\\BV1rK411Z7f1.mp4",
+      "segments": [
+        [55.0, 65.0, "handle_equipment"],
+        [65.0, 105.0, "drip_titrate"],
+        [105.0, 110.0, "handle_equipment"],
+        [110.0, 120.0, "heat"],
+        [125.0, 135.0, "pour_transfer"],
+        [135.0, 175.0, "drip_titrate"],
+        [175.0, 195.0, "heat"],
+        [195.0, 220.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1N44y167B8",
+      "uploader": "bili_76835371654",
+      "duration_s": 142.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\enzyme\\raw\\BV1N44y167B8.mp4",
+      "segments": [
+        [10.0, 15.0, "handle_equipment"],
+        [15.0, 45.0, "pour_transfer"],
+        [45.0, 65.0, "handle_equipment"],
+        [65.0, 70.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1tT9iYpEgD",
+      "uploader": "青岛海博生物",
+      "duration_s": 102.3,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\enzyme\\raw\\BV1tT9iYpEgD.mp4",
+      "segments": [
+        [15.0, 55.0, "handle_equipment"],
+        [55.0, 65.0, "drip_titrate"],
+        [65.0, 75.0, "observe_result"],
+        [75.0, 100.0, "handle_equipment"]
+      ]
+    },
+    {
+      "bvid": "BV1w34y1Z7Ti",
+      "uploader": "山中巨剑敲钟人",
+      "duration_s": 235.1,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\enzyme\\raw\\BV1w34y1Z7Ti.mp4",
+      "segments": [
+        [0.0, 30.0, "handle_equipment"],
+        [30.0, 85.0, "heat"],
+        [85.0, 90.0, "observe_result"],
+        [90.0, 125.0, "drip_titrate"],
+        [125.0, 130.0, "observe_result"],
+        [130.0, 145.0, "handle_equipment"],
+        [145.0, 200.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1hK421y7hn",
+      "uploader": "浩行大大",
+      "duration_s": 222.7,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\enzyme\\raw\\BV1hK421y7hn.mp4",
+      "segments": [
+        [25.0, 65.0, "handle_equipment"],
+        [65.0, 75.0, "pour_transfer"],
+        [85.0, 100.0, "drip_titrate"],
+        [100.0, 145.0, "handle_equipment"],
+        [145.0, 170.0, "drip_titrate"],
+        [170.0, 185.0, "handle_equipment"],
+        [185.0, 200.0, "observe_result"]
+      ]
+    }
+  ]
+}

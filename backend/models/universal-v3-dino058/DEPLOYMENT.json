@@ -1,0 +1,281 @@
+{
+ "created_by": "ml/deploy_model_package_dsh.py",
+ "model_id": "universal-v3-dino058",
+ "contents": {
+  "universal-v3": {
+   "source": "output/universal-semantic-20261031-v3",
+   "files": [
+    {
+     "file": "config.json",
+     "bytes": 562,
+     "sha256_source": "a38cf3ffacd8a276bfd8d741f5d1b49a4496da76148f0825bb39ca17b69f0fa2",
+     "sha256_copy": "a38cf3ffacd8a276bfd8d741f5d1b49a4496da76148f0825bb39ca17b69f0fa2",
+     "identical": true
+    },
+    {
+     "file": "member-0-normalization.npz",
+     "bytes": 33453,
+     "sha256_source": "ac1503e4451d1b576c9816071a2156b764d83396229b83df05eb99ca036bf4d8",
+     "sha256_copy": "ac1503e4451d1b576c9816071a2156b764d83396229b83df05eb99ca036bf4d8",
+     "identical": true
+    },
+    {
+     "file": "member-0.safetensors",
+     "bytes": 4746688,
+     "sha256_source": "ddfa63634ac8de3474b013f59746f95336dfc01b991370a0feab8fe45fe316ed",
+     "sha256_copy": "ddfa63634ac8de3474b013f59746f95336dfc01b991370a0feab8fe45fe316ed",
+     "identical": true
+    },
+    {
+     "file": "member-1-normalization.npz",
+     "bytes": 33453,
+     "sha256_source": "ac1503e4451d1b576c9816071a2156b764d83396229b83df05eb99ca036bf4d8",
+     "sha256_copy": "ac1503e4451d1b576c9816071a2156b764d83396229b83df05eb99ca036bf4d8",
+     "identical": true
+    },
+    {
+     "file": "member-1.safetensors",
+     "bytes": 4746688,
+     "sha256_source": "83153f112b33a66c74276e5255973eb7f2738752098926865e2d0dcd0b034403",
+     "sha256_copy": "83153f112b33a66c74276e5255973eb7f2738752098926865e2d0dcd0b034403",
+     "identical": true
+    },
+    {
+     "file": "member-2-normalization.npz",
+     "bytes": 33453,
+     "sha256_source": "ac1503e4451d1b576c9816071a2156b764d83396229b83df05eb99ca036bf4d8",
+     "sha256_copy": "ac1503e4451d1b576c9816071a2156b764d83396229b83df05eb99ca036bf4d8",
+     "identical": true
+    },
+    {
+     "file": "member-2.safetensors",
+     "bytes": 4746688,
+     "sha256_source": "a50a47a8fec66b1f77fd1787da543921765382a13ecca7b9a48d8bd56e5499a0",
+     "sha256_copy": "a50a47a8fec66b1f77fd1787da543921765382a13ecca7b9a48d8bd56e5499a0",
+     "identical": true
+    },
+    {
+     "file": "member-3-normalization.npz",
+     "bytes": 33453,
+     "sha256_source": "ac1503e4451d1b576c9816071a2156b764d83396229b83df05eb99ca036bf4d8",
+     "sha256_copy": "ac1503e4451d1b576c9816071a2156b764d83396229b83df05eb99ca036bf4d8",
+     "identical": true
+    },
+    {
+     "file": "member-3.safetensors",
+     "bytes": 4746688,
+     "sha256_source": "5e2ab852b576f146ba6b3ae02c5fac1b892225729ba2e3bf5c074d0520d2db50",
+     "sha256_copy": "5e2ab852b576f146ba6b3ae02c5fac1b892225729ba2e3bf5c074d0520d2db50",
+     "identical": true
+    },
+    {
+     "file": "member-4-normalization.npz",
+     "bytes": 33453,
+     "sha256_source": "ac1503e4451d1b576c9816071a2156b764d83396229b83df05eb99ca036bf4d8",
+     "sha256_copy": "ac1503e4451d1b576c9816071a2156b764d83396229b83df05eb99ca036bf4d8",
+     "identical": true
+    },
+    {
+     "file": "member-4.safetensors",
+     "bytes": 4746688,
+     "sha256_source": "b5d60639a72b58df53b34fa4aeafb0b90d3aa206535e4336c4f5ed2fc87100c2",
+     "sha256_copy": "b5d60639a72b58df53b34fa4aeafb0b90d3aa206535e4336c4f5ed2fc87100c2",
+     "identical": true
+    }
+   ],
+   "protocol": "5 成员 head，输入 3328 维因果 RGB 特征，输出 26 类；首窗 1.2s、步长 0.5s"
+  },
+  "dino-candidate": {
+   "source": "output/dinov2-20261102/candidate",
+   "files": [
+    {
+     "file": "config.json",
+     "bytes": 1004,
+     "sha256_source": "e3b2491711e5363827c3753a8f503df48d08384228df19ce49ac59ac0d815df8",
+     "sha256_copy": "e3b2491711e5363827c3753a8f503df48d08384228df19ce49ac59ac0d815df8",
+     "identical": true
+    },
+    {
+     "file": "dino-member-0-normalization.npz",
+     "bytes": 33225,
+     "sha256_source": "0dc45efd0f5e2c0212bac5775b1a2b80be5d955f4d4f914dd80937f0bd226341",
+     "sha256_copy": "0dc45efd0f5e2c0212bac5775b1a2b80be5d955f4d4f914dd80937f0bd226341",
+     "identical": true
+    },
+    {
+     "file": "dino-member-0.safetensors",
+     "bytes": 4746688,
+     "sha256_source": "f542306908c67170d28aa277bd78c86be7eb99d72f08daad6533eb50a1249bdc",
+     "sha256_copy": "f542306908c67170d28aa277bd78c86be7eb99d72f08daad6533eb50a1249bdc",
+     "identical": true
+    },
+    {
+     "file": "dino-member-1-normalization.npz",
+     "bytes": 33225,
+     "sha256_source": "0dc45efd0f5e2c0212bac5775b1a2b80be5d955f4d4f914dd80937f0bd226341",
+     "sha256_copy": "0dc45efd0f5e2c0212bac5775b1a2b80be5d955f4d4f914dd80937f0bd226341",
+     "identical": true
+    },
+    {
+     "file": "dino-member-1.safetensors",
+     "bytes": 4746688,
+     "sha256_source": "3820ecf3d9b73ee876cf58e7760ad220dcda9dd4bbe51c8ac4c6ad6ffd79501f",
+     "sha256_copy": "3820ecf3d9b73ee876cf58e7760ad220dcda9dd4bbe51c8ac4c6ad6ffd79501f",
+     "identical": true
+    },
+    {
+     "file": "dino-member-2-normalization.npz",
+     "bytes": 33225,
+     "sha256_source": "0dc45efd0f5e2c0212bac5775b1a2b80be5d955f4d4f914dd80937f0bd226341",
+     "sha256_copy": "0dc45efd0f5e2c0212bac5775b1a2b80be5d955f4d4f914dd80937f0bd226341",
+     "identical": true
+    },
+    {
+     "file": "dino-member-2.safetensors",
+     "bytes": 4746688,
+     "sha256_source": "ca0aeade4c61f402099c11ffa05ab09c9d12d9da7594c19a7a52b28fe9b60125",
+     "sha256_copy": "ca0aeade4c61f402099c11ffa05ab09c9d12d9da7594c19a7a52b28fe9b60125",
+     "identical": true
+    },
+    {
+     "file": "dino-member-3-normalization.npz",
+     "bytes": 33225,
+     "sha256_source": "0dc45efd0f5e2c0212bac5775b1a2b80be5d955f4d4f914dd80937f0bd226341",
+     "sha256_copy": "0dc45efd0f5e2c0212bac5775b1a2b80be5d955f4d4f914dd80937f0bd226341",
+     "identical": true
+    },
+    {
+     "file": "dino-member-3.safetensors",
+     "bytes": 4746688,
+     "sha256_source": "e894fc13ff19ad828aad0c2b1c74742b3b415a4962b8098c2b01ec1a0992d0e3",
+     "sha256_copy": "e894fc13ff19ad828aad0c2b1c74742b3b415a4962b8098c2b01ec1a0992d0e3",
+     "identical": true
+    },
+    {
+     "file": "dino-member-4-normalization.npz",
+     "bytes": 33225,
+     "sha256_source": "0dc45efd0f5e2c0212bac5775b1a2b80be5d955f4d4f914dd80937f0bd226341",
+     "sha256_copy": "0dc45efd0f5e2c0212bac5775b1a2b80be5d955f4d4f914dd80937f0bd226341",
+     "identical": true
+    },
+    {
+     "file": "dino-member-4.safetensors",
+     "bytes": 4746688,
+     "sha256_source": "9458f0f33c8dd8941408b25f74acb545016d89186aa5c90965d65f4d97442abd",
+     "sha256_copy": "9458f0f33c8dd8941408b25f74acb545016d89186aa5c90965d65f4d97442abd",
+     "identical": true
+    },
+    {
+     "file": "dinohand-member-0-normalization.npz",
+     "bytes": 16866,
+     "sha256_source": "9a53a9c8acf2189928f5886c26abdc9d7ffb6bef02c8e02bc1c3cdf5b7192aaa",
+     "sha256_copy": "9a53a9c8acf2189928f5886c26abdc9d7ffb6bef02c8e02bc1c3cdf5b7192aaa",
+     "identical": true
+    },
+    {
+     "file": "dinohand-member-0.safetensors",
+     "bytes": 2388416,
+     "sha256_source": "c21ca382356926fb0e84fd3a60ed4daf6e2db29d069670cb210a3eaad14cebc1",
+     "sha256_copy": "c21ca382356926fb0e84fd3a60ed4daf6e2db29d069670cb210a3eaad14cebc1",
+     "identical": true
+    },
+    {
+     "file": "dinohand-member-1-normalization.npz",
+     "bytes": 16866,
+     "sha256_source": "9a53a9c8acf2189928f5886c26abdc9d7ffb6bef02c8e02bc1c3cdf5b7192aaa",
+     "sha256_copy": "9a53a9c8acf2189928f5886c26abdc9d7ffb6bef02c8e02bc1c3cdf5b7192aaa",
+     "identical": true
+    },
+    {
+     "file": "dinohand-member-1.safetensors",
+     "bytes": 2388416,
+     "sha256_source": "cd499e5fda3170d7f4b28427efbd9613d700f7de3bd348ccba0a49f3fa0fb284",
+     "sha256_copy": "cd499e5fda3170d7f4b28427efbd9613d700f7de3bd348ccba0a49f3fa0fb284",
+     "identical": true
+    },
+    {
+     "file": "dinohand-member-2-normalization.npz",
+     "bytes": 16866,
+     "sha256_source": "9a53a9c8acf2189928f5886c26abdc9d7ffb6bef02c8e02bc1c3cdf5b7192aaa",
+     "sha256_copy": "9a53a9c8acf2189928f5886c26abdc9d7ffb6bef02c8e02bc1c3cdf5b7192aaa",
+     "identical": true
+    },
+    {
+     "file": "dinohand-member-2.safetensors",
+     "bytes": 2388416,
+     "sha256_source": "8661bd25d31ae9551eb84267a51993a81d5c092b144b07ed5ba42e1423c400ea",
+     "sha256_copy": "8661bd25d31ae9551eb84267a51993a81d5c092b144b07ed5ba42e1423c400ea",
+     "identical": true
+    },
+    {
+     "file": "dinohand-member-3-normalization.npz",
+     "bytes": 16866,
+     "sha256_source": "9a53a9c8acf2189928f5886c26abdc9d7ffb6bef02c8e02bc1c3cdf5b7192aaa",
+     "sha256_copy": "9a53a9c8acf2189928f5886c26abdc9d7ffb6bef02c8e02bc1c3cdf5b7192aaa",
+     "identical": true
+    },
+    {
+     "file": "dinohand-member-3.safetensors",
+     "bytes": 2388416,
+     "sha256_source": "3353e941b161cc9bd11ce1c84532f88b36125508a9933ff802d0c51aca3a1bd0",
+     "sha256_copy": "3353e941b161cc9bd11ce1c84532f88b36125508a9933ff802d0c51aca3a1bd0",
+     "identical": true
+    },
+    {
+     "file": "dinohand-member-4-normalization.npz",
+     "bytes": 16866,
+     "sha256_source": "9a53a9c8acf2189928f5886c26abdc9d7ffb6bef02c8e02bc1c3cdf5b7192aaa",
+     "sha256_copy": "9a53a9c8acf2189928f5886c26abdc9d7ffb6bef02c8e02bc1c3cdf5b7192aaa",
+     "identical": true
+    },
+    {
+     "file": "dinohand-member-4.safetensors",
+     "bytes": 2388416,
+     "sha256_source": "172cfd94d047b70fa0c625eb50a1c0bbd769c2fcccb6dd12e5de745e68080587",
+     "sha256_copy": "172cfd94d047b70fa0c625eb50a1c0bbd769c2fcccb6dd12e5de745e68080587",
+     "identical": true
+    }
+   ],
+   "protocol": "dino + dinohand 两臂，各 5 成员，输入 DINOv2/hand 特征"
+  }
+ },
+ "verification": {
+  "universal_v3": {
+   "actions_equal": true,
+   "members": true,
+   "max_abs_param_diff": 0.0
+  },
+  "dino_candidate": {
+   "dino_members": true,
+   "dinohand_members": true,
+   "max_abs_param_diff": 0.0
+  },
+  "all_files_identical": true
+ },
+ "blend": {
+  "mode": "v3_dino_blend",
+  "blend_weight": 0.58,
+  "temperature": 0.9,
+  "redox_bg_adaptive": false
+ },
+ "postprocess": {
+  "served_mode": "legacy",
+  "smoothing_windows": 5,
+  "background_bias": 0.0,
+  "minimum_confidence": 0.5,
+  "minimum_segment_seconds": 2.0
+ },
+ "wiring": {
+  "current_source_of_truth": "ml/predict_universal_video.py 的 MODEL_DIR / DINO_CANDIDATE_DIR 仍指向 output/ 下的研究目录；本包是它们的逐字节副本",
+  "switch_if_approved": [
+   "MODEL_DIR = ROOT/'backend/models/universal-v3-dino058/universal-v3'",
+   "DINO_CANDIDATE_DIR = ROOT/'backend/models/universal-v3-dino058/dino-candidate'"
+  ],
+  "note": "切换这两行会改动 codex 正在维护的文件，需要他或用户同意后由一次提交完成；本步只打包不切换。"
+ },
+ "rollback": {
+  "no_change_needed": "本包只是新增目录，未覆盖任何既有模型文件，回退=删除该目录（或保留不用）",
+  "action_model_rollback": "python -m ml.blend_defaults --mode v3（把 v3_dino_blend 切回纯 v3）",
+  "postprocess_rollback": "python -m ml.postprocess_defaults --write --legacy-as-default"
+ }
+}

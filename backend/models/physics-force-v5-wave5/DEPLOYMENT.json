@@ -1,0 +1,157 @@
+{
+  "model_id": "physics-force-v5-wave5-vjepa2",
+  "experiment_types": [
+    "parallelogram",
+    "hooke_spring"
+  ],
+  "created_at": "2026-11-30T09:09:34.582397+00:00",
+  "env_var": "LAB_PHYSICS_FORCE_MODEL",
+  "enable_value": "wave5_v5",
+  "default_value": "universal",
+  "rollback_artifact": "backend/models/physics-force-specialist",
+  "actions": [
+    "background",
+    "handle_equipment",
+    "pour_transfer",
+    "drip_titrate",
+    "stir_mix",
+    "filter",
+    "heat",
+    "weigh",
+    "read_instrument",
+    "adjust_instrument",
+    "microscope_operate",
+    "write_record",
+    "observe_result",
+    "ph_paper",
+    "solid_handling",
+    "fine_tools",
+    "chromatography",
+    "tlc",
+    "measure_length",
+    "measure_diameter",
+    "release_timing",
+    "observe_timing",
+    "pull_scale",
+    "hang_weight",
+    "wire_connect",
+    "insert_pin"
+  ],
+  "dilations": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "feature_layout": {
+    "total_dim": 13570,
+    "segments": [
+      "rgb_window_4608",
+      "dino_window_4608",
+      "hand_window_2304",
+      "hand_seen_1",
+      "vjepa2_0.5hz_2048",
+      "has_vjepa_1"
+    ]
+  },
+  "serving_config": {
+    "action_model": "universal_v5",
+    "vjepa2_stride_frames": 10,
+    "temperature": 0.9,
+    "temporal_decoder": "viterbi",
+    "viterbi_stay_bonus": 2.0,
+    "viterbi_order_penalty": 1.0
+  },
+  "benchmarks": {
+    "confirm_v2_by_experiment": {
+      "parallelogram": {
+        "window_acc": 0.773481,
+        "macro_f1": 0.755195,
+        "grounded_step": 1.0,
+        "f1@0.25": 0.634146,
+        "f1@0.50": 0.487805,
+        "edit": 0.690476
+      },
+      "hooke_spring": {
+        "window_acc": 0.570188,
+        "macro_f1": 0.574033,
+        "grounded_step": 0.833333,
+        "f1@0.25": 0.512821,
+        "f1@0.50": 0.307692,
+        "edit": 0.590909
+      }
+    },
+    "extra_blind_by_experiment": {
+      "parallelogram": {
+        "window_acc": 0.675588,
+        "macro_f1": 0.653879,
+        "grounded_step": 1.0,
+        "f1@0.25": 0.606061,
+        "f1@0.50": 0.30303,
+        "edit": 0.628571
+      },
+      "hooke_spring": {
+        "window_acc": 0.839658,
+        "macro_f1": 0.775308,
+        "grounded_step": 0.777778,
+        "f1@0.25": 0.779661,
+        "f1@0.50": 0.711864,
+        "edit": 0.708333
+      }
+    }
+  },
+  "total_files": 7,
+  "all_sha256_identical": true,
+  "files": [
+    {
+      "file": "config.json",
+      "bytes": 870,
+      "sha256_source": "01bd37b4a79d1278e9293b9f5f20025d014c1e47bc25fcd36d6273d2239b275c",
+      "sha256_copy": "01bd37b4a79d1278e9293b9f5f20025d014c1e47bc25fcd36d6273d2239b275c",
+      "identical": true
+    },
+    {
+      "file": "norm.npz",
+      "bytes": 97739,
+      "sha256_source": "f78d63b16e449ee3cef7a2051c93fbc422db02e2210668cad20290a21990d12a",
+      "sha256_copy": "f78d63b16e449ee3cef7a2051c93fbc422db02e2210668cad20290a21990d12a",
+      "identical": true
+    },
+    {
+      "file": "member-0.pt",
+      "bytes": 9737097,
+      "sha256_source": "4cbafb311cea9b36c263aee350b9489aaecc1958a9096111cec1d8118d12ee47",
+      "sha256_copy": "4cbafb311cea9b36c263aee350b9489aaecc1958a9096111cec1d8118d12ee47",
+      "identical": true
+    },
+    {
+      "file": "member-1.pt",
+      "bytes": 9737097,
+      "sha256_source": "a85577530add0da17566bcc9b8eecafc71a548244c71cea6b93f3bfed839981c",
+      "sha256_copy": "a85577530add0da17566bcc9b8eecafc71a548244c71cea6b93f3bfed839981c",
+      "identical": true
+    },
+    {
+      "file": "member-2.pt",
+      "bytes": 9737097,
+      "sha256_source": "c641539dbcc074e263fb41bd630bc03aec379467cfaa16485f727843269b2155",
+      "sha256_copy": "c641539dbcc074e263fb41bd630bc03aec379467cfaa16485f727843269b2155",
+      "identical": true
+    },
+    {
+      "file": "member-3.pt",
+      "bytes": 9737097,
+      "sha256_source": "e4639507b99878a4596508cc5d65ea45ecf96aad084fcaa1eedd0e131d9e2754",
+      "sha256_copy": "e4639507b99878a4596508cc5d65ea45ecf96aad084fcaa1eedd0e131d9e2754",
+      "identical": true
+    },
+    {
+      "file": "member-4.pt",
+      "bytes": 9737097,
+      "sha256_source": "37cbc162d72ac5eba0a7b35e208ff8e2e0c3c180009b19284113ece8c1c86770",
+      "sha256_copy": "37cbc162d72ac5eba0a7b35e208ff8e2e0c3c180009b19284113ece8c1c86770",
+      "identical": true
+    }
+  ]
+}

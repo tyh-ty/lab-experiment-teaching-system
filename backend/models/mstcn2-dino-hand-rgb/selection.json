@@ -1,0 +1,242 @@
+{
+ "baseline": {
+  "accuracy": 0.38847838880533575,
+  "macro_recall": 0.26272294605597957
+ },
+ "max_accuracy_drop": 0.01,
+ "constraint_satisfied": true,
+ "eligible_count": 8,
+ "trials": [
+  {
+   "config": {
+    "hidden": 128,
+    "layers": 6,
+    "stages": 1,
+    "dropout": 0.5
+   },
+   "blend": 0.0,
+   "accuracy": 0.38847838880533575,
+   "macro_recall": 0.26272294605597957
+  },
+  {
+   "config": {
+    "hidden": 128,
+    "layers": 6,
+    "stages": 1,
+    "dropout": 0.5
+   },
+   "blend": 0.25,
+   "accuracy": 0.40695089256522593,
+   "macro_recall": 0.2761125047707545
+  },
+  {
+   "config": {
+    "hidden": 128,
+    "layers": 6,
+    "stages": 1,
+    "dropout": 0.5
+   },
+   "blend": 0.5,
+   "accuracy": 0.4035833387824495,
+   "macro_recall": 0.28675665320157734
+  },
+  {
+   "config": {
+    "hidden": 128,
+    "layers": 6,
+    "stages": 1,
+    "dropout": 0.5
+   },
+   "blend": 0.75,
+   "accuracy": 0.323350552540378,
+   "macro_recall": 0.28624724219547887
+  },
+  {
+   "config": {
+    "hidden": 128,
+    "layers": 6,
+    "stages": 1,
+    "dropout": 0.5
+   },
+   "blend": 1.0,
+   "accuracy": 0.2276204799581508,
+   "macro_recall": 0.27705950371199917
+  },
+  {
+   "config": {
+    "hidden": 128,
+    "layers": 8,
+    "stages": 1,
+    "dropout": 0.5
+   },
+   "blend": 0.0,
+   "accuracy": 0.38847838880533575,
+   "macro_recall": 0.26272294605597957
+  },
+  {
+   "config": {
+    "hidden": 128,
+    "layers": 8,
+    "stages": 1,
+    "dropout": 0.5
+   },
+   "blend": 0.25,
+   "accuracy": 0.41008958346956126,
+   "macro_recall": 0.2754161988392667
+  },
+  {
+   "config": {
+    "hidden": 128,
+    "layers": 8,
+    "stages": 1,
+    "dropout": 0.5
+   },
+   "blend": 0.5,
+   "accuracy": 0.4094683842280782,
+   "macro_recall": 0.2788161874561147
+  },
+  {
+   "config": {
+    "hidden": 128,
+    "layers": 8,
+    "stages": 1,
+    "dropout": 0.5
+   },
+   "blend": 0.75,
+   "accuracy": 0.33443405479631205,
+   "macro_recall": 0.2673967323257756
+  },
+  {
+   "config": {
+    "hidden": 128,
+    "layers": 8,
+    "stages": 1,
+    "dropout": 0.5
+   },
+   "blend": 1.0,
+   "accuracy": 0.2289936572287975,
+   "macro_recall": 0.22989771439146017
+  },
+  {
+   "config": {
+    "hidden": 128,
+    "layers": 6,
+    "stages": 3,
+    "dropout": 0.5
+   },
+   "blend": 0.0,
+   "accuracy": 0.38847838880533575,
+   "macro_recall": 0.26272294605597957
+  },
+  {
+   "config": {
+    "hidden": 128,
+    "layers": 6,
+    "stages": 3,
+    "dropout": 0.5
+   },
+   "blend": 0.25,
+   "accuracy": 0.37458314261426795,
+   "macro_recall": 0.2409856053349957
+  },
+  {
+   "config": {
+    "hidden": 128,
+    "layers": 6,
+    "stages": 3,
+    "dropout": 0.5
+   },
+   "blend": 0.5,
+   "accuracy": 0.3395671222127771,
+   "macro_recall": 0.21247371304574966
+  },
+  {
+   "config": {
+    "hidden": 128,
+    "layers": 6,
+    "stages": 3,
+    "dropout": 0.5
+   },
+   "blend": 0.75,
+   "accuracy": 0.3077224874125417,
+   "macro_recall": 0.19021591170122246
+  },
+  {
+   "config": {
+    "hidden": 128,
+    "layers": 6,
+    "stages": 3,
+    "dropout": 0.5
+   },
+   "blend": 1.0,
+   "accuracy": 0.29134244425554173,
+   "macro_recall": 0.1793563222852723
+  },
+  {
+   "config": {
+    "hidden": 128,
+    "layers": 8,
+    "stages": 3,
+    "dropout": 0.5
+   },
+   "blend": 0.0,
+   "accuracy": 0.38847838880533575,
+   "macro_recall": 0.26272294605597957
+  },
+  {
+   "config": {
+    "hidden": 128,
+    "layers": 8,
+    "stages": 3,
+    "dropout": 0.5
+   },
+   "blend": 0.25,
+   "accuracy": 0.36788072974563524,
+   "macro_recall": 0.2375728542768243
+  },
+  {
+   "config": {
+    "hidden": 128,
+    "layers": 8,
+    "stages": 3,
+    "dropout": 0.5
+   },
+   "blend": 0.5,
+   "accuracy": 0.3440136009939188,
+   "macro_recall": 0.2139595193452323
+  },
+  {
+   "config": {
+    "hidden": 128,
+    "layers": 8,
+    "stages": 3,
+    "dropout": 0.5
+   },
+   "blend": 0.75,
+   "accuracy": 0.32017916693912246,
+   "macro_recall": 0.20737627632343417
+  },
+  {
+   "config": {
+    "hidden": 128,
+    "layers": 8,
+    "stages": 3,
+    "dropout": 0.5
+   },
+   "blend": 1.0,
+   "accuracy": 0.30281828287451773,
+   "macro_recall": 0.18670936734969776
+  }
+ ],
+ "selected": {
+  "config": {
+   "hidden": 128,
+   "layers": 6,
+   "stages": 1,
+   "dropout": 0.5
+  },
+  "blend": 0.5,
+  "accuracy": 0.4035833387824495,
+  "macro_recall": 0.28675665320157734
+ }
+}

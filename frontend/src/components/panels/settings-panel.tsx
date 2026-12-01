@@ -4,7 +4,6 @@ import { ReactNode, useEffect, useState } from 'react';
 import { SubjectId } from '@/lib/experiment-config';
 import {
   DEFAULT_SYSTEM_SETTINGS,
-  INPUT_IMAGE_SIZES,
   normalizeSystemSettings,
   SystemSettings,
 } from '@/lib/system-settings';
@@ -16,45 +15,6 @@ import {
   SlidersHorizontal,
   Video,
 } from 'lucide-react';
-
-const hardwarePresets = [
-  {
-    id: 'efficient',
-    label: '低配置',
-    description: '优先速度与资源占用',
-    values: {
-      sampleFrameCount: 4,
-      samplingRate: 0.5,
-      segmentDuration: 15,
-      confidenceThreshold: 0.8,
-      inputImageSize: 320,
-    },
-  },
-  {
-    id: 'balanced',
-    label: '标准',
-    description: '精度与速度均衡',
-    values: {
-      sampleFrameCount: 6,
-      samplingRate: 1,
-      segmentDuration: 10,
-      confidenceThreshold: 0.7,
-      inputImageSize: 640,
-    },
-  },
-  {
-    id: 'accurate',
-    label: '高精度',
-    description: '适合高性能硬件',
-    values: {
-      sampleFrameCount: 12,
-      samplingRate: 2,
-      segmentDuration: 5,
-      confidenceThreshold: 0.6,
-      inputImageSize: 1024,
-    },
-  },
-] as const;
 
 function ParameterField({
   label,
@@ -104,16 +64,6 @@ export function SettingsPanel({ subject }: { subject: SubjectId }) {
     setSettings((previous) => ({ ...previous, [key]: value }));
   }
 
-  const applyPreset = (preset: (typeof hardwarePresets)[number]) => {
-    setSaved(false);
-    setSettings((previous) => ({ ...previous, ...preset.values }));
-  };
-
-  const isPresetActive = (preset: (typeof hardwarePresets)[number]) =>
-    Object.entries(preset.values).every(
-      ([key, value]) => settings[key as keyof SystemSettings] === value
-    );
-
   const handleSave = () => {
     const normalized = normalizeSystemSettings(settings);
     setSettings(normalized);
@@ -130,138 +80,27 @@ export function SettingsPanel({ subject }: { subject: SubjectId }) {
               <SlidersHorizontal className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-semibold text-slate-900">视频采样与推理参数</h3>
+              <h3 className="font-semibold text-slate-900">动作证据筛选阈值</h3>
               <p className="mt-1 text-sm text-slate-500">
-                根据硬件性能、视频长度和实验动作速度调整分析开销。
+                控制预置实验自动评分时采纳动作证据的最低置信度门槛（采样帧率、时间窗口与输入分辨率由各实验对应动作模型固定管理）。
               </p>
             </div>
           </div>
           <span className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-500">
-            当前学科独立保存
+            当前学科独立保存 · 实时生效
           </span>
         </div>
 
-        <div className="mt-5">
-          <p className="text-xs font-medium text-slate-500">硬件预设</p>
-          <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
-            {hardwarePresets.map((preset) => {
-              const isActive = isPresetActive(preset);
-              return (
-                <button
-                  key={preset.id}
-                  type="button"
-                  onClick={() => applyPreset(preset)}
-                  className={`rounded-lg border px-3 py-2.5 text-left transition-colors ${
-                    isActive
-                      ? 'border-primary bg-primary/5 text-primary'
-                      : 'border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-50'
-                  }`}
-                >
-                  <span className="block text-sm font-medium">{preset.label}</span>
-                  <span className="mt-0.5 block text-xs text-slate-500">
-                    {preset.description}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-5 border-t border-slate-100 pt-5 md:grid-cols-2">
+        <div className="mt-6 border-t border-slate-100 pt-5">
           <ParameterField
-            label="视频采样帧数"
-            description="用于关键帧展示和模型感知的代表帧数量，范围 1–60。"
+            label="最低可用证据置信度"
+            description="低于此阈值的低置信动作片段将被过滤，不参与步骤存在分、充分度与顺序判定（默认 0.30，范围 0.10–0.90；高置信可靠性门槛独立固定为 0.75）。"
           >
-            <div className="relative">
-              <input
-                type="number"
-                min="1"
-                max="60"
-                step="1"
-                value={settings.sampleFrameCount}
-                onChange={(event) =>
-                  updateSetting('sampleFrameCount', Number(event.target.value))
-                }
-                className="w-full rounded-lg border border-slate-200 px-3 py-2 pr-14 text-sm tabular-nums focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-              />
-              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">
-                帧
-              </span>
-            </div>
-          </ParameterField>
-
-          <ParameterField
-            label="采样率"
-            description="控制视频送入分析模型的帧频，范围 0.1–10 FPS。"
-          >
-            <div className="relative">
-              <input
-                type="number"
-                min="0.1"
-                max="10"
-                step="0.1"
-                value={settings.samplingRate}
-                onChange={(event) =>
-                  updateSetting('samplingRate', Number(event.target.value))
-                }
-                className="w-full rounded-lg border border-slate-200 px-3 py-2 pr-14 text-sm tabular-nums focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-              />
-              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">
-                FPS
-              </span>
-            </div>
-          </ParameterField>
-
-          <ParameterField
-            label="片段持续时间"
-            description="模型 2 合并动作和判断步骤边界时采用的时间窗口，范围 1–120 秒。"
-          >
-            <div className="relative">
-              <input
-                type="number"
-                min="1"
-                max="120"
-                step="1"
-                value={settings.segmentDuration}
-                onChange={(event) =>
-                  updateSetting('segmentDuration', Number(event.target.value))
-                }
-                className="w-full rounded-lg border border-slate-200 px-3 py-2 pr-14 text-sm tabular-nums focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-              />
-              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">
-                秒
-              </span>
-            </div>
-          </ParameterField>
-
-          <ParameterField
-            label="输入图像大小"
-            description="模型 1 的目标推理分辨率，尺寸越大精度和硬件开销越高。"
-          >
-            <select
-              value={settings.inputImageSize}
-              onChange={(event) =>
-                updateSetting('inputImageSize', Number(event.target.value))
-              }
-              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-            >
-              {INPUT_IMAGE_SIZES.map((size) => (
-                <option key={size} value={size}>
-                  {size} × {size}
-                </option>
-              ))}
-            </select>
-          </ParameterField>
-
-          <ParameterField
-            label="置信度阈值"
-            description="低于阈值的动作判断不会进入后续步骤合并，范围 0.10–0.99。"
-          >
-            <div className="flex items-center gap-3">
+            <div className="flex max-w-md items-center gap-3">
               <input
                 type="range"
                 min="0.1"
-                max="0.99"
+                max="0.9"
                 step="0.01"
                 value={settings.confidenceThreshold}
                 onChange={(event) =>
@@ -275,7 +114,7 @@ export function SettingsPanel({ subject }: { subject: SubjectId }) {
               <input
                 type="number"
                 min="0.1"
-                max="0.99"
+                max="0.9"
                 step="0.01"
                 value={settings.confidenceThreshold}
                 onChange={(event) =>
@@ -286,37 +125,6 @@ export function SettingsPanel({ subject }: { subject: SubjectId }) {
                 }
                 className="w-24 rounded-lg border border-slate-200 px-3 py-2 text-sm tabular-nums focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
               />
-            </div>
-          </ParameterField>
-
-          <ParameterField
-            label="分析灵敏度"
-            description="控制动作识别和问题判定的严格程度。"
-          >
-            <div className="grid grid-cols-3 gap-2">
-              {[
-                { value: 'lenient', label: '宽松' },
-                { value: 'standard', label: '标准' },
-                { value: 'strict', label: '严格' },
-              ].map((option) => (
-                <button
-                  key={option.value}
-                  type="button"
-                  onClick={() =>
-                    updateSetting(
-                      'modelSensitivity',
-                      option.value as SystemSettings['modelSensitivity']
-                    )
-                  }
-                  className={`rounded-lg border px-3 py-2 text-xs font-medium transition-colors ${
-                    settings.modelSensitivity === option.value
-                      ? 'border-primary bg-primary/5 text-primary'
-                      : 'border-slate-200 text-slate-600 hover:border-slate-300'
-                  }`}
-                >
-                  {option.label}
-                </button>
-              ))}
             </div>
           </ParameterField>
         </div>
@@ -377,9 +185,14 @@ export function SettingsPanel({ subject }: { subject: SubjectId }) {
       </section>
 
       <section className="rounded-xl border border-slate-200 bg-white p-5">
-        <div className="mb-5 flex items-center gap-2">
-          <SlidersHorizontal className="h-5 w-5 text-primary" />
-          <h3 className="font-semibold text-slate-900">评分标准设置</h3>
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <SlidersHorizontal className="h-5 w-5 text-primary" />
+            <h3 className="font-semibold text-slate-900">自定义实验评分规则</h3>
+          </div>
+          <span className="rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700">
+            仅适用于自定义实验 · 预置实验按内置评分规程评分
+          </span>
         </div>
         <div className="space-y-5">
           <div>
@@ -468,19 +281,31 @@ export function SettingsPanel({ subject }: { subject: SubjectId }) {
       <section className="rounded-xl border border-slate-200 bg-white p-5">
         <div className="mb-4 flex items-center gap-2">
           <Info className="h-5 w-5 text-primary" />
-          <h3 className="font-semibold text-slate-900">当前配置摘要</h3>
+          <h3 className="font-semibold text-slate-900">当前生效配置摘要</h3>
         </div>
-        <div className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm md:grid-cols-5">
-          <SummaryItem label="采样帧数" value={`${settings.sampleFrameCount} 帧`} />
-          <SummaryItem label="采样率" value={`${settings.samplingRate} FPS`} />
-          <SummaryItem label="片段长度" value={`${settings.segmentDuration} 秒`} />
+        <div className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm md:grid-cols-4">
           <SummaryItem
-            label="置信度"
+            label="最低可用置信度"
             value={settings.confidenceThreshold.toFixed(2)}
           />
+          <SummaryItem label="最大视频大小" value={`${settings.maxVideoSize} MB`} />
           <SummaryItem
-            label="输入尺寸"
-            value={`${settings.inputImageSize} × ${settings.inputImageSize}`}
+            label="自定义步骤时长"
+            value={
+              settings.durationMin || settings.durationMax
+                ? `${settings.durationMin || 0}–${settings.durationMax || '自动'} 秒`
+                : '按动作类型自动'
+            }
+          />
+          <SummaryItem
+            label="自定义手部严格度"
+            value={
+              settings.handStrictness === 'lenient'
+                ? '宽松'
+                : settings.handStrictness === 'strict'
+                  ? '严格'
+                  : '正常'
+            }
           />
         </div>
       </section>

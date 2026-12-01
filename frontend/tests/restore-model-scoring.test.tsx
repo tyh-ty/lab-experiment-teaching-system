@@ -20,7 +20,7 @@ test('restored manual results offer model reanalysis using the same video', asyn
   const { ExperimentEvaluationView } = await import('../src/components/panels/experiment-evaluation-view');
   const html = renderToStaticMarkup(<ExperimentEvaluationView evaluation={legacy} revision={0} taskId="t"
     videoUrl="/uploads/old.mp4" onSaved={() => undefined} onReset={() => undefined} onReanalyze={() => undefined} />);
-  assert.match(html, /历史人工评分结果/);
+  assert.match(html, /历史人工评分/);
   assert.match(html, /使用模型重新评分/);
   assert.doesNotMatch(html, /单摆周期测量 · 自动评分/);
 });

@@ -1,5 +1,52 @@
 # 按实验步骤评价：产品与实现约定
 
+## 2026-12-01：五项剩余实验独立盲测补齐与色谱主模型升级
+
+- 完成原本缺少独立新拍摄者测试的 5 项实验补测（每项 3 位独立 UP 主、每条 20 帧盲标，产物与完整来源记录见 `output/independent-five-20261201/REPORT.md`）：
+  - `chromatography`（3 条新拍摄者）：旧默认 `v3_dino_mstcn2` WinAcc `50.00%` / MacF1 `47.12%` → **`universal-v5`（Viterbi）WinAcc `73.33%`（+23.33pp）/ MacF1 `64.44%`（+17.32pp）/ 步骤对齐 `100%`**；已将 `chromatography` 纳入 `backend/experiment_inference.py` 的 `UNIVERSAL_V5_EXPERIMENTS`（开启 `LAB_ENABLE_SPECIALISTS=1` 自动生效，设 `LAB_UNIVERSAL_V5_MODEL=off` 一键回滚）。
+  - `planaria_cutting`（3 条新拍摄者，已剔除非真实实验的油泥视频 `BV1jD421L796` 并替换为 `BV1pmmxBAE9c`）：`v3_dino_mstcn2` WinAcc `88.33%` / MacF1 `73.33%` / 步骤对齐 `100%`（显著优于 `universal-v5` 的 `38.33%`，保留默认路由）。
+  - `alum_preparation`（3 条新拍摄者）：`v3_dino_mstcn2` WinAcc `46.67%` / MacF1 `31.50%` / 步骤对齐 `66.67%`（优于 `universal-v5` 的 `41.67%`，保留默认路由）。
+  - `hydra_acid`（3 条新拍摄者）：`v3_dino_mstcn2` WinAcc `41.67%` / MacF1 `25.35%` / 步骤对齐 `88.89%`（优于 `universal-v5` 的 `35.00%`，保留默认路由）。
+  - `hydra_anesthesia`（0 条）：B 站与 YouTube 12 组中英文关键词均无公开实拍录像，如实留空待实验室自拍补采。
+
+---
+
+## 2026-11-28：多实验专项模型、6.1× GPU 加速与一键启停开关
+
+在保持通用 MS-TCN++ 作为兜底基线的前提下，系统新增 4 个原子化打包并通过 SHA-256 校验的专项动作模型包（另加默认启用的 `mechanics` 单摆 Round-5 融合专项，共覆盖 8 项核心实验），并将全 19 项实验推理切换为单遍 GPU 流水线 + GPU RTMW 手部检测（102.6 秒未缓存视频端到端耗时从 `229s` 降至 `37.35s`，约 **6.1×** 提速）。
+
+### 专项模型清单与离线盲测参考（独立于单次视频得分）
+
+| 专项包目录 | 覆盖实验 ID | 单项开关环境变量（启用值） | 离线未见视频核心指标 |
+| :--- | :--- | :--- | :--- |
+| `backend/models/electricity-real33-b3d400-joint/` | `electricity` | `LAB_ELECTRICITY_MODEL=real33_joint_w20` | Blind v1（5 条）：WinAcc `79.77%`、接线 F1 `89.88%`、调节 F1 `53.02%`；Blind v2（3 条）：WinAcc `78.56%`、步骤对齐 `100%` |
+| `backend/models/physics-force-specialist/` | `parallelogram`, `hooke_spring` | `LAB_PHYSICS_FORCE_MODEL=wave3c_heads` | 旧版 3 条盲测参考（保留作一键回滚） |
+| `backend/models/physics-force-v5-wave5/` | `parallelogram`, `hooke_spring` | `LAB_PHYSICS_FORCE_MODEL=wave5_v5`（`start-demo.cmd` 默认启用） | Wave 5 实拍 + 400 条 Blender 3D 仿真（每项 200 条）联合训练（四模态 + V-JEPA 2，0-diff 校验通过）；`parallelogram`（`confirm_v2`）：WinAcc `77.35%`、MacF1 `75.52%`、步骤对齐 `100%`、`F1@0.25 63.41%`、`F1@0.50 48.78%`；`hooke_spring`（`wave1_blind`）：WinAcc `83.97%`、步骤对齐 `77.78%`、`F1@0.25 77.97%`（`confirm_v2` 步骤对齐 `83.33%`、`F1@0.50 30.77%`） |
+| `backend/models/wetlab-specialist/` | `dna`, `thermodynamics`, `titration` | `LAB_WETLAB_MODEL=wave2_heads` | 旧版 2 条盲测参考（已由下方 Wave 4 四模态 + V-JEPA 2 专项包取代，保留作一键回滚） |
+| `backend/models/wetlab-v5-wave4/` | `dna`, `thermodynamics`, `titration` | `LAB_WETLAB_MODEL=wave4_v5`（`start-demo.cmd` 默认启用） | Wave 4 新增 48 条独立 UP 主实拍（共 59 条湿实验训练集），0-diff 一致性校验通过；`confirm_v2`：`thermodynamics` WinAcc `63.83%` / GrdStp `83.33%` / `F1@0.50 47.37%`；`dna` WinAcc `56.72%` / GrdStp `76.00%` / `F1@0.50 44.44%`（`wave2_blind` WinAcc `66.25%` / GrdStp `90.00%`）；`titration` `wave2_blind` WinAcc `78.84%` / GrdStp `87.50%`（`confirm_v2` GrdStp `87.50%`） |
+| `backend/models/microscope-specialist/` | `microscope` | `LAB_MICROSCOPE_MODEL=wave3_heads` | 旧版 2 条盲测参考（保留作一键回滚） |
+| `backend/models/microscope-v5-wave5/` | `microscope` | `LAB_MICROSCOPE_MODEL=wave5_v5`（`start-demo.cmd` 默认启用） | Wave 5 实拍（19 条）+ 200 条 Blender 3D 仿真联合训练（四模态 + V-JEPA 2，0-diff 校验通过）；`confirm_v2`：WinAcc `72.24%`、MacF1 `54.70%`、步骤对齐 `90.00%`、`F1@0.25 74.19%`、`F1@0.50 54.84%`、`Edit 79.50%`（`wave3_blind` 步骤对齐 `100%`、`F1@0.50 56.00%`） |
+| `backend/models/optics-v5-wave6/` | `optics` | `LAB_OPTICS_MODEL=wave6_v5`（`start-demo.cmd` 默认启用） | Wave 6 实拍 + 200 条 Blender 3D 光学插针仿真联合训练（四模态 + V-JEPA 2，0-diff 校验通过）；`wave3_blind`：WinAcc `68.83%`、MacF1 `54.80%`、步骤对齐 `100%`、`F1@0.50 30.77%` |
+| `backend/models/chem-v5-wave7/` | `redox`, `organic`, `precipitation` | `LAB_CHEM_MODEL=wave7_v5`（`start-demo.cmd` 默认启用） | Wave 7 扩采至 64 条化学实拍（四模态 + V-JEPA 2，0-diff 校验通过）；`organic` WinAcc `62.21%` / `F1@0.50 31.82%`；`precipitation` WinAcc `72.45%` / `Edit 70.00%`；`redox` 步骤对齐 `100%` / `F1@0.50 23.08%` |
+| `backend/models/bio-v5-wave7/` | `enzyme`, `cell` | `LAB_BIO_MODEL=wave7_v5`（`start-demo.cmd` 默认启用） | Wave 7 扩采至 26 条生物实拍（四模态 + V-JEPA 2，0-diff 校验通过）；`enzyme` WinAcc `76.14%` / 步骤对齐 `87.50%` / `F1@0.25 66.67%` / `F1@0.50 60.00%`；`cell` WinAcc `71.70%` / `F1@0.25 66.67%` / `F1@0.50 50.98%` / `Edit 63.33%` |
+
+### 路由优先级、动态提示与回退开关
+
+- **严格三层优先级**：`单项显式配置（LAB_*_MODEL）` → `总开关 LAB_ENABLE_SPECIALISTS=1` → `默认 universal`（生产环境默认关闭；本地 `start-demo.cmd` 默认注入 `LAB_ENABLE_SPECIALISTS=1`）。
+  - 在 20 条全新独立 UP 主确认集（`confirm_v2`）上，`parallelogram`（`F1@0.50 20.8%→40.0%`）、`thermodynamics`（6 项全涨，`GrdStp 58.3%→75.0%`）、`dna`（`GrdStp 60.0%→72.0%`，`F1@0.50 -2.14pp`）、`titration`（`GrdStp 62.5%→87.5%`，`Edit -7.46pp`）、`microscope`（`GrdStp 80.0%→85.0%`，`Edit -6.72pp`）均保持正向步骤对齐；`hooke_spring` 虽然 `F1@0.50` 从 `15.4%` 涨至 `35.9%`，但 `GrdStp` 出现 `66.7%→50.0%` 波动，因此 `LAB_ENABLE_SPECIALISTS=1` 默认不自动开启 `hooke_spring`（需显式设 `LAB_HOOKE_SPRING_MODEL=wave3c_heads` 或 `LAB_PHYSICS_FORCE_MODEL=wave3c_heads` 单独启用）。
+  - 任意单项显式设为 `universal`（或 `0`/`off`）即可单独回滚该项；非法值或权重包不完整时自动安全回退 `universal` 并记日志。
+- **其余实验零干扰**：`cell`、`optics`、`enzyme`、`organic`、`precipitation`、`redox` 及生化 5 项均不受上述开关影响，保持原通用模型。
+- **界面参考指标跟随实际运行模型**：`backend/experiment_inference.py` 在 `modelInfo` 中写入实际命中的 `specialistModelId` 与 `decoder`，`backend/experiment_evaluation.py` 据此从对应 `DEPLOYMENT.json` 读取离线评测参考；回退通用模型时自动显示通用说明。
+- **推理加速回退开关**：如需对比旧路径，可设 `LAB_FAST_SINGLE_PASS=0`（关闭单遍解码）或 `LAB_HAND_BOX_BACKEND=mediapipe`（回退 CPU MediaPipe 手部检测）。
+
+验证命令：
+
+```powershell
+.\.venv-vla\Scripts\pytest.exe -q backend/test_specialist_master_switch.py backend/test_microscope_routing.py backend/test_physics_force_routing.py backend/test_wetlab_routing.py backend/test_electricity_routing.py backend/test_experiment_evaluation.py
+```
+
+---
+
 ## 2026-10-31：恢复模型自动评分（当前行为）
 
 用户要求恢复模型评分。支持的实验提交后直接识别视频并计算步骤分数、顺序扣分和总分，不再以教师逐项确认为出分条件。人工改分保留为可选功能。

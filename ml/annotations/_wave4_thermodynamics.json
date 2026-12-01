@@ -1,0 +1,146 @@
+{
+  "experiment": "thermodynamics",
+  "videos": [
+    {
+      "bvid": "BV1jk4y1e7fB",
+      "uploader": "panda锋哥",
+      "duration_s": 255.3,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\thermodynamics\\raw\\BV1jk4y1e7fB.mp4",
+      "segments": [
+        [45.0, 60.0, "weigh"],
+        [60.0, 85.0, "pour_transfer"],
+        [85.0, 90.0, "weigh"],
+        [150.0, 155.0, "read_instrument"],
+        [155.0, 170.0, "heat"],
+        [170.0, 190.0, "read_instrument"]
+      ]
+    },
+    {
+      "bvid": "BV1Y9vAziELA",
+      "uploader": "bili_19883051874",
+      "duration_s": 184.3,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\thermodynamics\\raw\\BV1Y9vAziELA.mp4",
+      "segments": [
+        [65.0, 100.0, "heat"]
+      ]
+    },
+    {
+      "bvid": "BV1vZ4y1S7vS",
+      "uploader": "物理物理刘老师",
+      "duration_s": 180.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\thermodynamics\\raw\\BV1vZ4y1S7vS.mp4",
+      "segments": [
+        [5.0, 15.0, "weigh"],
+        [15.0, 20.0, "pour_transfer"],
+        [55.0, 125.0, "heat"],
+        [155.0, 180.6, "read_instrument"]
+      ]
+    },
+    {
+      "bvid": "BV1ch4y1v7X1",
+      "uploader": "江中鱼泉",
+      "duration_s": 273.9,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\thermodynamics\\raw\\BV1ch4y1v7X1.mp4",
+      "segments": [
+        [10.0, 55.0, "heat"],
+        [55.0, 95.0, "read_instrument"],
+        [95.0, 130.0, "heat"],
+        [130.0, 180.0, "read_instrument"]
+      ]
+    },
+    {
+      "bvid": "BV1cp4y1V7XG",
+      "uploader": "lheyhs",
+      "duration_s": 167.3,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\thermodynamics\\raw\\BV1cp4y1V7XG.mp4",
+      "segments": [
+        [0.0, 35.0, "weigh"],
+        [35.0, 45.0, "read_instrument"],
+        [75.0, 105.0, "heat"],
+        [105.0, 135.0, "read_instrument"],
+        [135.0, 145.0, "heat"],
+        [145.0, 165.0, "read_instrument"]
+      ]
+    },
+    {
+      "bvid": "BV18c411y73P",
+      "uploader": "荆棘树下",
+      "duration_s": 331.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\thermodynamics\\raw\\BV18c411y73P.mp4",
+      "segments": [
+        [15.0, 25.0, "weigh"],
+        [25.0, 40.0, "pour_transfer"],
+        [40.0, 50.0, "weigh"],
+        [65.0, 80.0, "heat"],
+        [80.0, 105.0, "read_instrument"],
+        [110.0, 125.0, "heat"],
+        [125.0, 160.0, "read_instrument"]
+      ]
+    },
+    {
+      "bvid": "BV1Ny4y1T7kD",
+      "uploader": "wl-lkh",
+      "duration_s": 244.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\thermodynamics\\raw\\BV1Ny4y1T7kD.mp4",
+      "segments": [
+        [40.0, 70.0, "pour_transfer"],
+        [70.0, 80.0, "read_instrument"],
+        [80.0, 85.0, "heat"],
+        [85.0, 125.0, "read_instrument"],
+        [135.0, 140.0, "weigh"],
+        [140.0, 150.0, "read_instrument"],
+        [150.0, 160.0, "heat"],
+        [160.0, 180.0, "read_instrument"]
+      ]
+    },
+    {
+      "bvid": "BV1gg41197hA",
+      "uploader": "毛家珊物理",
+      "duration_s": 171.3,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\thermodynamics\\raw\\BV1gg41197hA.mp4",
+      "segments": [
+        [20.0, 60.0, "heat"],
+        [60.0, 105.0, "read_instrument"],
+        [105.0, 130.0, "heat"],
+        [130.0, 170.0, "read_instrument"]
+      ]
+    },
+    {
+      "bvid": "BV1T5411G7se",
+      "uploader": "喜欢你时天气晴-",
+      "duration_s": 114.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\thermodynamics\\raw\\BV1T5411G7se.mp4",
+      "segments": [
+        [15.0, 45.0, "read_instrument"],
+        [50.0, 75.0, "read_instrument"],
+        [80.0, 114.4, "read_instrument"]
+      ]
+    },
+    {
+      "bvid": "BV1vxhCzVEyK",
+      "uploader": "Hi_Phy",
+      "duration_s": 85.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\thermodynamics\\raw\\BV1vxhCzVEyK.mp4",
+      "segments": [
+        [0.0, 25.0, "weigh"],
+        [25.0, 35.0, "read_instrument"],
+        [35.0, 45.0, "heat"],
+        [45.0, 60.0, "read_instrument"],
+        [60.0, 70.0, "heat"],
+        [70.0, 85.4, "read_instrument"]
+      ]
+    },
+    {
+      "bvid": "BV1LH4y127eS",
+      "uploader": "毛球球的毛线线",
+      "duration_s": 155.5,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave4-wetlab-boost-20261129\\thermodynamics\\raw\\BV1LH4y127eS.mp4",
+      "segments": [
+        [65.0, 75.0, "weigh"],
+        [75.0, 105.0, "heat"],
+        [110.0, 125.0, "heat"],
+        [125.0, 130.0, "read_instrument"]
+      ]
+    }
+  ]
+}

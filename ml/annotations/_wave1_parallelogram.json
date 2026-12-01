@@ -1,0 +1,54 @@
+{
+  "experiment": "parallelogram",
+  "keep_count": 2,
+  "reject_count": 18,
+  "rejected": {
+    "BV11e4y1p7yk": "Wrong experiment: elementary math lesson cutting paper to derive parallelogram area (S=ah), no physics apparatus",
+    "BV1BW4y1p7rm": "Wrong experiment: cutting string/spring with hanging spheres (instantaneous acceleration), no board/paper/spring dynamometers",
+    "BV1CcsozLEZF": "Whiteboard lecture screen-recording on Hooke's law (F-x/F-l graphs), no physical apparatus or hands",
+    "BV1CY4y1z7Qn": "Wrong experiment: lever balance experiment with weights and single spring scale",
+    "BV1dD421H7Lu": "Wrong experiment: convex lens imaging on optical bench",
+    "BV1fo6cBeEFR": "PPT exam question walkthrough with talking head inset, no physical camera footage or hands",
+    "BV1ge411U7Dw": "2D cartoon animation (virtual illustration), no real physical camera footage or visible hands",
+    "BV1GV411W7z5": "Wrong experiment: electrical circuit (current vs voltage / Ohm's law)",
+    "BV1gwsB6XEFR": "3D virtual simulation of parallelogram of forces, no real physical camera footage or visible hands",
+    "BV1j2hHzJENB": "2D cartoon animation on free-fall motion, wrong experiment and no real camera footage",
+    "BV1K4Yp6fEns": "Wrong experiment: measuring weight of everyday objects with a single handheld spring scale",
+    "BV1MT4y1T7ts": "Wrong experiment: magnetic force on a current-carrying coil (U-magnet and power supply)",
+    "BV1P44y1T7HS": "Digital blackboard lecture on force analysis of a person on an escalator, no physical apparatus or hands",
+    "BV1pS4y167xr": "Whiteboard classroom lecture on 3D coordinate axes / right-hand rule, wrong topic and no apparatus",
+    "BV1Qd4y1k7r9": "PPT exam question walkthrough (cable-stayed bridge tower forces), no physical apparatus or hands",
+    "BV1va4y1c7ZB": "Wrong experiment: Hooke's law (spring extension vs hanging weights on rod)",
+    "BV1zq4y157jb": "Predominantly blackboard lecture (>85% teacher drawing on blackboard) and uses circular pulley demonstrator rather than rubber band and spring dynamometers",
+    "BV1zt7K6FEub": "PPT slides with talking head inset summarizing parallelogram experiment precautions, no real continuous physical execution"
+  },
+  "videos": [
+    {
+      "bvid": "BV1HJ41177To",
+      "split": "blind",
+      "duration_s": 164.9,
+      "local_path": "d:\\project_20260718_102644\\datasets\\wave1-physics-force-20261127\\parallelogram\\raw\\BV1HJ41177To.mp4",
+      "segments": [
+        [0.0, 48.0, "handle_equipment"],
+        [48.0, 103.0, "pull_scale"],
+        [103.0, 164.9, "write_record"]
+      ]
+    },
+    {
+      "bvid": "BV1vbzFYhEg4",
+      "split": "blind",
+      "duration_s": 266.6,
+      "local_path": "d:\\project_20260718_102644\\datasets\\wave1-physics-force-20261127\\parallelogram\\raw\\BV1vbzFYhEg4.mp4",
+      "segments": [
+        [0.0, 10.0, "background"],
+        [10.0, 51.0, "handle_equipment"],
+        [51.0, 99.0, "pull_scale"],
+        [99.0, 213.0, "write_record"],
+        [213.0, 219.0, "background"],
+        [219.0, 226.0, "handle_equipment"],
+        [226.0, 238.0, "pull_scale"],
+        [238.0, 266.6, "background"]
+      ]
+    }
+  ]
+}

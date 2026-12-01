@@ -1,0 +1,46 @@
+{
+  "experiment": "cell",
+  "videos": [
+    {
+      "bvid": "BV1ug4y1o7Qu",
+      "uploader": "青柠有点甜ss",
+      "duration_s": 250.3,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\cell\\raw\\BV1ug4y1o7Qu.mp4",
+      "segments": [
+        [42, 50, "drip_titrate"],
+        [50, 68, "fine_tools"],
+        [70, 82, "handle_equipment"],
+        [82, 90, "microscope_operate"],
+        [90, 100, "observe_result"],
+        [100, 105, "drip_titrate"],
+        [105, 130, "microscope_operate"],
+        [130, 135, "drip_titrate"],
+        [135, 150, "microscope_operate"],
+        [150, 175, "observe_result"],
+        [177, 185, "drip_titrate"],
+        [185, 205, "microscope_operate"],
+        [205, 220, "drip_titrate"],
+        [220, 230, "microscope_operate"],
+        [230, 248, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1nU4y1371U",
+      "uploader": "植物显微观察",
+      "duration_s": 304.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave3-expand-20261127\\cell\\raw\\BV1nU4y1371U.mp4",
+      "segments": [
+        [155, 170, "fine_tools"],
+        [170, 176, "handle_equipment"],
+        [176, 181, "microscope_operate"],
+        [181, 190, "observe_result"],
+        [190, 205, "drip_titrate"],
+        [205, 210, "microscope_operate"],
+        [210, 230, "observe_result"],
+        [230, 255, "drip_titrate"],
+        [255, 260, "microscope_operate"],
+        [260, 300, "observe_result"]
+      ]
+    }
+  ]
+}

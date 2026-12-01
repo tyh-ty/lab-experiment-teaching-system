@@ -40,37 +40,37 @@ export const SUBJECT_CONFIGS: Record<SubjectId, SubjectConfig> = {
         id: 'parallelogram',
         name: '验证力的平行四边形定则',
         description: '用两个弹簧测力计拉橡皮条，测合力验证平行四边形定则',
-        keySteps: ['固定白纸并描出橡皮条结点O', '双测力计拉橡皮条至O点', '记录两个分力的大小和方向', '单测力计拉橡皮条回O点', '记录合力大小和方向', '绘制力的平行四边形图示'],
+        keySteps: ['固定白纸与橡皮条', '用测力计把橡皮条拉到结点', '记录并绘制力的图示'],
       },
       {
         id: 'hooke_spring',
         name: '探究弹簧弹力与形变量的关系',
         description: '弹簧挂尺加槽码，探究弹力与形变量的关系（胡克定律）',
-        keySteps: ['竖直固定刻度尺并悬挂弹簧', '对齐零刻度线', '挂初始底码并等待静止', '逐次叠加槽码', '每次等待静止后记录读数', '整理数据验证胡克定律'],
+        keySteps: ['安装弹簧与刻度尺', '逐次挂上槽码', '读数并记录'],
       },
       {
         id: 'mechanics',
         name: '力学实验 - 单摆周期测量',
         description: '测量单摆周期并验证周期与摆长的关系',
-        keySteps: ['固定支架并悬挂摆球', '测量摆线长度', '将摆球拉至小角度 (<5°)', '释放摆球并计时', '记录30次以上周期', '计算重力加速度'],
+        keySteps: ['测量摆长', '测量摆球直径', '释放摆球并开始计时', '观察摆动并累计计时', '记录实验数据'],
       },
       {
         id: 'electricity',
         name: '电学实验 - 电路连接与测量',
         description: '使用万用表测量电压、电流并验证欧姆定律',
-        keySteps: ['检查器材完整性', '按电路图连接电路', '检查连线正确性', '闭合开关前确认量程', '读取并记录数据', '断开电路并整理器材'],
+        keySteps: ['连接电路', '调节仪器', '读取电表数据', '记录数据'],
       },
       {
         id: 'optics',
         name: '光学实验 - 折射率测量',
         description: '利用折射定律测量玻璃砖的折射率',
-        keySteps: ['放置玻璃砖并描边', '确定入射光线', '确定出射光线', '移除玻璃砖并连线', '测量入射角和折射角', '计算折射率'],
+        keySteps: ['放置玻璃砖', '插针确定光线', '连线测角并计算'],
       },
       {
         id: 'thermodynamics',
         name: '热学实验 - 比热容测量',
         description: '利用混合法测量金属的比热容',
-        keySteps: ['加热金属块至沸腾', '记录加热温度', '量热器中倒入冷水', '测量冷水质量和温度', '放入金属块并搅拌', '记录混合后温度'],
+        keySteps: ['称量样品和水', '加热样品', '倒入量热器混合', '读取温度'],
       },
     ],
   },
@@ -101,25 +101,25 @@ export const SUBJECT_CONFIGS: Record<SubjectId, SubjectConfig> = {
         id: 'titration',
         name: '酸碱中和滴定',
         description: '使用标准溶液滴定未知浓度的酸/碱溶液',
-        keySteps: ['检查滴定管并排气泡', '装入标准溶液并调零', '量取待测液于锥形瓶', '加入指示剂', '匀速滴定接近终点', '半滴操作至终点', '记录数据'],
+        keySteps: ['准备滴定管与待测液', '进行滴定', '读取刻度', '记录数据'],
       },
       {
         id: 'redox',
         name: '氧化还原反应',
         description: '观察并记录氧化还原反应现象',
-        keySteps: ['穿戴防护装备', '量取试剂', '按顺序加入反应物', '观察颜色变化', '记录反应现象', '处理废液'],
+        keySteps: ['量取并加入试剂', '观察反应现象', '记录现象'],
       },
       {
         id: 'precipitation',
         name: '沉淀反应实验',
         description: '通过沉淀反应鉴定离子',
-        keySteps: ['准备试管和试剂', '加入待测溶液', '滴加沉淀剂', '观察沉淀颜色和形态', '验证沉淀性质', '清洗和整理'],
+        keySteps: ['加入溶液', '观察沉淀', '过滤分离'],
       },
       {
         id: 'organic',
         name: '有机合成实验 - 乙酸乙酯制备',
         description: '通过酯化反应制备乙酸乙酯',
-        keySteps: ['组装反应装置', '加入乙醇和乙酸', '加入浓硫酸催化剂', '加热反应', '收集产物', '分离提纯', '称量产物'],
+        keySteps: ['组装与操作装置', '加入反应物', '加热反应', '观察与收集产物'],
       },
     ],
   },
@@ -155,25 +155,25 @@ export const SUBJECT_CONFIGS: Record<SubjectId, SubjectConfig> = {
         id: 'microscope',
         name: '显微镜操作 - 细胞观察',
         description: '使用显微镜观察洋葱表皮细胞',
-        keySteps: ['取镜安放', '对光调节', '放置玻片标本', '低倍镜观察', '高倍镜观察', '绘制细胞图', '整理归位'],
+        keySteps: ['取镜与放置玻片', '调节并观察', '显微图像', '绘图记录'],
       },
       {
         id: 'dna',
         name: 'DNA提取实验',
         description: '从植物组织中提取DNA',
-        keySteps: ['研磨植物组织', '加入裂解液', '水浴加热', '过滤分离', '加入冷乙醇', '收集DNA沉淀', '观察记录'],
+        keySteps: ['研磨与混合', '加入试剂', '过滤分离', '水浴加热', '观察结果'],
       },
       {
         id: 'cell',
-        name: '质壁分离与复原',
+        name: '植物细胞质壁分离及复原',
         description: '观察植物细胞的质壁分离及复原现象',
-        keySteps: ['制作洋葱表皮临时装片', '低倍镜观察正常细胞', '滴加高浓度蔗糖溶液', '观察质壁分离现象', '滴加清水', '观察质壁分离复原'],
+        keySteps: ['制作临时装片', '滴加溶液', '显微镜操作', '观察分离和复原现象'],
       },
       {
         id: 'enzyme',
-        name: '酶活性实验 - 探究温度影响',
+        name: '探究温度对酶活性的影响',
         description: '探究温度对酶活性的影响',
-        keySteps: ['准备试管和试剂', '设置温度梯度', '加入酶溶液', '加入底物', '计时观察', '记录反应速率', '数据分析'],
+        keySteps: ['加入酶和底物', '控制温度', '操作试管', '观察并记录'],
       },
     ],
   },
@@ -188,7 +188,7 @@ export function isValidSubject(subject: string): boolean {
 }
 
 export interface AnalysisResult {
-  overallScore: number;
+  overallScore: number | null;
   completenessScore: number;
   complianceScore: number;
   operationScore: number;

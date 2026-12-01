@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "root": "datasets/public-20261127-electricity-batch3",
+  "holdout": [
+    "BV1XYXfBJEHX",
+    "BV1D8411j7Q8"
+  ],
+  "splits": {
+    "train": [
+      "BV1Sp4y1b7JT",
+      "BV13j421o7c5",
+      "BV16JaL64Era",
+      "BV18A411q7T3"
+    ],
+    "dev_confirm": [
+      "BV1XYXfBJEHX",
+      "BV1D8411j7Q8"
+    ]
+  },
+  "metadata": {
+    "BV1Sp4y1b7JT": {
+      "split": "train",
+      "duration_s": 242.4,
+      "title": "用滑动变阻器改变小灯泡亮度",
+      "uploader": "校民讲物理",
+      "local_path": "d:\\project_20260718_102644\\datasets\\public-20261127-electricity-batch3\\raw\\BV1Sp4y1b7JT.mp4"
+    },
+    "BV13j421o7c5": {
+      "split": "train",
+      "duration_s": 169.2,
+      "title": "D4　用滑动变阻器改变小灯泡的亮度",
+      "uploader": "zzzhoubp",
+      "local_path": "d:\\project_20260718_102644\\datasets\\public-20261127-electricity-batch3\\raw\\BV13j421o7c5.mp4"
+    },
+    "BV16JaL64Era": {
+      "split": "train",
+      "duration_s": 171.4,
+      "title": "测定小灯泡的电功率",
+      "uploader": "雨过闻腥",
+      "local_path": "d:\\project_20260718_102644\\datasets\\public-20261127-electricity-batch3\\raw\\BV16JaL64Era.mp4"
+    },
+    "BV18A411q7T3": {
+      "split": "train",
+      "duration_s": 131.4,
+      "title": "【潮阳实验学校】探究电流与电阻的关系",
+      "uploader": "夕月不识帅酱",
+      "local_path": "d:\\project_20260718_102644\\datasets\\public-20261127-electricity-batch3\\raw\\BV18A411q7T3.mp4"
+    },
+    "BV1XYXfBJEHX": {
+      "split": "dev_confirm",
+      "duration_s": 225.9,
+      "title": "中考物理实验b：用滑动变阻器改变灯泡两端电压",
+      "uploader": "成龙不成虫",
+      "local_path": "d:\\project_20260718_102644\\datasets\\public-20261127-electricity-batch3\\raw\\BV1XYXfBJEHX.mp4"
+    },
+    "BV1D8411j7Q8": {
+      "split": "dev_confirm",
+      "duration_s": 318.9,
+      "title": "欧姆定律实验一电流与电压关系实验",
+      "uploader": "物理老杨永远young",
+      "local_path": "d:\\project_20260718_102644\\datasets\\public-20261127-electricity-batch3\\raw\\BV1D8411j7Q8.mp4"
+    }
+  },
+  "videos": {
+    "BV1Sp4y1b7JT": [
+      [0.0, 16.5, "background"],
+      [16.5, 40.5, "handle_equipment"],
+      [40.5, 91.5, "wire_connect"],
+      [91.5, 124.5, "adjust_instrument"],
+      [124.5, 127.5, "background"],
+      [127.5, 130.5, "adjust_instrument"],
+      [130.5, 148.5, "write_record"],
+      [148.5, 157.5, "adjust_instrument"],
+      [157.5, 163.5, "write_record"],
+      [163.5, 169.5, "adjust_instrument"],
+      [169.5, 175.5, "background"],
+      [175.5, 181.5, "write_record"],
+      [181.5, 184.5, "adjust_instrument"],
+      [184.5, 199.5, "background"],
+      [199.5, 217.5, "adjust_instrument"],
+      [217.5, 232.5, "wire_connect"],
+      [232.5, 238.5, "handle_equipment"],
+      [238.5, 242.4, "background"]
+    ],
+    "BV13j421o7c5": [
+      [0.0, 25.5, "background"],
+      [25.5, 52.5, "handle_equipment"],
+      [52.5, 76.5, "wire_connect"],
+      [76.5, 82.5, "adjust_instrument"],
+      [82.5, 109.5, "wire_connect"],
+      [109.5, 133.5, "adjust_instrument"],
+      [133.5, 145.5, "wire_connect"],
+      [145.5, 163.5, "handle_equipment"],
+      [163.5, 169.2, "background"]
+    ],
+    "BV16JaL64Era": [
+      [0.0, 7.5, "background"],
+      [7.5, 31.5, "handle_equipment"],
+      [31.5, 73.5, "wire_connect"],
+      [73.5, 76.5, "background"],
+      [76.5, 91.5, "adjust_instrument"],
+      [91.5, 97.5, "read_instrument"],
+      [97.5, 112.5, "adjust_instrument"],
+      [112.5, 118.5, "read_instrument"],
+      [118.5, 130.5, "adjust_instrument"],
+      [130.5, 136.5, "read_instrument"],
+      [136.5, 139.5, "background"],
+      [139.5, 142.5, "write_record"],
+      [142.5, 171.4, "background"]
+    ],
+    "BV18A411q7T3": [
+      [0.0, 25.5, "background"],
+      [25.5, 52.5, "wire_connect"],
+      [52.5, 55.5, "background"],
+      [55.5, 73.5, "adjust_instrument"],
+      [73.5, 76.5, "read_instrument"],
+      [76.5, 82.5, "background"],
+      [82.5, 85.5, "adjust_instrument"],
+      [85.5, 91.5, "wire_connect"],
+      [91.5, 103.5, "adjust_instrument"],
+      [103.5, 109.5, "read_instrument"],
+      [109.5, 121.5, "background"],
+      [121.5, 124.5, "adjust_instrument"],
+      [124.5, 131.4, "background"]
+    ],
+    "BV1XYXfBJEHX": [
+      [0.0, 1.5, "background"],
+      [1.5, 13.5, "handle_equipment"],
+      [13.5, 25.5, "background"],
+      [25.5, 43.5, "handle_equipment"],
+      [43.5, 46.5, "adjust_instrument"],
+      [46.5, 151.5, "wire_connect"],
+      [151.5, 154.5, "adjust_instrument"],
+      [154.5, 157.5, "wire_connect"],
+      [157.5, 175.5, "adjust_instrument"],
+      [175.5, 184.5, "read_instrument"],
+      [184.5, 190.5, "write_record"],
+      [190.5, 193.5, "background"],
+      [193.5, 196.5, "adjust_instrument"],
+      [196.5, 208.5, "wire_connect"],
+      [208.5, 223.5, "handle_equipment"],
+      [223.5, 225.9, "background"]
+    ],
+    "BV1D8411j7Q8": [
+      [0.0, 1.5, "background"],
+      [1.5, 34.5, "handle_equipment"],
+      [34.5, 115.5, "wire_connect"],
+      [115.5, 121.5, "background"],
+      [121.5, 124.5, "wire_connect"],
+      [124.5, 127.5, "background"],
+      [127.5, 130.5, "adjust_instrument"],
+      [130.5, 133.5, "background"],
+      [133.5, 139.5, "wire_connect"],
+      [139.5, 142.5, "read_instrument"],
+      [142.5, 148.5, "adjust_instrument"],
+      [148.5, 172.5, "background"],
+      [172.5, 175.5, "write_record"],
+      [175.5, 181.5, "read_instrument"],
+      [181.5, 202.5, "adjust_instrument"],
+      [202.5, 205.5, "write_record"],
+      [205.5, 208.5, "read_instrument"],
+      [208.5, 214.5, "adjust_instrument"],
+      [214.5, 220.5, "write_record"],
+      [220.5, 229.5, "adjust_instrument"],
+      [229.5, 235.5, "read_instrument"],
+      [235.5, 244.5, "write_record"],
+      [244.5, 262.5, "adjust_instrument"],
+      [262.5, 268.5, "read_instrument"],
+      [268.5, 271.5, "write_record"],
+      [271.5, 286.5, "adjust_instrument"],
+      [286.5, 289.5, "write_record"],
+      [289.5, 295.5, "adjust_instrument"],
+      [295.5, 304.5, "write_record"],
+      [304.5, 318.9, "background"]
+    ]
+  }
+}

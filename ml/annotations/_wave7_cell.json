@@ -1,0 +1,86 @@
+{
+  "experiment": "cell",
+  "videos": [
+    {
+      "bvid": "BV14P4y1b7pR",
+      "uploader": "寰宇微渺",
+      "duration_s": 274.5,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\cell\\raw\\BV14P4y1b7pR.mp4",
+      "segments": [
+        [0.0, 270.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1Gw4m1v7No",
+      "uploader": "大街蒲牢振金粉",
+      "duration_s": 176.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\cell\\raw\\BV1Gw4m1v7No.mp4",
+      "segments": [
+        [45.0, 65.0, "fine_tools"],
+        [65.0, 70.0, "handle_equipment"],
+        [70.0, 75.0, "microscope_operate"],
+        [75.0, 80.0, "observe_result"],
+        [80.0, 85.0, "microscope_operate"],
+        [85.0, 95.0, "drip_titrate"],
+        [95.0, 110.0, "observe_result"],
+        [115.0, 120.0, "drip_titrate"],
+        [120.0, 125.0, "microscope_operate"],
+        [125.0, 140.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1uf4y1D7pb",
+      "uploader": "草木皆旺",
+      "duration_s": 298.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\cell\\raw\\BV1uf4y1D7pb.mp4",
+      "segments": [
+        [50.0, 85.0, "fine_tools"],
+        [85.0, 95.0, "handle_equipment"],
+        [95.0, 145.0, "microscope_operate"],
+        [145.0, 150.0, "observe_result"],
+        [150.0, 160.0, "microscope_operate"],
+        [160.0, 165.0, "handle_equipment"],
+        [165.0, 175.0, "drip_titrate"],
+        [175.0, 180.0, "handle_equipment"],
+        [180.0, 210.0, "microscope_operate"],
+        [210.0, 215.0, "observe_result"],
+        [215.0, 230.0, "drip_titrate"],
+        [230.0, 235.0, "handle_equipment"],
+        [235.0, 260.0, "microscope_operate"],
+        [260.0, 265.0, "observe_result"],
+        [265.0, 298.4, "handle_equipment"]
+      ]
+    },
+    {
+      "bvid": "BV1nK4y177aU",
+      "uploader": "三点荥",
+      "duration_s": 155.4,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\cell\\raw\\BV1nK4y177aU.mp4",
+      "segments": [
+        [0.0, 10.0, "drip_titrate"],
+        [10.0, 105.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1QFWu6qEcs",
+      "uploader": "Gewuviz",
+      "duration_s": 95.5,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\cell\\raw\\BV1QFWu6qEcs.mp4",
+      "segments": [
+        [25.0, 40.0, "observe_result"],
+        [65.0, 80.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1ZK411S7bV",
+      "uploader": "小马同学1111",
+      "duration_s": 280.5,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\cell\\raw\\BV1ZK411S7bV.mp4",
+      "segments": [
+        [115.0, 125.0, "observe_result"],
+        [140.0, 150.0, "observe_result"],
+        [220.0, 265.0, "observe_result"]
+      ]
+    }
+  ]
+}

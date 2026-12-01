@@ -1,0 +1,45 @@
+{
+  "actions": [
+    "background",
+    "handle_equipment",
+    "pour_transfer",
+    "drip_titrate",
+    "stir_mix",
+    "filter",
+    "heat",
+    "weigh",
+    "read_instrument",
+    "adjust_instrument",
+    "microscope_operate",
+    "write_record",
+    "observe_result",
+    "ph_paper",
+    "solid_handling",
+    "fine_tools",
+    "chromatography",
+    "tlc",
+    "measure_length",
+    "measure_diameter",
+    "release_timing",
+    "observe_timing",
+    "pull_scale",
+    "hang_weight",
+    "wire_connect",
+    "insert_pin"
+  ],
+  "arch": "universal_v5_vjepa2",
+  "dilations": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "seeds": [
+    20261102,
+    20261103,
+    20261104,
+    20261105,
+    20261106
+  ]
+}

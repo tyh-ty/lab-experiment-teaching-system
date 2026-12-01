@@ -1,0 +1,56 @@
+{
+ "source": "output/accuracy-bottleneck-20261102-claude/selection.json",
+ "source_sha256": "1f7c0791622525ccb84591cc7bfe6dcd2b1e9bc9ff7e1606d3911fb541759a58",
+ "selected": {
+  "smoothing_windows": 1,
+  "background_bias": 0.0,
+  "minimum_confidence": 0.4,
+  "minimum_segment_seconds": 1.0
+ },
+ "legacy": {
+  "smoothing_windows": 5,
+  "background_bias": 0.0,
+  "minimum_confidence": 0.5,
+  "minimum_segment_seconds": 2.0
+ },
+ "mstcn2_calibrated": {
+  "smoothing_windows": 5,
+  "background_bias": 0.0,
+  "minimum_confidence": 0.4,
+  "minimum_segment_seconds": 1.0
+ },
+ "scenes": {
+  "mechanics": {
+   "recipe": {
+    "smoothing_windows": "current",
+    "background_bias": "selected",
+    "minimum_confidence": "selected",
+    "minimum_segment_seconds": "selected"
+   },
+   "values": {
+    "smoothing_windows": 5,
+    "background_bias": 0.0,
+    "minimum_confidence": 0.4,
+    "minimum_segment_seconds": 1.0
+   }
+  },
+  "default": {
+   "recipe": {
+    "smoothing_windows": "selected",
+    "background_bias": "selected",
+    "minimum_confidence": "selected",
+    "minimum_segment_seconds": "selected"
+   },
+   "values": {
+    "smoothing_windows": 1,
+    "background_bias": 0.0,
+    "minimum_confidence": 0.4,
+    "minimum_segment_seconds": 1.0
+   }
+  }
+ },
+ "scene_preset": "mechanics_only",
+ "served": "legacy",
+ "note": "Generated from selection.json by ml/postprocess_defaults.py; do not edit by hand. 'served' 决定线上默认：legacy=不改线上，selected=CV 新常数，scene=按场景组合；'scene_preset' 决定场景规则：mechanics_only / uniform。",
+ "contract_sha256": "cc7a4ef688fa3497b99e0938b41ac9aeadd7c45fb2ccce35c94ed5d8e99aa7ae"
+}

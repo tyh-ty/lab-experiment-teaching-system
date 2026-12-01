@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>面向实验教学的具身感知-交互-评价系统</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+        background: #f8fafc;
+        color: #0f172a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      main {
+        width: min(620px, 100%);
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        background: #ffffff;
+        padding: 32px;
+        box-shadow: 0 12px 32px rgb(15 23 42 / 8%);
+      }
+
+      header {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .mark {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+        place-items: center;
+        border-radius: 8px;
+        background: #0f5fc2;
+        color: white;
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 20px;
+        line-height: 1.45;
+      }
+
+      .subtitle {
+        margin: 6px 0 0;
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .status {
+        margin-top: 28px;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 16px;
+        background: #f8fafc;
+      }
+
+      .status-line {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #94a3b8;
+      }
+
+      .dot.online {
+        background: #16a34a;
+      }
+
+      .dot.offline {
+        background: #dc2626;
+      }
+
+      #detail {
+        margin: 8px 0 0 18px;
+        color: #64748b;
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 22px;
+      }
+
+      button,
+      a {
+        display: inline-flex;
+        min-height: 40px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 7px;
+        padding: 0 16px;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .primary {
+        border: 1px solid #0f5fc2;
+        background: #0f5fc2;
+        color: white;
+      }
+
+      .secondary {
+        border: 1px solid #cbd5e1;
+        background: white;
+        color: #334155;
+      }
+
+      .note {
+        margin: 24px 0 0;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 18px;
+        color: #64748b;
+        font-size: 13px;
+        line-height: 1.8;
+      }
+
+      code {
+        border-radius: 4px;
+        background: #e2e8f0;
+        padding: 2px 5px;
+        color: #334155;
+      }
+
+      @media (max-width: 520px) {
+        main {
+          padding: 22px;
+        }
+
+        h1 {
+          font-size: 17px;
+        }
+
+        .actions > * {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="mark" aria-hidden="true">实</div>
+        <div>
+          <h1>面向实验教学的具身感知-交互-评价系统</h1>
+          <p class="subtitle">本文件用于检测并打开本机运行的系统网页。</p>
+        </div>
+      </header>
+
+      <section class="status" aria-live="polite">
+        <div class="status-line">
+          <span id="dot" class="dot"></span>
+          <span id="statusText">正在检测本地服务...</span>
+        </div>
+        <p id="detail">目标地址：http://localhost:5000</p>
+      </section>
+
+      <div class="actions">
+        <a class="primary" href="http://localhost:5000">打开系统</a>
+        <button class="secondary" type="button" onclick="checkServer()">重新检测</button>
+      </div>
+
+      <p class="note">
+        如果服务未启动，请回到当前文件夹，双击 <code>start-system.cmd</code>（或 <code>启动系统.cmd</code>）。
+        首次运行需要联网安装依赖。浏览器出于安全限制，不能直接从 HTML 文件启动本地程序。
+      </p>
+    </main>
+
+    <script>
+      const appUrl = 'http://localhost:5000';
+      const dot = document.getElementById('dot');
+      const statusText = document.getElementById('statusText');
+      const detail = document.getElementById('detail');
+
+      function setStatus(state, text, description) {
+        dot.className = `dot ${state}`;
+        statusText.textContent = text;
+        detail.textContent = description;
+      }
+
+      function checkServer() {
+        setStatus('', '正在检测本地服务...', `目标地址：${appUrl}`);
+        const probe = new Image();
+        let completed = false;
+
+        const finish = (online) => {
+          if (completed) return;
+          completed = true;
+          if (online) {
+            setStatus('online', '系统已启动', '正在打开系统网页...');
+            window.setTimeout(() => window.location.replace(appUrl), 350);
+          } else {
+            setStatus(
+              'offline',
+              '系统尚未启动',
+              '请在项目文件夹中双击“start-system.cmd”，然后重新检测。'
+            );
+          }
+        };
+
+        const timeout = window.setTimeout(() => finish(false), 1800);
+        probe.onload = () => {
+          window.clearTimeout(timeout);
+          finish(true);
+        };
+        probe.onerror = () => {
+          window.clearTimeout(timeout);
+          finish(false);
+        };
+        probe.src = `${appUrl}/favicon.ico?check=${Date.now()}`;
+      }
+
+      checkServer();
+    </script>
+  </body>
+</html>

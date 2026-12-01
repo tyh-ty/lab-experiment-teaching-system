@@ -1,0 +1,264 @@
+{
+  "experiment": "organic",
+  "videos": [
+    {
+      "bvid": "BV1QE411b7FB",
+      "uploader": "天青夏妖",
+      "duration_s": 87.1,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\organic\\raw\\BV1QE411b7FB.mp4",
+      "segments": [
+        [5.0, 15.0, "handle_equipment"],
+        [15.0, 25.0, "heat"],
+        [25.0, 30.0, "pour_transfer"],
+        [30.0, 55.0, "heat"],
+        [60.0, 85.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1BGbLzhEEF",
+      "uploader": "一只软萌的小星野",
+      "duration_s": 90.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\organic\\raw\\BV1BGbLzhEEF.mp4",
+      "segments": [
+        [0.0, 35.0, "pour_transfer"],
+        [35.0, 55.0, "handle_equipment"],
+        [55.0, 70.0, "pour_transfer"],
+        [70.0, 80.0, "heat"],
+        [80.0, 90.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1Ek4y1C7Xn",
+      "uploader": "LF实验室化学部",
+      "duration_s": 92.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\organic\\raw\\BV1Ek4y1C7Xn.mp4",
+      "segments": [
+        [5.0, 65.0, "pour_transfer"],
+        [65.0, 90.0, "heat"],
+        [90.0, 92.6, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1qT4y1J7zB",
+      "uploader": "木鱼荏苒",
+      "duration_s": 112.2,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\organic\\raw\\BV1qT4y1J7zB.mp4",
+      "segments": [
+        [10.0, 35.0, "handle_equipment"],
+        [50.0, 80.0, "heat"],
+        [90.0, 100.0, "pour_transfer"],
+        [100.0, 112.2, "heat"]
+      ]
+    },
+    {
+      "bvid": "BV1Q14y1h72W",
+      "uploader": "魅惑乌米玲",
+      "duration_s": 66.3,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\organic\\raw\\BV1Q14y1h72W.mp4",
+      "segments": [
+        [0.0, 66.3, "handle_equipment"]
+      ]
+    },
+    {
+      "bvid": "BV1MZErz8ExJ",
+      "uploader": "门捷列夫实验室",
+      "duration_s": 153.5,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\organic\\raw\\BV1MZErz8ExJ.mp4",
+      "segments": [
+        [5.0, 10.0, "pour_transfer"],
+        [10.0, 55.0, "observe_result"],
+        [55.0, 85.0, "pour_transfer"],
+        [85.0, 120.0, "heat"],
+        [120.0, 135.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1o7y7Y8ENH",
+      "uploader": "这不是氮",
+      "duration_s": 213.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\organic\\raw\\BV1o7y7Y8ENH.mp4",
+      "segments": [
+        [5.0, 30.0, "pour_transfer"],
+        [30.0, 50.0, "handle_equipment"],
+        [50.0, 70.0, "pour_transfer"],
+        [70.0, 110.0, "heat"],
+        [110.0, 125.0, "handle_equipment"],
+        [125.0, 175.0, "pour_transfer"],
+        [175.0, 195.0, "handle_equipment"],
+        [195.0, 210.0, "pour_transfer"]
+      ]
+    },
+    {
+      "bvid": "BV1hd4y1p71m",
+      "uploader": "精英呆鸡",
+      "duration_s": 265.5,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\organic\\raw\\BV1hd4y1p71m.mp4",
+      "segments": [
+        [15.0, 45.0, "pour_transfer"],
+        [45.0, 55.0, "handle_equipment"],
+        [55.0, 60.0, "heat"],
+        [60.0, 70.0, "handle_equipment"],
+        [70.0, 105.0, "heat"],
+        [105.0, 110.0, "observe_result"],
+        [110.0, 240.0, "pour_transfer"],
+        [240.0, 250.0, "heat"],
+        [250.0, 255.0, "observe_result"],
+        [255.0, 265.5, "pour_transfer"]
+      ]
+    },
+    {
+      "bvid": "BV1e6ypzJEZ1",
+      "uploader": "ghjiyddxvhyf",
+      "duration_s": 243.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\organic\\raw\\BV1e6ypzJEZ1.mp4",
+      "segments": [
+        [20.0, 60.0, "handle_equipment"],
+        [60.0, 85.0, "pour_transfer"],
+        [105.0, 150.0, "pour_transfer"],
+        [150.0, 165.0, "handle_equipment"],
+        [165.0, 175.0, "heat"],
+        [175.0, 190.0, "pour_transfer"],
+        [190.0, 195.0, "observe_result"],
+        [195.0, 225.0, "pour_transfer"],
+        [225.0, 243.6, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1Gq4y1B7aZ",
+      "uploader": "钨铑合金",
+      "duration_s": 96.7,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\organic\\raw\\BV1Gq4y1B7aZ.mp4",
+      "segments": [
+        [10.0, 15.0, "handle_equipment"],
+        [15.0, 35.0, "heat"],
+        [35.0, 45.0, "handle_equipment"],
+        [45.0, 60.0, "heat"],
+        [60.0, 65.0, "pour_transfer"],
+        [65.0, 70.0, "observe_result"],
+        [70.0, 75.0, "pour_transfer"],
+        [75.0, 80.0, "observe_result"],
+        [80.0, 90.0, "heat"],
+        [90.0, 96.7, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV17GA8zqEfC",
+      "uploader": "臧椋Sturnus",
+      "duration_s": 216.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\organic\\raw\\BV17GA8zqEfC.mp4",
+      "segments": [
+        [25.0, 55.0, "pour_transfer"],
+        [55.0, 65.0, "handle_equipment"],
+        [65.0, 100.0, "heat"],
+        [100.0, 185.0, "pour_transfer"],
+        [185.0, 200.0, "observe_result"],
+        [200.0, 210.0, "pour_transfer"]
+      ]
+    },
+    {
+      "bvid": "BV1fD421A7Uc",
+      "uploader": "Jones_Steve",
+      "duration_s": 79.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\organic\\raw\\BV1fD421A7Uc.mp4",
+      "segments": [
+        [0.0, 20.0, "heat"],
+        [35.0, 75.0, "pour_transfer"],
+        [75.0, 79.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1Fg1FB1Eia",
+      "uploader": "好失望几",
+      "duration_s": 211.2,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\organic\\raw\\BV1Fg1FB1Eia.mp4",
+      "segments": [
+        [0.0, 20.0, "pour_transfer"],
+        [20.0, 30.0, "handle_equipment"],
+        [30.0, 95.0, "heat"],
+        [95.0, 115.0, "observe_result"],
+        [115.0, 125.0, "pour_transfer"],
+        [125.0, 135.0, "observe_result"],
+        [135.0, 190.0, "pour_transfer"],
+        [190.0, 211.2, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1GBja6sE8o",
+      "uploader": "小Fe讲化学",
+      "duration_s": 356.7,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\organic\\raw\\BV1GBja6sE8o.mp4",
+      "segments": [
+        [10.0, 65.0, "pour_transfer"],
+        [70.0, 90.0, "pour_transfer"],
+        [90.0, 130.0, "handle_equipment"],
+        [145.0, 195.0, "handle_equipment"],
+        [195.0, 225.0, "pour_transfer"],
+        [225.0, 265.0, "heat"],
+        [265.0, 300.0, "pour_transfer"]
+      ]
+    },
+    {
+      "bvid": "BV1Hpjo6kEkJ",
+      "uploader": "知不识学宝钗",
+      "duration_s": 202.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\organic\\raw\\BV1Hpjo6kEkJ.mp4",
+      "segments": [
+        [15.0, 20.0, "handle_equipment"],
+        [20.0, 25.0, "heat"],
+        [25.0, 55.0, "observe_result"],
+        [55.0, 65.0, "handle_equipment"],
+        [65.0, 95.0, "heat"],
+        [95.0, 115.0, "observe_result"],
+        [135.0, 160.0, "pour_transfer"],
+        [160.0, 185.0, "heat"],
+        [185.0, 200.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV16zM369EyH",
+      "uploader": "随风飘舞的实验",
+      "duration_s": 233.3,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\organic\\raw\\BV16zM369EyH.mp4",
+      "segments": [
+        [0.0, 30.0, "handle_equipment"],
+        [30.0, 75.0, "heat"],
+        [75.0, 100.0, "handle_equipment"],
+        [100.0, 125.0, "pour_transfer"],
+        [125.0, 135.0, "observe_result"],
+        [135.0, 230.0, "pour_transfer"],
+        [230.0, 233.3, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1mQz4Y8EA4",
+      "uploader": "猫猫-Katze",
+      "duration_s": 142.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\organic\\raw\\BV1mQz4Y8EA4.mp4",
+      "segments": [
+        [0.0, 15.0, "pour_transfer"],
+        [15.0, 20.0, "handle_equipment"],
+        [20.0, 35.0, "pour_transfer"],
+        [35.0, 55.0, "handle_equipment"],
+        [55.0, 60.0, "pour_transfer"],
+        [60.0, 65.0, "handle_equipment"],
+        [65.0, 95.0, "heat"],
+        [95.0, 100.0, "observe_result"],
+        [100.0, 135.0, "pour_transfer"],
+        [135.0, 140.0, "observe_result"]
+      ]
+    },
+    {
+      "bvid": "BV1Z1eQ6AEwq",
+      "uploader": "SunSF_孙师傅",
+      "duration_s": 132.1,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave7-chembio-20261130\\organic\\raw\\BV1Z1eQ6AEwq.mp4",
+      "segments": [
+        [25.0, 35.0, "handle_equipment"],
+        [35.0, 85.0, "pour_transfer"],
+        [90.0, 115.0, "handle_equipment"],
+        [115.0, 125.0, "heat"],
+        [125.0, 132.1, "observe_result"]
+      ]
+    }
+  ]
+}

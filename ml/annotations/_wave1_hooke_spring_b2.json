@@ -1,0 +1,97 @@
+{
+  "experiment": "hooke_spring",
+  "keep_count": 3,
+  "reject_count": 13,
+  "rejected": {
+    "BV1ixxpeyEwd": ">75% PPT slides and no visible hands anywhere in the video",
+    "BV1dz4y1Z76Z": "30s truncated preview (duration_s=30.0 < 45) and no visible hands",
+    "BV1Rz411i72s": ">40% PPT/data slides (~46%: 0-17s, 34-50s, 121-171s)",
+    "BV1qG411B79V": "100% static blackboard lecture, no physical experiment or hands",
+    "BV1ybmKBCEiq": "Digital rotary motion & force sensor with Graphical Analysis software screen recording; no vertical ruler/scale or hanging slotted weights",
+    "BV1c5JZ6mEbf": "No visible hands anywhere (stop-motion/cropped shots) and >45% data table/plot slides",
+    "BV11Q4y1H7DK": "Duplicate of BV1c5JZ6mEbf; no visible hands and >50% data table/plot slides",
+    "BV1fm41117XN": ">55% full-screen PPT slides (0-62s, 185-291.5s) and middle section is mostly PPT table with minimal visible hands",
+    "BV1Umn4zoEyx": "DIS digital/ultrasonic sensor setup with software UI; no vertical ruler/scale or hanging slotted weights",
+    "BV1hvx96uE3R": "100% lecture slides/diagrams on dark background, no physical camera footage or hands",
+    "BV1624y167uQ": "2D cartoon animation (乐乐课堂), no real camera footage or hands",
+    "BV1Nk4y1h7Kj": "Virtual physics simulation software + anime end card, no real camera footage or hands",
+    "BV1YNjP6VEVr": "100% PPT error-analysis lecture with talking-head inset, no physical experiment footage"
+  },
+  "videos": [
+    {
+      "bvid": "BV165411G7Vr",
+      "split": "dev",
+      "duration_s": 148.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave1-physics-force-batch2-20261127\\hooke_spring\\raw\\BV165411G7Vr.mp4",
+      "segments": [
+        [0.0, 19.0, "background"],
+        [19.0, 31.0, "handle_equipment"],
+        [31.0, 45.0, "background"],
+        [45.0, 50.0, "read_instrument"],
+        [50.0, 52.0, "background"],
+        [52.0, 54.0, "hang_weight"],
+        [54.0, 58.0, "read_instrument"],
+        [58.0, 63.0, "background"],
+        [63.0, 69.0, "hang_weight"],
+        [69.0, 73.0, "read_instrument"],
+        [73.0, 81.0, "hang_weight"],
+        [81.0, 83.0, "background"],
+        [83.0, 87.0, "read_instrument"],
+        [87.0, 91.0, "background"],
+        [91.0, 94.0, "hang_weight"],
+        [94.0, 102.0, "read_instrument"],
+        [102.0, 104.0, "background"],
+        [104.0, 108.0, "hang_weight"],
+        [108.0, 111.0, "read_instrument"],
+        [111.0, 119.0, "background"],
+        [119.0, 142.0, "write_record"],
+        [142.0, 148.6, "background"]
+      ]
+    },
+    {
+      "bvid": "BV1JP4y1a7hh",
+      "split": "dev",
+      "duration_s": 208.8,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave1-physics-force-batch2-20261127\\hooke_spring\\raw\\BV1JP4y1a7hh.mp4",
+      "segments": [
+        [0.0, 27.0, "background"],
+        [27.0, 40.0, "handle_equipment"],
+        [40.0, 42.0, "background"],
+        [42.0, 47.0, "hang_weight"],
+        [47.0, 50.0, "read_instrument"],
+        [50.0, 57.0, "hang_weight"],
+        [57.0, 60.0, "read_instrument"],
+        [60.0, 66.0, "hang_weight"],
+        [66.0, 74.0, "read_instrument"],
+        [74.0, 80.0, "hang_weight"],
+        [80.0, 85.0, "read_instrument"],
+        [85.0, 90.0, "hang_weight"],
+        [90.0, 93.0, "read_instrument"],
+        [93.0, 99.0, "hang_weight"],
+        [99.0, 101.0, "background"],
+        [101.0, 151.0, "write_record"],
+        [151.0, 156.0, "background"],
+        [156.0, 177.0, "write_record"],
+        [177.0, 195.0, "background"],
+        [195.0, 201.0, "write_record"],
+        [201.0, 208.8, "background"]
+      ]
+    },
+    {
+      "bvid": "BV12e411E7MR",
+      "split": "train",
+      "duration_s": 246.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave1-physics-force-batch2-20261127\\hooke_spring\\raw\\BV12e411E7MR.mp4",
+      "segments": [
+        [0.0, 97.0, "background"],
+        [97.0, 120.0, "handle_equipment"],
+        [120.0, 135.0, "read_instrument"],
+        [135.0, 146.0, "hang_weight"],
+        [146.0, 165.0, "read_instrument"],
+        [165.0, 174.0, "hang_weight"],
+        [174.0, 180.0, "read_instrument"],
+        [180.0, 246.0, "background"]
+      ]
+    }
+  ]
+}

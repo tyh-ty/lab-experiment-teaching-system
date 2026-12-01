@@ -1,0 +1,468 @@
+{
+  "model_id": "electricity-real33-b3d400-joint",
+  "experiment_type": "electricity",
+  "created_at": "2026-11-27T08:40:10.101394+00:00",
+  "env_switch": "LAB_ELECTRICITY_MODEL",
+  "default_mode": "universal",
+  "enable_values": [
+    "real33_joint_w20",
+    "specialist",
+    "on",
+    "1"
+  ],
+  "rollback_values": [
+    "universal",
+    "off",
+    "0"
+  ],
+  "training_recipe": {
+    "real_electricity_train_videos": 33,
+    "frozen_non_electricity_videos": 74,
+    "blender_sim_electricity_videos": 400,
+    "stratified_real_ratio": 0.65,
+    "sim_weight": 0.35,
+    "real_only_stats": true,
+    "head_steps": 9690,
+    "mstcn2_steps": 1200,
+    "seeds": [
+      20261102,
+      20261103,
+      20261104,
+      20261105,
+      20261106
+    ],
+    "feature_set": "dino_hand_rgb"
+  },
+  "serving_params": {
+    "action_model": "v3_dino_mstcn2",
+    "blend_weight": 0.58,
+    "head_weights_rgb_dino_dinohand": [
+      0.42,
+      0.29,
+      0.29
+    ],
+    "blend_temperature": 0.9,
+    "redox_bg_adaptive": false,
+    "mstcn2_blend_weight": 0.2,
+    "delta_adjust": 0.0,
+    "temporal_decoder": "viterbi",
+    "viterbi": {
+      "stay_bonus": 2.0,
+      "order_penalty": 1.0,
+      "background_bias": 0.5,
+      "minimum_confidence": 0.35,
+      "min_segment_seconds": 1.0
+    }
+  },
+  "verification": {
+    "all_files_identical": true,
+    "total_files": 43,
+    "members_per_arm": 5
+  },
+  "benchmarks": {
+    "dev_all5": {
+      "window_acc": 0.606983,
+      "macro_f1": 0.540952,
+      "f1@0.25": 0.444444,
+      "f1@0.50": 0.25641,
+      "edit_score": 0.497054,
+      "adjust_f1": 0.716196,
+      "adjust_precision": 0.594084,
+      "adjust_recall": 0.901496,
+      "wire_f1": 0.572445,
+      "adjust_to_wire": 151,
+      "wire_to_adjust": 1518
+    },
+    "suite_b": {
+      "window_acc": 0.645018,
+      "macro_f1": 0.697604,
+      "f1@0.25": 0.790698,
+      "f1@0.50": 0.511628,
+      "edit_score": 0.708333,
+      "adjust_f1": 0.666968,
+      "adjust_precision": 0.586783,
+      "adjust_recall": 0.772537,
+      "wire_f1": 0.620477,
+      "adjust_to_wire": 83,
+      "wire_to_adjust": 423
+    },
+    "blind_v1_5videos": {
+      "window_acc": 0.797661,
+      "macro_f1": 0.726439,
+      "f1@0.25": 0.666667,
+      "f1@0.50": 0.547009,
+      "edit_score": 0.644091,
+      "adjust_f1": 0.530194,
+      "adjust_precision": 0.428453,
+      "adjust_recall": 0.695302,
+      "wire_f1": 0.898798,
+      "adjust_to_wire": 88,
+      "wire_to_adjust": 397,
+      "grounded_step": 0.9
+    },
+    "blind_v1_vs_real24": {
+      "window_acc": 0.786526,
+      "macro_f1": 0.709745,
+      "f1@0.25": 0.62069,
+      "f1@0.50": 0.5,
+      "edit_score": 0.587338,
+      "adjust_f1": 0.456311,
+      "adjust_precision": 0.381425,
+      "adjust_recall": 0.567785,
+      "wire_f1": 0.890287,
+      "adjust_to_wire": 178,
+      "wire_to_adjust": 367,
+      "grounded_step": 0.9
+    },
+    "blind_v2_3videos": {
+      "window_acc": 0.785586,
+      "macro_f1": 0.762505,
+      "f1@0.25": 0.694444,
+      "f1@0.50": 0.555556,
+      "edit_score": 0.712919,
+      "adjust_f1": 0.695253,
+      "adjust_precision": 0.816547,
+      "adjust_recall": 0.605333,
+      "wire_f1": 0.836352,
+      "adjust_to_wire": 289,
+      "wire_to_adjust": 100,
+      "grounded_step": 1.0
+    },
+    "blind_v2_vs_real24": {
+      "window_acc": 0.763144,
+      "macro_f1": 0.743637,
+      "f1@0.25": 0.75,
+      "f1@0.50": 0.583333,
+      "edit_score": 0.774522,
+      "adjust_f1": 0.693454,
+      "adjust_precision": 0.704587,
+      "adjust_recall": 0.682667,
+      "wire_f1": 0.814232,
+      "adjust_to_wire": 205,
+      "wire_to_adjust": 224,
+      "grounded_step": 1.0
+    },
+    "blind_v2_notes": "On 3-video Blind v2, real33_joint_w20 improved WinAcc (+2.25pp), Macro-F1 (+1.89pp), WireF1 (+2.21pp), AdjF1 (+0.18pp), and cut false-adjust duration per wiring minute by 55% (4.18 -> 1.87 s/min; 0.00 s/min on wiring-heavy BV1FK421Y7V3), while pooled F1@0.50 was -2.78pp vs real24_joint_w20 (55.56% vs 58.33%, 1 segment boundary difference on BV1mb421q7hE)."
+  },
+  "contents": {
+    "universal-v3": {
+      "source": "output/electricity-real33-b3d400-strat65/heads/universal-v3",
+      "file_count": 11,
+      "files": [
+        {
+          "file": "config.json",
+          "bytes": 562,
+          "sha256_source": "a38cf3ffacd8a276bfd8d741f5d1b49a4496da76148f0825bb39ca17b69f0fa2",
+          "sha256_copy": "a38cf3ffacd8a276bfd8d741f5d1b49a4496da76148f0825bb39ca17b69f0fa2",
+          "identical": true
+        },
+        {
+          "file": "member-0-normalization.npz",
+          "bytes": 33437,
+          "sha256_source": "6758fe2097be6329b2a26d1742fc1cc096555a1c8e21c4dab7c186281b34e13e",
+          "sha256_copy": "6758fe2097be6329b2a26d1742fc1cc096555a1c8e21c4dab7c186281b34e13e",
+          "identical": true
+        },
+        {
+          "file": "member-0.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "ab8c1abb41f1aa14234a70df7c0917afcdcd66033891be61c660d24d6bcd67cf",
+          "sha256_copy": "ab8c1abb41f1aa14234a70df7c0917afcdcd66033891be61c660d24d6bcd67cf",
+          "identical": true
+        },
+        {
+          "file": "member-1-normalization.npz",
+          "bytes": 33437,
+          "sha256_source": "6758fe2097be6329b2a26d1742fc1cc096555a1c8e21c4dab7c186281b34e13e",
+          "sha256_copy": "6758fe2097be6329b2a26d1742fc1cc096555a1c8e21c4dab7c186281b34e13e",
+          "identical": true
+        },
+        {
+          "file": "member-1.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "dc913dd0027b2a2e4ccadd84eff19364f4a90707ba657ddbc9bdacc3698ec0f0",
+          "sha256_copy": "dc913dd0027b2a2e4ccadd84eff19364f4a90707ba657ddbc9bdacc3698ec0f0",
+          "identical": true
+        },
+        {
+          "file": "member-2-normalization.npz",
+          "bytes": 33437,
+          "sha256_source": "6758fe2097be6329b2a26d1742fc1cc096555a1c8e21c4dab7c186281b34e13e",
+          "sha256_copy": "6758fe2097be6329b2a26d1742fc1cc096555a1c8e21c4dab7c186281b34e13e",
+          "identical": true
+        },
+        {
+          "file": "member-2.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "6f6342860ed391424bc48f7cf0fdc82a0d95db27ec8e9448542cb7a347e9f901",
+          "sha256_copy": "6f6342860ed391424bc48f7cf0fdc82a0d95db27ec8e9448542cb7a347e9f901",
+          "identical": true
+        },
+        {
+          "file": "member-3-normalization.npz",
+          "bytes": 33437,
+          "sha256_source": "6758fe2097be6329b2a26d1742fc1cc096555a1c8e21c4dab7c186281b34e13e",
+          "sha256_copy": "6758fe2097be6329b2a26d1742fc1cc096555a1c8e21c4dab7c186281b34e13e",
+          "identical": true
+        },
+        {
+          "file": "member-3.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "cdda16bd731d2b3a09e265b7ab610cc0ef124fbfcd7de80e54581ae087ddd5c9",
+          "sha256_copy": "cdda16bd731d2b3a09e265b7ab610cc0ef124fbfcd7de80e54581ae087ddd5c9",
+          "identical": true
+        },
+        {
+          "file": "member-4-normalization.npz",
+          "bytes": 33437,
+          "sha256_source": "6758fe2097be6329b2a26d1742fc1cc096555a1c8e21c4dab7c186281b34e13e",
+          "sha256_copy": "6758fe2097be6329b2a26d1742fc1cc096555a1c8e21c4dab7c186281b34e13e",
+          "identical": true
+        },
+        {
+          "file": "member-4.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "7ac9e098113c1c14ff1e5d6f95c2e7aea722f5b3c52afcc3da6c84b9243e3b4d",
+          "sha256_copy": "7ac9e098113c1c14ff1e5d6f95c2e7aea722f5b3c52afcc3da6c84b9243e3b4d",
+          "identical": true
+        }
+      ]
+    },
+    "dino-candidate": {
+      "source": "output/electricity-real33-b3d400-strat65/heads/dino-candidate",
+      "file_count": 21,
+      "files": [
+        {
+          "file": "config.json",
+          "bytes": 1004,
+          "sha256_source": "e3b2491711e5363827c3753a8f503df48d08384228df19ce49ac59ac0d815df8",
+          "sha256_copy": "e3b2491711e5363827c3753a8f503df48d08384228df19ce49ac59ac0d815df8",
+          "identical": true
+        },
+        {
+          "file": "dino-member-0-normalization.npz",
+          "bytes": 33174,
+          "sha256_source": "c6508f5531a6b590eff170bac14d96e94356b30f7d5edb866bce658888482701",
+          "sha256_copy": "c6508f5531a6b590eff170bac14d96e94356b30f7d5edb866bce658888482701",
+          "identical": true
+        },
+        {
+          "file": "dino-member-0.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "623a5465b6ea40060b56289dc1ffb9c5f192fe880a5e077311506bc7ec6abc6f",
+          "sha256_copy": "623a5465b6ea40060b56289dc1ffb9c5f192fe880a5e077311506bc7ec6abc6f",
+          "identical": true
+        },
+        {
+          "file": "dino-member-1-normalization.npz",
+          "bytes": 33174,
+          "sha256_source": "c6508f5531a6b590eff170bac14d96e94356b30f7d5edb866bce658888482701",
+          "sha256_copy": "c6508f5531a6b590eff170bac14d96e94356b30f7d5edb866bce658888482701",
+          "identical": true
+        },
+        {
+          "file": "dino-member-1.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "004b6b8b4919685e5301378b16df6f1abe3c8dc53b6ac7011caf3b51d87608ac",
+          "sha256_copy": "004b6b8b4919685e5301378b16df6f1abe3c8dc53b6ac7011caf3b51d87608ac",
+          "identical": true
+        },
+        {
+          "file": "dino-member-2-normalization.npz",
+          "bytes": 33174,
+          "sha256_source": "c6508f5531a6b590eff170bac14d96e94356b30f7d5edb866bce658888482701",
+          "sha256_copy": "c6508f5531a6b590eff170bac14d96e94356b30f7d5edb866bce658888482701",
+          "identical": true
+        },
+        {
+          "file": "dino-member-2.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "9c08eb654693dc8f6717b080aa99e2e92f450a838707e754f47f51deb7fe6d7e",
+          "sha256_copy": "9c08eb654693dc8f6717b080aa99e2e92f450a838707e754f47f51deb7fe6d7e",
+          "identical": true
+        },
+        {
+          "file": "dino-member-3-normalization.npz",
+          "bytes": 33174,
+          "sha256_source": "c6508f5531a6b590eff170bac14d96e94356b30f7d5edb866bce658888482701",
+          "sha256_copy": "c6508f5531a6b590eff170bac14d96e94356b30f7d5edb866bce658888482701",
+          "identical": true
+        },
+        {
+          "file": "dino-member-3.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "bfa1aaebe5c2ae9510359339589f12b8f323f42665343b2483aa910423bbeb13",
+          "sha256_copy": "bfa1aaebe5c2ae9510359339589f12b8f323f42665343b2483aa910423bbeb13",
+          "identical": true
+        },
+        {
+          "file": "dino-member-4-normalization.npz",
+          "bytes": 33174,
+          "sha256_source": "c6508f5531a6b590eff170bac14d96e94356b30f7d5edb866bce658888482701",
+          "sha256_copy": "c6508f5531a6b590eff170bac14d96e94356b30f7d5edb866bce658888482701",
+          "identical": true
+        },
+        {
+          "file": "dino-member-4.safetensors",
+          "bytes": 4746688,
+          "sha256_source": "53bfc9d3ba9243b5ce480d00e3e60fab5360debe865e425432e5016271292986",
+          "sha256_copy": "53bfc9d3ba9243b5ce480d00e3e60fab5360debe865e425432e5016271292986",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-0-normalization.npz",
+          "bytes": 16878,
+          "sha256_source": "4c1cc8885755a0d3b878fe7b04aa893c0828870d943c03805810116142438d4e",
+          "sha256_copy": "4c1cc8885755a0d3b878fe7b04aa893c0828870d943c03805810116142438d4e",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-0.safetensors",
+          "bytes": 2388416,
+          "sha256_source": "a20b0f4602b1257f07da7339ac3b7e3516b7c92b33e9f34278d861073f8e2c70",
+          "sha256_copy": "a20b0f4602b1257f07da7339ac3b7e3516b7c92b33e9f34278d861073f8e2c70",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-1-normalization.npz",
+          "bytes": 16878,
+          "sha256_source": "4c1cc8885755a0d3b878fe7b04aa893c0828870d943c03805810116142438d4e",
+          "sha256_copy": "4c1cc8885755a0d3b878fe7b04aa893c0828870d943c03805810116142438d4e",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-1.safetensors",
+          "bytes": 2388416,
+          "sha256_source": "b765eb7d74c4c6c7395aba58e98f0638ae2e17e7f8b39d1d473d5d2a5a0c3453",
+          "sha256_copy": "b765eb7d74c4c6c7395aba58e98f0638ae2e17e7f8b39d1d473d5d2a5a0c3453",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-2-normalization.npz",
+          "bytes": 16878,
+          "sha256_source": "4c1cc8885755a0d3b878fe7b04aa893c0828870d943c03805810116142438d4e",
+          "sha256_copy": "4c1cc8885755a0d3b878fe7b04aa893c0828870d943c03805810116142438d4e",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-2.safetensors",
+          "bytes": 2388416,
+          "sha256_source": "5fcbae47a9061ef57398984ac53db3ff3f01522a08f6889913fd5ca9450d384d",
+          "sha256_copy": "5fcbae47a9061ef57398984ac53db3ff3f01522a08f6889913fd5ca9450d384d",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-3-normalization.npz",
+          "bytes": 16878,
+          "sha256_source": "4c1cc8885755a0d3b878fe7b04aa893c0828870d943c03805810116142438d4e",
+          "sha256_copy": "4c1cc8885755a0d3b878fe7b04aa893c0828870d943c03805810116142438d4e",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-3.safetensors",
+          "bytes": 2388416,
+          "sha256_source": "d4a01e69c2b9b802fad7df06476d81d66351205fc91c1c5d754caeab5daa52cc",
+          "sha256_copy": "d4a01e69c2b9b802fad7df06476d81d66351205fc91c1c5d754caeab5daa52cc",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-4-normalization.npz",
+          "bytes": 16878,
+          "sha256_source": "4c1cc8885755a0d3b878fe7b04aa893c0828870d943c03805810116142438d4e",
+          "sha256_copy": "4c1cc8885755a0d3b878fe7b04aa893c0828870d943c03805810116142438d4e",
+          "identical": true
+        },
+        {
+          "file": "dinohand-member-4.safetensors",
+          "bytes": 2388416,
+          "sha256_source": "92f717ac1c6bc9cd283054b0b067ba2a992b238adbb0bcd15f6f272346e98d49",
+          "sha256_copy": "92f717ac1c6bc9cd283054b0b067ba2a992b238adbb0bcd15f6f272346e98d49",
+          "identical": true
+        }
+      ]
+    },
+    "mstcn2-dino-hand-rgb": {
+      "source": "output/electricity-real33-b3d400-strat65/mstcn2_5seed",
+      "file_count": 11,
+      "files": [
+        {
+          "file": "config.json",
+          "bytes": 8913,
+          "sha256_source": "bc8fc9e49691974abcae9ac59251bbd4df6fe2d08383997b3534bac07df6c863",
+          "sha256_copy": "bc8fc9e49691974abcae9ac59251bbd4df6fe2d08383997b3534bac07df6c863",
+          "identical": true
+        },
+        {
+          "file": "member-0-normalization.npz",
+          "bytes": 27848,
+          "sha256_source": "2af2a2f5bf29321b949e45cf727107f7601b2a0edd945210c81b2361bcb1f10a",
+          "sha256_copy": "2af2a2f5bf29321b949e45cf727107f7601b2a0edd945210c81b2361bcb1f10a",
+          "identical": true
+        },
+        {
+          "file": "member-0.safetensors",
+          "bytes": 5139264,
+          "sha256_source": "a7e66c0604975ccefb82f8bda466f449a4786d5a3414233506e3318992d6ff48",
+          "sha256_copy": "a7e66c0604975ccefb82f8bda466f449a4786d5a3414233506e3318992d6ff48",
+          "identical": true
+        },
+        {
+          "file": "member-1-normalization.npz",
+          "bytes": 27848,
+          "sha256_source": "2af2a2f5bf29321b949e45cf727107f7601b2a0edd945210c81b2361bcb1f10a",
+          "sha256_copy": "2af2a2f5bf29321b949e45cf727107f7601b2a0edd945210c81b2361bcb1f10a",
+          "identical": true
+        },
+        {
+          "file": "member-1.safetensors",
+          "bytes": 5139264,
+          "sha256_source": "02a6e4a88cb0367f681c064c72053404cb98725dcc317c8be273da1106ead01c",
+          "sha256_copy": "02a6e4a88cb0367f681c064c72053404cb98725dcc317c8be273da1106ead01c",
+          "identical": true
+        },
+        {
+          "file": "member-2-normalization.npz",
+          "bytes": 27848,
+          "sha256_source": "2af2a2f5bf29321b949e45cf727107f7601b2a0edd945210c81b2361bcb1f10a",
+          "sha256_copy": "2af2a2f5bf29321b949e45cf727107f7601b2a0edd945210c81b2361bcb1f10a",
+          "identical": true
+        },
+        {
+          "file": "member-2.safetensors",
+          "bytes": 5139264,
+          "sha256_source": "4f6edcf89d64bafa335dc557d964afc8a3a70fa2985cc37aaa00ec424ea0aea9",
+          "sha256_copy": "4f6edcf89d64bafa335dc557d964afc8a3a70fa2985cc37aaa00ec424ea0aea9",
+          "identical": true
+        },
+        {
+          "file": "member-3-normalization.npz",
+          "bytes": 27848,
+          "sha256_source": "2af2a2f5bf29321b949e45cf727107f7601b2a0edd945210c81b2361bcb1f10a",
+          "sha256_copy": "2af2a2f5bf29321b949e45cf727107f7601b2a0edd945210c81b2361bcb1f10a",
+          "identical": true
+        },
+        {
+          "file": "member-3.safetensors",
+          "bytes": 5139264,
+          "sha256_source": "f632209d1fe344721ca24ac6efeb4f298a833c285344ea0950bbfc8c399d276d",
+          "sha256_copy": "f632209d1fe344721ca24ac6efeb4f298a833c285344ea0950bbfc8c399d276d",
+          "identical": true
+        },
+        {
+          "file": "member-4-normalization.npz",
+          "bytes": 27848,
+          "sha256_source": "2af2a2f5bf29321b949e45cf727107f7601b2a0edd945210c81b2361bcb1f10a",
+          "sha256_copy": "2af2a2f5bf29321b949e45cf727107f7601b2a0edd945210c81b2361bcb1f10a",
+          "identical": true
+        },
+        {
+          "file": "member-4.safetensors",
+          "bytes": 5139264,
+          "sha256_source": "65e362fe453ede58d5da8f1f76759a6b3aa7140a9c531b962eaeb7f1d606e038",
+          "sha256_copy": "65e362fe453ede58d5da8f1f76759a6b3aa7140a9c531b962eaeb7f1d606e038",
+          "identical": true
+        }
+      ]
+    }
+  }
+}

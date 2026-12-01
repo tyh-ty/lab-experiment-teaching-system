@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "modelType": "stgcnpp-skeleton-behavior-onnx",
+  "createdAt": "2026-11-26T06:10:30.026242+00:00",
+  "onnxFile": "stgcnpp-behavior.onnx",
+  "sha256": "f25ae4dfcc99302128dfc28d50f78513d60a4d945713305a045e5bea71298d18",
+  "windowLength": 12,
+  "maxPersons": 2,
+  "numJoints": 17,
+  "inChannels": 3,
+  "inputName": "skeleton",
+  "outputName": "logits",
+  "inputShape": [
+    1,
+    2,
+    12,
+    17,
+    3
+  ],
+  "outputShape": [
+    1,
+    5
+  ],
+  "mp33ToCoco17": [
+    0,
+    2,
+    5,
+    7,
+    8,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+  ],
+  "classes": [
+    {
+      "kind": "normal",
+      "label": "正常实验行为",
+      "summary": "连续画面中的人员运动未形成危险行为候选。",
+      "safetyDisposition": "safe"
+    },
+    {
+      "kind": "fight",
+      "label": "疑似打架或冲突",
+      "summary": "多人近距离快速运动和上肢剧烈变化接近冲突行为样本。",
+      "safetyDisposition": "risk"
+    },
+    {
+      "kind": "push",
+      "label": "疑似推搡",
+      "summary": "多人距离快速缩短并伴随明显身体位移。",
+      "safetyDisposition": "risk"
+    },
+    {
+      "kind": "fall",
+      "label": "疑似摔倒",
+      "summary": "人员躯干角度和垂直位移在连续画面中出现明显变化。",
+      "safetyDisposition": "risk"
+    },
+    {
+      "kind": "run",
+      "label": "疑似快速奔跑",
+      "summary": "人员整体位移速度持续高于普通实验操作。",
+      "safetyDisposition": "review"
+    }
+  ],
+  "training": {
+    "device": "cuda",
+    "epochs": 25,
+    "trainSamples": 2167,
+    "valSamples": 542,
+    "realNormalWindows": 209,
+    "elapsedSeconds": 20.96,
+    "seed": 20261126
+  },
+  "metrics": {
+    "accuracy": 1.0,
+    "macroRecall": 1.0,
+    "macroF1": 1.0,
+    "perClass": {
+      "normal": {
+        "support": 142,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "fight": {
+        "support": 100,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "push": {
+        "support": 100,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "fall": {
+        "support": 100,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "run": {
+        "support": 100,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "verification": {
+    "sha256": "f25ae4dfcc99302128dfc28d50f78513d60a4d945713305a045e5bea71298d18",
+    "opset": 17,
+    "maxAbsErrorPtVsOrt": 5.72e-06,
+    "cpuSingleWindowLatencyMs": 1.532,
+    "onnxFileSizeBytes": 411165,
+    "inputShape": [
+      1,
+      2,
+      12,
+      17,
+      3
+    ],
+    "outputShape": [
+      1,
+      5
+    ]
+  }
+}

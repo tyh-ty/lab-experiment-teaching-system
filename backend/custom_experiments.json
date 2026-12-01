@@ -1,0 +1,30 @@
+[
+  {
+    "id": "84dab8e2",
+    "name": "验证牛顿第二定律",
+    "description": "用打点计时器测量小车加速度，验证F=ma",
+    "steps": [
+      {
+        "name": "安装打点计时器",
+        "actionType": "connect",
+        "keywords": ""
+      },
+      {
+        "name": "放置小车",
+        "actionType": "grasp",
+        "keywords": ""
+      },
+      {
+        "name": "观察纸带",
+        "actionType": "observe",
+        "keywords": ""
+      },
+      {
+        "name": "记录数据",
+        "actionType": "record",
+        "keywords": ""
+      }
+    ],
+    "createdAt": "2026-08-26 20:47:48"
+  }
+]

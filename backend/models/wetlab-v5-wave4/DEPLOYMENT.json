@@ -1,0 +1,174 @@
+{
+  "model_id": "wetlab-v5-wave4-vjepa2",
+  "experiment_types": [
+    "thermodynamics",
+    "titration",
+    "dna"
+  ],
+  "created_at": "2026-11-29T23:59:36.377331+00:00",
+  "env_var": "LAB_WETLAB_MODEL",
+  "enable_value": "wave4_v5",
+  "default_value": "universal",
+  "rollback_artifact": "backend/models/wetlab-specialist",
+  "actions": [
+    "background",
+    "handle_equipment",
+    "pour_transfer",
+    "drip_titrate",
+    "stir_mix",
+    "filter",
+    "heat",
+    "weigh",
+    "read_instrument",
+    "adjust_instrument",
+    "microscope_operate",
+    "write_record",
+    "observe_result",
+    "ph_paper",
+    "solid_handling",
+    "fine_tools",
+    "chromatography",
+    "tlc",
+    "measure_length",
+    "measure_diameter",
+    "release_timing",
+    "observe_timing",
+    "pull_scale",
+    "hang_weight",
+    "wire_connect",
+    "insert_pin"
+  ],
+  "dilations": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "feature_layout": {
+    "total_dim": 13570,
+    "segments": [
+      "rgb_window_4608",
+      "dino_window_4608",
+      "hand_window_2304",
+      "hand_seen_1",
+      "vjepa2_0.5hz_2048",
+      "has_vjepa_1"
+    ]
+  },
+  "serving_config": {
+    "action_model": "universal_v5",
+    "vjepa2_stride_frames": 10,
+    "temperature": 0.9,
+    "temporal_decoder": "viterbi",
+    "viterbi_stay_bonus": 2.0,
+    "viterbi_order_penalty": 1.0
+  },
+  "benchmarks": {
+    "confirm_v2_by_experiment": {
+      "thermodynamics": {
+        "window_acc": 0.638278,
+        "macro_f1": 0.471535,
+        "grounded_step": 0.833333,
+        "f1@0.25": 0.578947,
+        "f1@0.50": 0.473684,
+        "edit": 0.680808
+      },
+      "titration": {
+        "window_acc": 0.517211,
+        "macro_f1": 0.452328,
+        "grounded_step": 0.875,
+        "f1@0.25": 0.4,
+        "f1@0.50": 0.3,
+        "edit": 0.316667
+      },
+      "dna": {
+        "window_acc": 0.56715,
+        "macro_f1": 0.507621,
+        "grounded_step": 0.76,
+        "f1@0.25": 0.577778,
+        "f1@0.50": 0.444444,
+        "edit": 0.540326
+      }
+    },
+    "wave2_blind_by_experiment": {
+      "thermodynamics": {
+        "window_acc": 0.548173,
+        "macro_f1": 0.367627,
+        "grounded_step": 0.75,
+        "f1@0.25": 0.294118,
+        "f1@0.50": 0.117647,
+        "edit": 0.25974
+      },
+      "titration": {
+        "window_acc": 0.78839,
+        "macro_f1": 0.376611,
+        "grounded_step": 0.875,
+        "f1@0.25": 0.4,
+        "f1@0.50": 0.266667,
+        "edit": 0.392857
+      },
+      "dna": {
+        "window_acc": 0.662478,
+        "macro_f1": 0.663417,
+        "grounded_step": 0.9,
+        "f1@0.25": 0.744186,
+        "f1@0.50": 0.55814,
+        "edit": 0.557692
+      }
+    }
+  },
+  "total_files": 7,
+  "all_sha256_identical": true,
+  "files": [
+    {
+      "file": "config.json",
+      "bytes": 852,
+      "sha256_source": "d4fca9bad9397bba5706b5a7b87d1b5a237a62b92ecf7eaba5d39f0a0ea81298",
+      "sha256_copy": "d4fca9bad9397bba5706b5a7b87d1b5a237a62b92ecf7eaba5d39f0a0ea81298",
+      "identical": true
+    },
+    {
+      "file": "norm.npz",
+      "bytes": 97958,
+      "sha256_source": "b369768ffe44c785139c0b6d7c17273f586054e6c9e755bc157bf0962ea51ec5",
+      "sha256_copy": "b369768ffe44c785139c0b6d7c17273f586054e6c9e755bc157bf0962ea51ec5",
+      "identical": true
+    },
+    {
+      "file": "member-0.pt",
+      "bytes": 9737097,
+      "sha256_source": "b55648800dde58bd97b2ab92c3da451290497108cab9598e86c53f2d91711a80",
+      "sha256_copy": "b55648800dde58bd97b2ab92c3da451290497108cab9598e86c53f2d91711a80",
+      "identical": true
+    },
+    {
+      "file": "member-1.pt",
+      "bytes": 9737097,
+      "sha256_source": "93c1da10e34ced1f96fce4cccd80f6b0469dfde92baf116fabd492548942e3ef",
+      "sha256_copy": "93c1da10e34ced1f96fce4cccd80f6b0469dfde92baf116fabd492548942e3ef",
+      "identical": true
+    },
+    {
+      "file": "member-2.pt",
+      "bytes": 9737097,
+      "sha256_source": "24b3bf4f0a773ea863b130387e6b7d7b5324d124fbd12debc5a8662e4cf4ef2d",
+      "sha256_copy": "24b3bf4f0a773ea863b130387e6b7d7b5324d124fbd12debc5a8662e4cf4ef2d",
+      "identical": true
+    },
+    {
+      "file": "member-3.pt",
+      "bytes": 9737097,
+      "sha256_source": "9dd409b6830d6d519d14516344770167db92b6531552422d1335c151751b77c6",
+      "sha256_copy": "9dd409b6830d6d519d14516344770167db92b6531552422d1335c151751b77c6",
+      "identical": true
+    },
+    {
+      "file": "member-4.pt",
+      "bytes": 9737097,
+      "sha256_source": "2e8800de978e6aef3b49b8f87d798e1e29d63b49f2e12c592684a819229d6bfe",
+      "sha256_copy": "2e8800de978e6aef3b49b8f87d798e1e29d63b49f2e12c592684a819229d6bfe",
+      "identical": true
+    }
+  ]
+}

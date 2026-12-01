@@ -1,0 +1,97 @@
+{
+  "experiment": "titration",
+  "videos": [
+    {
+      "bvid": "BV1hxar6EE74",
+      "uploader": "学术报告和讲座",
+      "duration_s": 177.9,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\titration\\raw\\BV1hxar6EE74.mp4",
+      "segments": [
+        [10, 20, "handle_equipment"],
+        [20, 130, "drip_titrate"],
+        [140, 167, "read_instrument"],
+        [167, 170, "handle_equipment"]
+      ]
+    },
+    {
+      "bvid": "BV1XLy6z8EVn",
+      "uploader": "一位Johnny",
+      "duration_s": 90.8,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\titration\\raw\\BV1XLy6z8EVn.mp4",
+      "segments": [
+        [0, 15, "handle_equipment"],
+        [15, 90.8, "drip_titrate"]
+      ]
+    },
+    {
+      "bvid": "BV1iGTX68E17",
+      "uploader": "梦求真wdl",
+      "duration_s": 274.0,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\titration\\raw\\BV1iGTX68E17.mp4",
+      "segments": [
+        [0, 35, "pour_transfer"],
+        [35, 45, "pour_transfer"],
+        [45, 60, "handle_equipment"],
+        [60, 110, "pour_transfer"],
+        [110, 118, "read_instrument"],
+        [118, 155, "pour_transfer"],
+        [155, 170, "read_instrument"],
+        [170, 205, "handle_equipment"],
+        [205, 270, "drip_titrate"]
+      ]
+    },
+    {
+      "bvid": "BV14hxe6gEBE",
+      "uploader": "hsrxb",
+      "duration_s": 156.2,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\titration\\raw\\BV14hxe6gEBE.mp4",
+      "segments": [
+        [0, 42, "pour_transfer"],
+        [42, 50, "handle_equipment"],
+        [50, 65, "pour_transfer"],
+        [65, 80, "handle_equipment"],
+        [80, 95, "pour_transfer"],
+        [95, 105, "read_instrument"],
+        [105, 110, "handle_equipment"],
+        [110, 120, "pour_transfer"],
+        [120, 156.2, "drip_titrate"]
+      ]
+    },
+    {
+      "bvid": "BV1Z5411S79H",
+      "uploader": "疯狂的姜江浸月",
+      "duration_s": 81.6,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\titration\\raw\\BV1Z5411S79H.mp4",
+      "segments": [
+        [0, 15, "pour_transfer"],
+        [15, 20, "handle_equipment"],
+        [20, 42, "drip_titrate"],
+        [42, 50, "pour_transfer"],
+        [50, 60, "drip_titrate"],
+        [60, 70, "read_instrument"],
+        [70, 75, "write_record"]
+      ]
+    },
+    {
+      "bvid": "BV1uy4y1U7V8",
+      "uploader": "疯扬清",
+      "duration_s": 169.5,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\titration\\raw\\BV1uy4y1U7V8.mp4",
+      "segments": [
+        [5, 15, "pour_transfer"],
+        [15, 55, "handle_equipment"],
+        [55, 155, "pour_transfer"],
+        [155, 165, "handle_equipment"]
+      ]
+    },
+    {
+      "bvid": "BV1u4411c7c2",
+      "uploader": "黄金町之鱼",
+      "duration_s": 145.5,
+      "local_path": "D:\\project_20260718_102644\\datasets\\wave2-wetlab-20261127\\titration\\raw\\BV1u4411c7c2.mp4",
+      "segments": [
+        [0, 145.5, "drip_titrate"]
+      ]
+    }
+  ]
+}

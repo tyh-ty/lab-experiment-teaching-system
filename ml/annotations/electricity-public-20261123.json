@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "root": "datasets/public-20261123-electricity",
+  "holdout": [
+    "BV1dV411j7MN",
+    "BV1zL4y1j7oa"
+  ],
+  "rejected": {
+    "BV1Uv411k77E": "2D virtual circuit simulation software screen recording, not a real physical bench or hands-on video",
+    "BV1ZY19BbEqS": "Static photo montage with text captions and meme overlays, no live hands-on wiring or adjustment"
+  },
+  "videos": {
+    "BV1ww41177tD": [
+      [0.0, 90.0, "background"],
+      [90.0, 154.0, "wire_connect"],
+      [154.0, 168.0, "background"],
+      [168.0, 185.0, "adjust_instrument"],
+      [185.0, 200.0, "read_instrument"],
+      [200.0, 208.0, "adjust_instrument"],
+      [208.0, 216.0, "read_instrument"],
+      [216.0, 226.0, "adjust_instrument"],
+      [226.0, 236.0, "read_instrument"],
+      [236.0, 278.0, "background"],
+      [278.0, 286.0, "handle_equipment"],
+      [286.0, 290.8, "background"]
+    ],
+    "BV1vY4y1F7cu": [
+      [0.0, 28.0, "background"],
+      [28.0, 50.0, "handle_equipment"],
+      [50.0, 136.0, "wire_connect"],
+      [136.0, 148.0, "adjust_instrument"],
+      [148.0, 160.0, "read_instrument"],
+      [160.0, 172.0, "adjust_instrument"],
+      [172.0, 184.0, "read_instrument"],
+      [184.0, 202.0, "adjust_instrument"],
+      [202.0, 214.0, "read_instrument"],
+      [214.0, 220.0, "background"],
+      [220.0, 226.0, "adjust_instrument"],
+      [226.0, 250.0, "background"],
+      [250.0, 268.0, "wire_connect"],
+      [268.0, 282.0, "handle_equipment"]
+    ],
+    "BV1RS4y1A7zn": [
+      [0.0, 76.0, "background"],
+      [76.0, 106.0, "adjust_instrument"],
+      [106.0, 155.0, "background"],
+      [155.0, 218.0, "wire_connect"],
+      [218.0, 230.0, "read_instrument"],
+      [230.0, 255.0, "wire_connect"],
+      [255.0, 345.0, "read_instrument"],
+      [345.0, 428.0, "adjust_instrument"],
+      [428.0, 446.2, "read_instrument"]
+    ],
+    "BV1dV411j7MN": [
+      [0.0, 22.0, "background"],
+      [22.0, 88.0, "wire_connect"],
+      [88.0, 118.0, "adjust_instrument"],
+      [118.0, 136.0, "read_instrument"],
+      [136.0, 148.0, "write_record"],
+      [148.0, 190.0, "wire_connect"],
+      [190.0, 202.0, "read_instrument"],
+      [202.0, 220.0, "adjust_instrument"],
+      [220.0, 232.0, "write_record"],
+      [232.0, 242.0, "adjust_instrument"],
+      [242.0, 268.0, "wire_connect"],
+      [268.0, 275.0, "background"]
+    ],
+    "BV1xk4y197eq": [
+      [0.0, 60.0, "wire_connect"],
+      [60.0, 110.0, "adjust_instrument"],
+      [110.0, 116.0, "background"],
+      [116.0, 134.0, "adjust_instrument"],
+      [134.0, 204.0, "wire_connect"],
+      [204.0, 322.0, "adjust_instrument"],
+      [322.0, 332.0, "wire_connect"],
+      [332.0, 344.2, "adjust_instrument"]
+    ],
+    "BV1WA4m1c7mx": [
+      [0.0, 34.0, "background"],
+      [34.0, 46.0, "handle_equipment"],
+      [46.0, 52.0, "background"],
+      [52.0, 64.0, "read_instrument"],
+      [64.0, 70.0, "write_record"],
+      [70.0, 76.0, "read_instrument"],
+      [76.0, 82.0, "write_record"],
+      [82.0, 94.0, "background"],
+      [94.0, 130.0, "wire_connect"],
+      [130.0, 136.0, "background"],
+      [136.0, 146.0, "adjust_instrument"],
+      [146.0, 154.0, "read_instrument"],
+      [154.0, 160.0, "write_record"],
+      [160.0, 168.0, "adjust_instrument"],
+      [168.0, 178.0, "read_instrument"],
+      [178.0, 184.0, "write_record"],
+      [184.0, 192.0, "adjust_instrument"],
+      [192.0, 202.0, "read_instrument"],
+      [202.0, 214.0, "write_record"],
+      [214.0, 220.0, "background"],
+      [220.0, 232.0, "write_record"],
+      [232.0, 242.0, "wire_connect"],
+      [242.0, 250.0, "handle_equipment"],
+      [250.0, 260.4, "background"]
+    ],
+    "BV1zL4y1j7oa": [
+      [0.0, 34.0, "handle_equipment"],
+      [34.0, 128.0, "wire_connect"],
+      [128.0, 154.0, "adjust_instrument"],
+      [154.0, 166.0, "read_instrument"],
+      [166.0, 172.0, "background"],
+      [172.0, 184.0, "adjust_instrument"],
+      [184.0, 196.0, "read_instrument"],
+      [196.0, 202.0, "adjust_instrument"],
+      [202.0, 220.0, "read_instrument"],
+      [220.0, 226.0, "background"],
+      [226.0, 256.0, "wire_connect"],
+      [256.0, 268.0, "handle_equipment"],
+      [268.0, 271.4, "background"]
+    ],
+    "BV1cV4y1D7HE": [
+      [0.0, 30.0, "handle_equipment"],
+      [30.0, 42.0, "adjust_instrument"],
+      [42.0, 178.0, "wire_connect"],
+      [178.0, 196.0, "adjust_instrument"],
+      [196.0, 206.0, "write_record"],
+      [206.0, 216.0, "adjust_instrument"],
+      [216.0, 226.0, "write_record"],
+      [226.0, 244.0, "adjust_instrument"],
+      [244.0, 266.0, "write_record"],
+      [266.0, 286.0, "wire_connect"],
+      [286.0, 293.2, "handle_equipment"]
+    ]
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "model_id": "chem-v5-wave7-vjepa2",
+  "experiment_types": [
+    "redox",
+    "organic",
+    "precipitation"
+  ],
+  "created_at": "2026-11-30T11:44:34.294007+00:00",
+  "env_var": "LAB_CHEM_MODEL",
+  "enable_value": "wave7_v5",
+  "default_value": "universal",
+  "rollback_artifact": "backend/models/universal-v5",
+  "actions": [
+    "background",
+    "handle_equipment",
+    "pour_transfer",
+    "drip_titrate",
+    "stir_mix",
+    "filter",
+    "heat",
+    "weigh",
+    "read_instrument",
+    "adjust_instrument",
+    "microscope_operate",
+    "write_record",
+    "observe_result",
+    "ph_paper",
+    "solid_handling",
+    "fine_tools",
+    "chromatography",
+    "tlc",
+    "measure_length",
+    "measure_diameter",
+    "release_timing",
+    "observe_timing",
+    "pull_scale",
+    "hang_weight",
+    "wire_connect",
+    "insert_pin"
+  ],
+  "dilations": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "feature_layout": {
+    "total_dim": 13570,
+    "segments": [
+      "rgb_window_4608",
+      "dino_window_4608",
+      "hand_window_2304",
+      "hand_seen_1",
+      "vjepa2_0.5hz_2048",
+      "has_vjepa_1"
+    ]
+  },
+  "serving_config": {
+    "action_model": "universal_v5",
+    "vjepa2_stride_frames": 10,
+    "temperature": 0.9,
+    "temporal_decoder": "viterbi",
+    "viterbi_stay_bonus": 2.0,
+    "viterbi_order_penalty": 1.0
+  },
+  "benchmarks": {
+    "blind_by_experiment": {
+      "redox": {
+        "window_acc": 0.284014,
+        "macro_f1": 0.203008,
+        "grounded_step": 1.0,
+        "f1@0.25": 0.307692,
+        "f1@0.50": 0.230769,
+        "edit": 0.386364
+      },
+      "organic": {
+        "window_acc": 0.622086,
+        "macro_f1": 0.57586,
+        "grounded_step": 0.875,
+        "f1@0.25": 0.545455,
+        "f1@0.50": 0.318182,
+        "edit": 0.7
+      },
+      "precipitation": {
+        "window_acc": 0.724476,
+        "macro_f1": 0.434264,
+        "grounded_step": 0.666667,
+        "f1@0.25": 0.5,
+        "f1@0.50": 0.25,
+        "edit": 0.7
+      }
+    }
+  },
+  "total_files": 7,
+  "all_sha256_identical": true,
+  "files": [
+    {
+      "file": "config.json",
+      "bytes": 856,
+      "sha256_source": "ff5f7a8a8ec8d54f8736c83326e864218713d9a1fc6d68f97ad5d5d3df79322b",
+      "sha256_copy": "ff5f7a8a8ec8d54f8736c83326e864218713d9a1fc6d68f97ad5d5d3df79322b",
+      "identical": true
+    },
+    {
+      "file": "norm.npz",
+      "bytes": 97739,
+      "sha256_source": "f78d63b16e449ee3cef7a2051c93fbc422db02e2210668cad20290a21990d12a",
+      "sha256_copy": "f78d63b16e449ee3cef7a2051c93fbc422db02e2210668cad20290a21990d12a",
+      "identical": true
+    },
+    {
+      "file": "member-0.pt",
+      "bytes": 9737097,
+      "sha256_source": "b6f9c0adcf8bda106b01b4802855db4bdfead925bdc92773a51f1e178a290452",
+      "sha256_copy": "b6f9c0adcf8bda106b01b4802855db4bdfead925bdc92773a51f1e178a290452",
+      "identical": true
+    },
+    {
+      "file": "member-1.pt",
+      "bytes": 9737097,
+      "sha256_source": "0f6a0b53e12b11d6c93719b07ba9803186d8f435c5d84945e75e5de5d53a7f3a",
+      "sha256_copy": "0f6a0b53e12b11d6c93719b07ba9803186d8f435c5d84945e75e5de5d53a7f3a",
+      "identical": true
+    },
+    {
+      "file": "member-2.pt",
+      "bytes": 9737097,
+      "sha256_source": "8d694d387517fb5e714e8c6ef1dd6bf579af2e55fb74266e1a9b74abd1d67d76",
+      "sha256_copy": "8d694d387517fb5e714e8c6ef1dd6bf579af2e55fb74266e1a9b74abd1d67d76",
+      "identical": true
+    },
+    {
+      "file": "member-3.pt",
+      "bytes": 9737097,
+      "sha256_source": "0ad92338e9f4cacf071cb2909fcc576046dec106f52d093abbe535748edca2b1",
+      "sha256_copy": "0ad92338e9f4cacf071cb2909fcc576046dec106f52d093abbe535748edca2b1",
+      "identical": true
+    },
+    {
+      "file": "member-4.pt",
+      "bytes": 9737097,
+      "sha256_source": "5163aa7fa0ac846dcd87e31fb9fcae54151c008dafe18f865970277dd137e1d4",
+      "sha256_copy": "5163aa7fa0ac846dcd87e31fb9fcae54151c008dafe18f865970277dd137e1d4",
+      "identical": true
+    }
+  ]
+}
