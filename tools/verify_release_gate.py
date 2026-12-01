@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 import subprocess
@@ -418,22 +419,103 @@ def check_gold_sets(
         except (OSError, ValueError) as exc:
             errors.append(f"{exp_id}: corrupt gold set {path}: {exc}")
             continue
-        samples = payload.get("samples") if isinstance(payload, dict) else None
-        count = len(samples) if isinstance(samples, list) else int(payload.get("reviewed_tasks", 0))
+        if not isinstance(payload, dict):
+            errors.append(f"{exp_id}: gold set {path} must be a JSON object")
+            continue
+        samples = payload.get("samples")
+        if not isinstance(samples, list):
+            errors.append(f"{exp_id}: gold set {path} missing required 'samples' list")
+            continue
+
+        seen_tasks: set[str] = set()
+        seen_videos: set[str] = set()
+        for item in samples:
+            if not isinstance(item, dict):
+                continue
+            tid = item.get("taskId") or item.get("id")
+            vpath = item.get("videoPath")
+            if isinstance(tid, str) and tid.strip():
+                seen_tasks.add(tid.strip())
+            elif isinstance(tid, (int, float)) and not isinstance(tid, bool):
+                seen_tasks.add(str(tid))
+            if isinstance(vpath, str) and vpath.strip():
+                seen_videos.add(vpath.strip().lower())
+
+        count = len(seen_tasks) if seen_tasks else len(samples)
+        unique_videos = len(seen_videos)
+
         if count < min_samples:
             errors.append(
-                f"{exp_id}: gold set {path} has only {count} samples (minimum required: {min_samples})"
+                f"{exp_id}: gold set {path} has only {count} unique samples (minimum required: {min_samples})"
             )
             continue
+        if unique_videos < min_samples:
+            errors.append(
+                f"{exp_id}: gold set {path} has only {unique_videos} unique videos (minimum required: {min_samples})"
+            )
+            continue
+
+        n_valid_paired = payload.get("n_valid_paired_tasks")
+        if (
+            isinstance(n_valid_paired, bool)
+            or not isinstance(n_valid_paired, (int, float))
+            or int(n_valid_paired) < min_samples
+        ):
+            errors.append(
+                f"{exp_id}: gold set {path} missing/insufficient n_valid_paired_tasks ({n_valid_paired!r} < {min_samples})"
+            )
+            continue
+
+        n_steps_paired = payload.get("n_steps_paired")
+        if (
+            isinstance(n_steps_paired, bool)
+            or not isinstance(n_steps_paired, (int, float))
+            or int(n_steps_paired) < min_samples
+        ):
+            errors.append(
+                f"{exp_id}: gold set {path} missing/insufficient paired steps ({n_steps_paired!r} < {min_samples})"
+            )
+            continue
+
+        gate_status = payload.get("gate_status")
+        if gate_status != "READY_AUTO":
+            errors.append(f"{exp_id}: gold set gate_status={gate_status!r} != 'READY_AUTO'")
+            continue
+
         kappa = payload.get("kappa_3tier")
         mae = payload.get("overall_mae")
         k_th = float(entry.get("teacher_kappa_threshold", 0.70))
         m_th = float(entry.get("max_overall_mae", 8.0))
-        if kappa is not None and float(kappa) < k_th:
+        if (
+            isinstance(kappa, bool)
+            or not isinstance(kappa, (int, float))
+            or not math.isfinite(float(kappa))
+        ):
+            errors.append(f"{exp_id}: gold set missing finite kappa_3tier ({kappa!r})")
+            continue
+        if (
+            isinstance(mae, bool)
+            or not isinstance(mae, (int, float))
+            or not math.isfinite(float(mae))
+        ):
+            errors.append(f"{exp_id}: gold set missing finite overall_mae ({mae!r})")
+            continue
+        if float(kappa) < k_th:
             errors.append(f"{exp_id}: gold set kappa {kappa} < threshold {k_th}")
-        if mae is not None and float(mae) > m_th:
+            continue
+        if float(mae) > m_th:
             errors.append(f"{exp_id}: gold set MAE {mae} > max {m_th}")
-        verified.append({"experiment": exp_id, "samples": count, "kappa": kappa, "mae": mae})
+            continue
+        verified.append(
+            {
+                "experiment": exp_id,
+                "samples": count,
+                "unique_videos": unique_videos,
+                "n_steps_paired": n_steps_paired,
+                "kappa": float(kappa),
+                "mae": float(mae),
+            }
+        )
 
     status = "FAIL" if errors else ("PENDING" if pending and not verified else "PASS")
     return {

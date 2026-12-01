@@ -7,6 +7,7 @@ payloads do not inflate the metadata database. Back up this whole directory.
 
 from contextlib import contextmanager
 import atexit
+import hashlib
 import json
 import logging
 import os
@@ -156,16 +157,74 @@ class AnalysisTaskStore:
                     max_score INTEGER,
                     quality_proxy_count INTEGER NOT NULL DEFAULT 0,
                     quality_attenuated INTEGER NOT NULL DEFAULT 0,
+                    quality_alert INTEGER NOT NULL DEFAULT 0,
                     min_quality_proxy_score REAL,
                     heuristic_step_count INTEGER NOT NULL DEFAULT 0,
+                    snapshot_sha256 TEXT,
                     shadow_payload TEXT NOT NULL,
                     audited INTEGER NOT NULL DEFAULT 0,
                     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
                 )
             """)
+            shadow_cols = {
+                row["name"]
+                for row in conn.execute("PRAGMA table_info(shadow_scoring_logs)").fetchall()
+            }
+            if "quality_alert" not in shadow_cols:
+                conn.execute(
+                    "ALTER TABLE shadow_scoring_logs ADD COLUMN quality_alert INTEGER NOT NULL DEFAULT 0"
+                )
+            if "snapshot_sha256" not in shadow_cols:
+                conn.execute(
+                    "ALTER TABLE shadow_scoring_logs ADD COLUMN snapshot_sha256 TEXT"
+                )
+            # Idempotent legacy backfill: ensure low-proxy rows carry quality_alert=1 and titration never flags attenuated=1.
+            conn.execute("""
+                UPDATE shadow_scoring_logs
+                SET quality_alert = 1
+                WHERE quality_alert = 0
+                  AND (quality_attenuated = 1 OR (min_quality_proxy_score IS NOT NULL AND min_quality_proxy_score < 0.60))
+            """)
+            conn.execute("""
+                UPDATE shadow_scoring_logs
+                SET quality_attenuated = 0
+                WHERE protocol_id = 'titration' AND quality_attenuated = 1
+            """)
             conn.execute("""
                 CREATE INDEX IF NOT EXISTS idx_shadow_scoring_exp_created
-                ON shadow_scoring_logs (protocol_id, audited, created_at DESC)
+                ON shadow_scoring_logs (protocol_id, audited, quality_alert DESC, created_at DESC)
+            """)
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS shadow_qa_audits (
+                    task_id TEXT PRIMARY KEY,
+                    protocol_id TEXT NOT NULL,
+                    video_path TEXT,
+                    snapshot_sha256 TEXT,
+                    sampling_reason TEXT,
+                    auto_snapshot TEXT NOT NULL,
+                    teacher_evaluation TEXT NOT NULL,
+                    source TEXT NOT NULL DEFAULT 'batch_import',
+                    audited_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
+            qa_cols = {
+                row["name"]
+                for row in conn.execute("PRAGMA table_info(shadow_qa_audits)").fetchall()
+            }
+            if "snapshot_sha256" not in qa_cols:
+                conn.execute("ALTER TABLE shadow_qa_audits ADD COLUMN snapshot_sha256 TEXT")
+            if "sampling_reason" not in qa_cols:
+                conn.execute("ALTER TABLE shadow_qa_audits ADD COLUMN sampling_reason TEXT")
+            # Reconcile audited flag against shadow_qa_audits so legacy /review flags cannot exclude unaudited tasks.
+            conn.execute("""
+                UPDATE shadow_scoring_logs
+                SET audited = CASE
+                    WHEN EXISTS (
+                        SELECT 1 FROM shadow_qa_audits a
+                        WHERE a.task_id = shadow_scoring_logs.task_id
+                          AND (a.snapshot_sha256 IS NULL OR shadow_scoring_logs.snapshot_sha256 IS NULL
+                               OR a.snapshot_sha256 = shadow_scoring_logs.snapshot_sha256)
+                    ) THEN 1 ELSE 0 END
             """)
 
     @contextmanager
@@ -357,10 +416,6 @@ class AnalysisTaskStore:
                 ON CONFLICT(task_id) DO UPDATE SET revision=excluded.revision,
                     evaluation=excluded.evaluation, updated_at=CURRENT_TIMESTAMP
             """, (task_id, revision, encoded))
-            conn.execute(
-                "UPDATE shadow_scoring_logs SET audited = 1 WHERE task_id = ?",
-                (task_id,),
-            )
         return revision
 
     def record_shadow_scoring(self, task_id, evaluation, *, video_path=None):
@@ -383,6 +438,7 @@ class AnalysisTaskStore:
         steps = evaluation.get("steps") if isinstance(evaluation.get("steps"), list) else []
         proxy_scores = []
         quality_attenuated = 0
+        quality_alert = 0
         heuristic_step_count = 0
         step_summaries = []
         for step in steps:
@@ -393,12 +449,13 @@ class AnalysisTaskStore:
             proxy = step.get("qualityProxy")
             if isinstance(proxy, dict):
                 p_score = proxy.get("score")
-                if isinstance(p_score, (int, float)):
+                if not isinstance(p_score, bool) and isinstance(p_score, (int, float)):
                     proxy_scores.append(float(p_score))
-                    if float(p_score) < 0.35:
-                        quality_attenuated = 1
-            if "画面质量代理提示" in str(step.get("reason") or ""):
-                quality_attenuated = 1
+                    if float(p_score) < 0.60:
+                        quality_alert = 1
+                if proxy.get("attenuated") is True:
+                    quality_attenuated = 1
+                    quality_alert = 1
             step_summaries.append({
                 "id": step.get("id"),
                 "name": step.get("name"),
@@ -410,11 +467,14 @@ class AnalysisTaskStore:
             })
 
         min_proxy = min(proxy_scores) if proxy_scores else None
+        canonical_auto = json.dumps(evaluation, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+        snapshot_sha = hashlib.sha256(canonical_auto.encode("utf-8")).hexdigest()[:16]
         payload = {
             "taskId": task_id,
             "protocolId": protocol_id,
             "experimentTier": experiment_tier,
             "modelId": model_id,
+            "snapshotSha256": snapshot_sha,
             "overallScore": overall_score,
             "maxScore": max_score,
             "stepSummaries": step_summaries,
@@ -422,13 +482,22 @@ class AnalysisTaskStore:
         }
         encoded = json.dumps(payload, ensure_ascii=False, allow_nan=False)
         with self._lock, self._connection() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            already_audited = (
+                conn.execute(
+                    "SELECT 1 FROM shadow_qa_audits WHERE task_id = ? AND (snapshot_sha256 IS NULL OR snapshot_sha256 = ?)",
+                    (task_id, snapshot_sha),
+                ).fetchone()
+                is not None
+            )
             conn.execute(
                 """
                 INSERT INTO shadow_scoring_logs (
                     task_id, protocol_id, experiment_tier, video_path, model_id,
                     overall_score, max_score, quality_proxy_count, quality_attenuated,
-                    min_quality_proxy_score, heuristic_step_count, shadow_payload
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    quality_alert, min_quality_proxy_score, heuristic_step_count,
+                    snapshot_sha256, shadow_payload, audited
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(task_id) DO UPDATE SET
                     protocol_id=excluded.protocol_id,
                     experiment_tier=excluded.experiment_tier,
@@ -438,9 +507,12 @@ class AnalysisTaskStore:
                     max_score=excluded.max_score,
                     quality_proxy_count=excluded.quality_proxy_count,
                     quality_attenuated=excluded.quality_attenuated,
+                    quality_alert=excluded.quality_alert,
                     min_quality_proxy_score=excluded.min_quality_proxy_score,
                     heuristic_step_count=excluded.heuristic_step_count,
-                    shadow_payload=excluded.shadow_payload
+                    snapshot_sha256=excluded.snapshot_sha256,
+                    shadow_payload=excluded.shadow_payload,
+                    audited=excluded.audited
                 """,
                 (
                     task_id,
@@ -452,15 +524,146 @@ class AnalysisTaskStore:
                     int(max_score) if isinstance(max_score, (int, float)) else None,
                     len(proxy_scores),
                     quality_attenuated,
+                    quality_alert,
                     min_proxy,
                     heuristic_step_count,
+                    snapshot_sha,
                     encoded,
+                    1 if already_audited else 0,
                 ),
             )
         return True
 
+    def commit_shadow_qa_audits(self, audits, *, source="batch_import", force_overwrite=False):
+        """Atomically persist validated internal QA audits with snapshot-version & conflict checks."""
+        if not audits:
+            return 0
+        with self._lock, self._connection() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            for item in audits:
+                tid = str(item["taskId"])
+                pid = str(item["protocolId"])
+                vpath = item.get("videoPath")
+                sampling_reason = item.get("samplingReason")
+                canonical_auto = json.dumps(
+                    item["auto"], ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False
+                )
+                expected_sha = item.get("snapshotSha256") or hashlib.sha256(
+                    canonical_auto.encode("utf-8")
+                ).hexdigest()[:16]
+
+                shadow_row = conn.execute(
+                    "SELECT snapshot_sha256 FROM shadow_scoring_logs WHERE task_id = ?",
+                    (tid,),
+                ).fetchone()
+                if shadow_row is not None and shadow_row["snapshot_sha256"]:
+                    if str(shadow_row["snapshot_sha256"]) != str(expected_sha):
+                        raise ValueError(
+                            f"{tid}: stale audit snapshot ({expected_sha} != current {shadow_row['snapshot_sha256']})"
+                        )
+
+                auto_enc = json.dumps(item["auto"], ensure_ascii=False, allow_nan=False)
+                teacher_canonical = json.dumps(
+                    item["teacher"], ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False
+                )
+                prior = conn.execute(
+                    "SELECT teacher_evaluation, snapshot_sha256 FROM shadow_qa_audits WHERE task_id = ?",
+                    (tid,),
+                ).fetchone()
+                if prior is not None and not force_overwrite:
+                    try:
+                        prior_canonical = json.dumps(
+                            json.loads(prior["teacher_evaluation"]),
+                            ensure_ascii=False,
+                            sort_keys=True,
+                            separators=(",", ":"),
+                            allow_nan=False,
+                        )
+                    except (TypeError, ValueError):
+                        prior_canonical = ""
+                    if prior_canonical == teacher_canonical and (
+                        prior["snapshot_sha256"] in (None, expected_sha)
+                    ):
+                        # Idempotent retry of identical audit content.
+                        conn.execute("UPDATE shadow_scoring_logs SET audited = 1 WHERE task_id = ?", (tid,))
+                        continue
+                    raise ValueError(
+                        f"{tid}: conflicting QA audit already committed (pass force_overwrite=True to replace)"
+                    )
+
+                teacher_enc = json.dumps(item["teacher"], ensure_ascii=False, allow_nan=False)
+                conn.execute(
+                    """
+                    INSERT INTO shadow_qa_audits (
+                        task_id, protocol_id, video_path, snapshot_sha256, sampling_reason,
+                        auto_snapshot, teacher_evaluation, source
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                    ON CONFLICT(task_id) DO UPDATE SET
+                        protocol_id=excluded.protocol_id,
+                        video_path=excluded.video_path,
+                        snapshot_sha256=excluded.snapshot_sha256,
+                        sampling_reason=excluded.sampling_reason,
+                        auto_snapshot=excluded.auto_snapshot,
+                        teacher_evaluation=excluded.teacher_evaluation,
+                        source=excluded.source,
+                        audited_at=CURRENT_TIMESTAMP
+                    """,
+                    (
+                        tid,
+                        pid,
+                        str(vpath) if vpath else None,
+                        str(expected_sha),
+                        str(sampling_reason) if sampling_reason else None,
+                        auto_enc,
+                        teacher_enc,
+                        str(source),
+                    ),
+                )
+                conn.execute(
+                    "UPDATE shadow_scoring_logs SET audited = 1 WHERE task_id = ?",
+                    (tid,),
+                )
+        return len(audits)
+
+    def export_committed_shadow_qa_pairs(self, *, protocol_id=None):
+        """Re-export all committed internal QA audits as eval_teacher_agreement.py pairs."""
+        clauses = []
+        params = []
+        if protocol_id:
+            clauses.append("protocol_id = ?")
+            params.append(str(protocol_id))
+        where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+        sql = f"""
+            SELECT task_id, protocol_id, video_path, snapshot_sha256, sampling_reason,
+                   auto_snapshot, teacher_evaluation, source, audited_at
+            FROM shadow_qa_audits
+            {where}
+            ORDER BY audited_at ASC, task_id ASC
+        """
+        with self._lock, self._connection() as conn:
+            rows = conn.execute(sql, params).fetchall()
+        pairs = []
+        for row in rows:
+            try:
+                auto_eval = json.loads(row["auto_snapshot"])
+                teacher_eval = json.loads(row["teacher_evaluation"])
+            except (TypeError, ValueError):
+                continue
+            pairs.append({
+                "taskId": row["task_id"],
+                "protocolId": row["protocol_id"],
+                "videoPath": row["video_path"],
+                "snapshotSha256": row["snapshot_sha256"],
+                "samplingReason": row["sampling_reason"],
+                "source": row["source"],
+                "auditedAt": row["audited_at"],
+                "auto": auto_eval,
+                "teacher": teacher_eval,
+            })
+        return pairs
+
     def list_shadow_records(self, *, protocol_id=None, unaudited_only=False, limit=100):
-        """Return shadow scoring records ordered by quality attenuation risk first, then recency."""
+        """Return shadow scoring records ordered by quality risk first, then recency."""
         clauses = []
         params = []
         if protocol_id:
@@ -472,11 +675,11 @@ class AnalysisTaskStore:
         sql = f"""
             SELECT task_id, protocol_id, experiment_tier, video_path, model_id,
                    overall_score, max_score, quality_proxy_count, quality_attenuated,
-                   min_quality_proxy_score, heuristic_step_count, shadow_payload,
-                   audited, created_at
+                   quality_alert, min_quality_proxy_score, heuristic_step_count,
+                   shadow_payload, audited, created_at
             FROM shadow_scoring_logs
             {where}
-            ORDER BY quality_attenuated DESC, created_at DESC
+            ORDER BY quality_attenuated DESC, quality_alert DESC, created_at DESC
             LIMIT ?
         """
         params.append(max(1, int(limit)))
@@ -498,6 +701,7 @@ class AnalysisTaskStore:
                 "maxScore": row["max_score"],
                 "qualityProxyCount": row["quality_proxy_count"],
                 "qualityAttenuated": bool(row["quality_attenuated"]),
+                "qualityAlert": bool(row["quality_alert"]),
                 "minQualityProxyScore": row["min_quality_proxy_score"],
                 "heuristicStepCount": row["heuristic_step_count"],
                 "audited": bool(row["audited"]),
@@ -516,6 +720,7 @@ class AnalysisTaskStore:
                        COUNT(*) AS total_count,
                        SUM(CASE WHEN audited = 1 THEN 1 ELSE 0 END) AS audited_count,
                        SUM(CASE WHEN quality_attenuated = 1 THEN 1 ELSE 0 END) AS attenuated_count,
+                       SUM(CASE WHEN quality_alert = 1 THEN 1 ELSE 0 END) AS alert_count,
                        SUM(CASE WHEN quality_proxy_count > 0 THEN 1 ELSE 0 END) AS proxy_checked_count,
                        AVG(overall_score) AS avg_score,
                        MIN(min_quality_proxy_score) AS min_proxy_score,
@@ -525,17 +730,23 @@ class AnalysisTaskStore:
                 ORDER BY total_count DESC, protocol_id ASC
                 """
             ).fetchall()
+            committed_audits = int(
+                conn.execute("SELECT COUNT(*) AS c FROM shadow_qa_audits").fetchone()["c"] or 0
+            )
         by_experiment = []
         total_records = 0
         audited_records = 0
         attenuated_records = 0
+        alerted_records = 0
         for row in rows:
             t = int(row["total_count"] or 0)
             a = int(row["audited_count"] or 0)
             q = int(row["attenuated_count"] or 0)
+            al = int(row["alert_count"] or 0)
             total_records += t
             audited_records += a
             attenuated_records += q
+            alerted_records += al
             by_experiment.append({
                 "protocolId": row["protocol_id"],
                 "experimentTier": row["experiment_tier"],
@@ -543,6 +754,7 @@ class AnalysisTaskStore:
                 "auditedRecords": a,
                 "unauditedRecords": t - a,
                 "attenuatedRecords": q,
+                "alertedRecords": al,
                 "proxyCheckedRecords": int(row["proxy_checked_count"] or 0),
                 "avgOverallScore": round(float(row["avg_score"]), 2) if row["avg_score"] is not None else None,
                 "minQualityProxyScore": round(float(row["min_proxy_score"]), 3) if row["min_proxy_score"] is not None else None,
@@ -553,6 +765,8 @@ class AnalysisTaskStore:
             "auditedRecords": audited_records,
             "unauditedRecords": total_records - audited_records,
             "attenuatedRecords": attenuated_records,
+            "alertedRecords": alerted_records,
+            "committedAuditCount": committed_audits,
             "byExperiment": by_experiment,
         }
 

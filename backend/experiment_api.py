@@ -95,6 +95,10 @@ def run_protocol_analysis(
             except Exception as error:
                 logging.exception("Auxiliary analysis failed for %s", task_id)
                 result["auxiliaryError"] = str(error)
+        try:
+            store.record_shadow_scoring(task_id, evaluation, video_path=video_path)
+        except Exception as shadow_err:
+            logging.warning("Shadow scoring persistence failed for %s: %s", task_id, shadow_err)
         store.update(
             task_id,
             status="completed",
@@ -102,10 +106,6 @@ def run_protocol_analysis(
             result=result,
             message=evaluation["scoringNote"] or "自动打分完成",
         )
-        try:
-            store.record_shadow_scoring(task_id, evaluation, video_path=video_path)
-        except Exception as shadow_err:
-            logging.warning("Shadow scoring persistence failed for %s: %s", task_id, shadow_err)
     except Exception as error:
         logging.exception("Experiment evaluation failed for %s", task_id)
         store.record_failure(task_id, str(error))

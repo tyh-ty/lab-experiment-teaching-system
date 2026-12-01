@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sqlite3
 from collections import defaultdict
 from pathlib import Path
@@ -41,7 +42,8 @@ def cohens_kappa(y_auto: list[str], y_teacher: list[str], labels: tuple[str, ...
         pb = sum(b == lbl for b in y_teacher) / n
         pe += pa * pb
     if abs(1.0 - pe) < 1e-12:
-        return 1.0 if abs(1.0 - po) < 1e-12 else 0.0
+        # Degenerate single-class distribution (denominator = 0): kappa is statistically undefined.
+        return None
     return (po - pe) / (1.0 - pe)
 
 
@@ -91,6 +93,70 @@ def load_pairs_from_sqlite(db_path: Path) -> list[dict[str, Any]]:
     return pairs
 
 
+def _is_finite_number(val: Any) -> bool:
+    return not isinstance(val, bool) and isinstance(val, (int, float)) and math.isfinite(float(val))
+
+
+def _extract_valid_step_pairs(item: dict[str, Any]) -> tuple[list[tuple[float, float, float]], int]:
+    """Extract matched, finite, non-teacher_confirm (auto_score, teacher_score, max_score) tuples."""
+    auto = item.get("auto")
+    teacher = item.get("teacher")
+    if not isinstance(auto, dict) or not isinstance(teacher, dict):
+        return [], 0
+    a_steps = {s["id"]: s for s in auto.get("steps", []) if isinstance(s, dict) and s.get("id")}
+    matched: list[tuple[float, float, float]] = []
+    teacher_confirm_steps = 0
+    seen_ids: set[str] = set()
+    for ts in teacher.get("steps", []):
+        if not isinstance(ts, dict):
+            continue
+        sid = ts.get("id")
+        if not isinstance(sid, str) or sid in seen_ids:
+            continue
+        a_step = a_steps.get(sid)
+        if not a_step:
+            continue
+        seen_ids.add(sid)
+        if a_step.get("status") == "teacher_confirm":
+            teacher_confirm_steps += 1
+            continue
+        a_sc = a_step.get("score")
+        t_sc = ts.get("score")
+        mx = ts.get("maxScore") or a_step.get("maxScore") or 0.0
+        if not (_is_finite_number(a_sc) and _is_finite_number(t_sc) and _is_finite_number(mx) and float(mx) > 0):
+            continue
+        matched.append((float(a_sc), float(t_sc), float(mx)))
+    return matched, teacher_confirm_steps
+
+
+def filter_and_deduplicate_valid_pairs(pairs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Keep only pairs with a real independent videoPath, finite overall scores, and >=1 paired step,
+    then deduplicate by (protocolId, normalized videoPath) so each video contributes at most once."""
+    ordered_keys: list[tuple[str, str]] = []
+    by_key: dict[tuple[str, str], dict[str, Any]] = {}
+    for item in pairs:
+        if not isinstance(item, dict):
+            continue
+        auto = item.get("auto")
+        teacher = item.get("teacher")
+        if not isinstance(auto, dict) or not isinstance(teacher, dict):
+            continue
+        vpath = item.get("videoPath")
+        if not isinstance(vpath, str) or not vpath.strip():
+            continue
+        if not (_is_finite_number(auto.get("overallScore")) and _is_finite_number(teacher.get("overallScore"))):
+            continue
+        matched_steps, _ = _extract_valid_step_pairs(item)
+        if not matched_steps:
+            continue
+        exp_id = str(auto.get("protocolId") or teacher.get("protocolId") or "unknown")
+        key = (exp_id, vpath.strip().lower())
+        if key not in by_key:
+            ordered_keys.append(key)
+        by_key[key] = item
+    return [by_key[k] for k in ordered_keys]
+
+
 def evaluate_pairs(
     pairs: list[dict[str, Any]],
     *,
@@ -98,10 +164,18 @@ def evaluate_pairs(
     kappa_gate: float = 0.70,
     mae_gate: float = 8.0,
 ) -> dict[str, Any]:
+    # Evaluate kappa, MAE, and counts strictly over the SAME deduplicated valid-video cohort.
+    valid_cohort = filter_and_deduplicate_valid_pairs(pairs)
     grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for item in pairs:
+    for item in valid_cohort:
         exp_id = str(item["auto"].get("protocolId") or item["teacher"].get("protocolId") or "unknown")
         grouped[exp_id].append(item)
+
+    # Ensure protocols present in raw pairs (even if all invalid) still appear as INSUFFICIENT_DATA.
+    for item in pairs:
+        if isinstance(item, dict) and isinstance(item.get("auto"), dict):
+            exp_id = str(item["auto"].get("protocolId") or (item.get("teacher") or {}).get("protocolId") or "unknown")
+            grouped.setdefault(exp_id, [])
 
     def _summarize(items: list[dict[str, Any]]) -> dict[str, Any]:
         overall_abs_err: list[float] = []
@@ -118,35 +192,20 @@ def evaluate_pairs(
         partial_drift = 0
 
         for it in items:
-            a_ov = it["auto"].get("overallScore")
-            t_ov = it["teacher"].get("overallScore")
-            if isinstance(a_ov, (int, float)) and isinstance(t_ov, (int, float)):
-                diff = float(a_ov) - float(t_ov)
-                overall_abs_err.append(abs(diff))
-                overall_signed_err.append(diff)
+            a_ov = float(it["auto"]["overallScore"])
+            t_ov = float(it["teacher"]["overallScore"])
+            diff = a_ov - t_ov
+            overall_abs_err.append(abs(diff))
+            overall_signed_err.append(diff)
 
-            a_steps = {s["id"]: s for s in it["auto"].get("steps", []) if isinstance(s, dict)}
-            for ts in it["teacher"].get("steps", []):
-                if not isinstance(ts, dict):
-                    continue
-                sid = ts.get("id")
-                a_step = a_steps.get(sid)
-                if not a_step:
-                    continue
-                if a_step.get("status") == "teacher_confirm":
-                    teacher_confirm_steps += 1
-                    continue
-                a_sc = a_step.get("score")
-                t_sc = ts.get("score")
-                mx = float(ts.get("maxScore") or a_step.get("maxScore") or 0.0)
-                if not (isinstance(a_sc, (int, float)) and isinstance(t_sc, (int, float)) and mx > 0):
-                    continue
-                a_sc_f, t_sc_f = float(a_sc), float(t_sc)
+            matched_steps, tc_count = _extract_valid_step_pairs(it)
+            teacher_confirm_steps += tc_count
+            for a_sc_f, t_sc_f, mx_f in matched_steps:
                 step_abs_err.append(abs(a_sc_f - t_sc_f))
                 if abs(a_sc_f - t_sc_f) < 1e-6:
                     exact_matches += 1
-                ta = _step_tier(a_sc_f, mx)
-                tt = _step_tier(t_sc_f, mx)
+                ta = _step_tier(a_sc_f, mx_f)
+                tt = _step_tier(t_sc_f, mx_f)
                 if ta and tt:
                     tier_auto.append(ta)
                     tier_teacher.append(tt)
@@ -159,7 +218,7 @@ def evaluate_pairs(
                     elif abs(a_sc_f - t_sc_f) >= 1e-6:
                         partial_drift += 1
 
-        n_tasks = len(items)
+        n_valid_videos = len(items)
         n_steps = len(tier_auto)
         k_tier = cohens_kappa(tier_auto, tier_teacher, ("zero", "partial", "full"))
         k_bin = cohens_kappa(bin_auto, bin_teacher, ("fail", "pass"))
@@ -168,15 +227,23 @@ def evaluate_pairs(
         mae_step = (sum(step_abs_err) / len(step_abs_err)) if step_abs_err else None
         exact_rate = (exact_matches / n_steps) if n_steps else None
 
-        if n_tasks < min_tasks_for_gate or k_tier is None or mae_overall is None:
+        sufficient = (
+            n_valid_videos >= min_tasks_for_gate
+            and n_steps >= min_tasks_for_gate
+            and _is_finite_number(k_tier)
+            and _is_finite_number(mae_overall)
+        )
+        if not sufficient:
             gate_status = "INSUFFICIENT_DATA"
-        elif k_tier >= kappa_gate and mae_overall <= mae_gate:
+        elif float(k_tier) >= kappa_gate and float(mae_overall) <= mae_gate:
             gate_status = "READY_AUTO"
         else:
             gate_status = "ASSISTED_MANUAL"
 
         return {
-            "n_tasks": n_tasks,
+            "n_tasks": n_valid_videos,
+            "n_unique_videos": n_valid_videos,
+            "n_valid_paired_tasks": n_valid_videos,
             "n_scored_pairs": len(overall_abs_err),
             "n_steps_paired": n_steps,
             "teacher_confirm_steps": teacher_confirm_steps,
@@ -201,7 +268,7 @@ def evaluate_pairs(
             "min_kappa_3tier": kappa_gate,
             "max_overall_mae": mae_gate,
         },
-        "overall": _summarize(pairs),
+        "overall": _summarize(valid_cohort),
         "by_experiment": by_exp,
     }
 
@@ -237,22 +304,66 @@ def render_markdown(report: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def load_shadow_audits_from_sqlite(db_path: Path) -> list[dict[str, Any]]:
+    """Load strictly committed full internal QA audits from shadow_qa_audits (read-only)."""
+    if not db_path.is_file():
+        return []
+    uri = f"file:{db_path.resolve().as_posix()}?mode=ro"
+    conn = sqlite3.connect(uri, uri=True, timeout=10)
+    conn.row_factory = sqlite3.Row
+    try:
+        has_table = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='shadow_qa_audits'"
+        ).fetchone()
+        if not has_table:
+            return []
+        rows = conn.execute(
+            """
+            SELECT task_id, protocol_id, video_path, auto_snapshot, teacher_evaluation, audited_at
+            FROM shadow_qa_audits
+            ORDER BY audited_at ASC, task_id ASC
+            """
+        ).fetchall()
+        pairs: list[dict[str, Any]] = []
+        for row in rows:
+            try:
+                auto_eval = json.loads(row["auto_snapshot"])
+                teacher_eval = json.loads(row["teacher_evaluation"])
+            except (TypeError, ValueError):
+                continue
+            if isinstance(auto_eval, dict) and isinstance(teacher_eval, dict):
+                pairs.append(
+                    {
+                        "taskId": row["task_id"],
+                        "protocolId": row["protocol_id"],
+                        "videoPath": row["video_path"],
+                        "auditedAt": row["audited_at"],
+                        "auto": auto_eval,
+                        "teacher": teacher_eval,
+                    }
+                )
+        return pairs
+    finally:
+        conn.close()
+
+
 def export_gold_sets(
     pairs: list[dict[str, Any]],
     report: dict[str, Any],
     gold_dir: Path,
 ) -> list[Path]:
     """Write per-experiment gold-set QA summaries compatible with verify_release_gate.py."""
+    valid_cohort = filter_and_deduplicate_valid_pairs(pairs)
     grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for item in pairs:
+    for item in valid_cohort:
         exp_id = str(item["auto"].get("protocolId") or item["teacher"].get("protocolId") or "unknown")
         grouped[exp_id].append(item)
 
     gold_dir.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
-    for exp_id, items in sorted(grouped.items()):
-        metrics = report.get("by_experiment", {}).get(exp_id)
-        if not metrics or metrics.get("n_tasks", 0) <= 0:
+    for exp_id, metrics in sorted(report.get("by_experiment", {}).items()):
+        items = grouped.get(exp_id, [])
+        if not metrics:
             continue
         samples = [
             {
@@ -266,6 +377,9 @@ def export_gold_sets(
         payload = {
             "experiment": exp_id,
             "reviewed_tasks": metrics["n_tasks"],
+            "unique_videos": metrics["n_unique_videos"],
+            "n_valid_paired_tasks": metrics["n_valid_paired_tasks"],
+            "n_steps_paired": metrics["n_steps_paired"],
             "kappa_3tier": metrics["step_kappa_3tier"],
             "kappa_binary": metrics["step_kappa_binary"],
             "overall_mae": metrics["overall_score_mae"],
@@ -275,7 +389,9 @@ def export_gold_sets(
             "samples": samples,
         }
         out_path = gold_dir / f"{exp_id}.json"
-        out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        tmp_path = gold_dir / f"{exp_id}.{hash(out_path) & 0xFFFF:04x}.tmp"
+        tmp_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        tmp_path.replace(out_path)
         written.append(out_path)
     return written
 
@@ -283,7 +399,9 @@ def export_gold_sets(
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--db", type=Path, default=DEFAULT_DB, help="Path to analysis-tasks.sqlite3")
-    ap.add_argument("--json", type=Path, default=None, help="Optional JSON file containing [{auto, teacher}, ...] pairs")
+    ap.add_argument("--json", type=Path, default=None, help="Internal QA pairs JSON file (isolates from legacy reviews)")
+    ap.add_argument("--from-shadow-audits", action="store_true", help="Load committed full internal QA audits from shadow_qa_audits")
+    ap.add_argument("--include-sqlite-reviews", action="store_true", help="Explicitly merge legacy analysis_task_reviews")
     ap.add_argument("--out-json", type=Path, default=ROOT / "output/teacher-agreement/report.json")
     ap.add_argument("--out-md", type=Path, default=ROOT / "output/teacher-agreement/DASHBOARD.md")
     ap.add_argument(
@@ -297,11 +415,15 @@ def main() -> None:
     ap.add_argument("--mae-gate", type=float, default=8.0)
     args = ap.parse_args()
 
-    pairs = load_pairs_from_sqlite(args.db)
+    pairs: list[dict[str, Any]] = []
+    if args.from_shadow_audits:
+        pairs.extend(load_shadow_audits_from_sqlite(args.db))
     if args.json and args.json.is_file():
         extra = json.loads(args.json.read_text(encoding="utf-8"))
         if isinstance(extra, list):
             pairs.extend(extra)
+    if args.include_sqlite_reviews or (not args.from_shadow_audits and args.json is None):
+        pairs.extend(load_pairs_from_sqlite(args.db))
 
     report = evaluate_pairs(
         pairs,

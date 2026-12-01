@@ -210,8 +210,9 @@ def enrich_evaluation_with_quality_proxies(
                 proxy = assess_microscope_image_frames(frames)
                 if proxy is None:
                     continue
+                proxy["attenuated"] = False
                 step["qualityProxy"] = proxy
-                # Conservative adjustment: only attenuate score when frame is clearly black/flat (<0.35).
+                # Conservative adjustment: only attenuate score when frame is clearly black/flat/severe-defocus (<0.35).
                 if (
                     step.get("status") == "auto_scored"
                     and isinstance(step.get("score"), (int, float))
@@ -221,6 +222,7 @@ def enrich_evaluation_with_quality_proxies(
                     adjusted = _half_up(float(step["score"]) * 0.6)
                     step["score"] = min(int(step["score"]), max(0, adjusted))
                     step["reason"] = f"{step['reason']}；画面质量代理提示有效视野不足，已保守调至 {step['score']} 分"
+                    proxy["attenuated"] = True
                     modified_score = True
 
         elif protocol_id == "titration":
@@ -232,6 +234,7 @@ def enrich_evaluation_with_quality_proxies(
                 frames = sample_window_frames(path, intervals, max_frames=10)
                 proxy = assess_titration_color_shift_frames(frames)
                 if proxy is not None:
+                    proxy["attenuated"] = False
                     target_step["qualityProxy"] = proxy
     except Exception as exc:
         _logger.warning("Quality proxy evaluation failed for %s (%s): %s", protocol_id, path, exc)
