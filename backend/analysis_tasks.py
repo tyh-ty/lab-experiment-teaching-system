@@ -145,6 +145,28 @@ class AnalysisTaskStore:
                     updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
                 )
             """)
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS shadow_scoring_logs (
+                    task_id TEXT PRIMARY KEY,
+                    protocol_id TEXT NOT NULL,
+                    experiment_tier TEXT,
+                    video_path TEXT,
+                    model_id TEXT,
+                    overall_score INTEGER,
+                    max_score INTEGER,
+                    quality_proxy_count INTEGER NOT NULL DEFAULT 0,
+                    quality_attenuated INTEGER NOT NULL DEFAULT 0,
+                    min_quality_proxy_score REAL,
+                    heuristic_step_count INTEGER NOT NULL DEFAULT 0,
+                    shadow_payload TEXT NOT NULL,
+                    audited INTEGER NOT NULL DEFAULT 0,
+                    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
+            conn.execute("""
+                CREATE INDEX IF NOT EXISTS idx_shadow_scoring_exp_created
+                ON shadow_scoring_logs (protocol_id, audited, created_at DESC)
+            """)
 
     @contextmanager
     def _connection(self):
@@ -335,7 +357,204 @@ class AnalysisTaskStore:
                 ON CONFLICT(task_id) DO UPDATE SET revision=excluded.revision,
                     evaluation=excluded.evaluation, updated_at=CURRENT_TIMESTAMP
             """, (task_id, revision, encoded))
+            conn.execute(
+                "UPDATE shadow_scoring_logs SET audited = 1 WHERE task_id = ?",
+                (task_id,),
+            )
         return revision
+
+    def record_shadow_scoring(self, task_id, evaluation, *, video_path=None):
+        """Silently persist shadow scoring telemetry & quality proxy signals for internal QA."""
+        if not isinstance(evaluation, dict):
+            return False
+        protocol_id = str(evaluation.get("protocolId") or "unknown")
+        experiment_tier = evaluation.get("experimentTier")
+        model_info = evaluation.get("modelInfo") if isinstance(evaluation.get("modelInfo"), dict) else {}
+        model_id = str(
+            model_info.get("modelId")
+            or model_info.get("activeModel")
+            or model_info.get("model")
+            or model_info.get("variant")
+            or ""
+        ) or None
+        overall_score = evaluation.get("overallScore")
+        max_score = evaluation.get("maxScore")
+
+        steps = evaluation.get("steps") if isinstance(evaluation.get("steps"), list) else []
+        proxy_scores = []
+        quality_attenuated = 0
+        heuristic_step_count = 0
+        step_summaries = []
+        for step in steps:
+            if not isinstance(step, dict):
+                continue
+            if step.get("heuristicOnly"):
+                heuristic_step_count += 1
+            proxy = step.get("qualityProxy")
+            if isinstance(proxy, dict):
+                p_score = proxy.get("score")
+                if isinstance(p_score, (int, float)):
+                    proxy_scores.append(float(p_score))
+                    if float(p_score) < 0.35:
+                        quality_attenuated = 1
+            if "画面质量代理提示" in str(step.get("reason") or ""):
+                quality_attenuated = 1
+            step_summaries.append({
+                "id": step.get("id"),
+                "name": step.get("name"),
+                "score": step.get("score"),
+                "maxScore": step.get("maxScore"),
+                "status": step.get("status"),
+                "heuristicOnly": bool(step.get("heuristicOnly")),
+                "qualityProxy": proxy if isinstance(proxy, dict) else None,
+            })
+
+        min_proxy = min(proxy_scores) if proxy_scores else None
+        payload = {
+            "taskId": task_id,
+            "protocolId": protocol_id,
+            "experimentTier": experiment_tier,
+            "modelId": model_id,
+            "overallScore": overall_score,
+            "maxScore": max_score,
+            "stepSummaries": step_summaries,
+            "autoEvaluation": evaluation,
+        }
+        encoded = json.dumps(payload, ensure_ascii=False, allow_nan=False)
+        with self._lock, self._connection() as conn:
+            conn.execute(
+                """
+                INSERT INTO shadow_scoring_logs (
+                    task_id, protocol_id, experiment_tier, video_path, model_id,
+                    overall_score, max_score, quality_proxy_count, quality_attenuated,
+                    min_quality_proxy_score, heuristic_step_count, shadow_payload
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(task_id) DO UPDATE SET
+                    protocol_id=excluded.protocol_id,
+                    experiment_tier=excluded.experiment_tier,
+                    video_path=excluded.video_path,
+                    model_id=excluded.model_id,
+                    overall_score=excluded.overall_score,
+                    max_score=excluded.max_score,
+                    quality_proxy_count=excluded.quality_proxy_count,
+                    quality_attenuated=excluded.quality_attenuated,
+                    min_quality_proxy_score=excluded.min_quality_proxy_score,
+                    heuristic_step_count=excluded.heuristic_step_count,
+                    shadow_payload=excluded.shadow_payload
+                """,
+                (
+                    task_id,
+                    protocol_id,
+                    str(experiment_tier) if experiment_tier else None,
+                    str(video_path) if video_path else None,
+                    model_id,
+                    int(overall_score) if isinstance(overall_score, (int, float)) else None,
+                    int(max_score) if isinstance(max_score, (int, float)) else None,
+                    len(proxy_scores),
+                    quality_attenuated,
+                    min_proxy,
+                    heuristic_step_count,
+                    encoded,
+                ),
+            )
+        return True
+
+    def list_shadow_records(self, *, protocol_id=None, unaudited_only=False, limit=100):
+        """Return shadow scoring records ordered by quality attenuation risk first, then recency."""
+        clauses = []
+        params = []
+        if protocol_id:
+            clauses.append("protocol_id = ?")
+            params.append(str(protocol_id))
+        if unaudited_only:
+            clauses.append("audited = 0")
+        where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+        sql = f"""
+            SELECT task_id, protocol_id, experiment_tier, video_path, model_id,
+                   overall_score, max_score, quality_proxy_count, quality_attenuated,
+                   min_quality_proxy_score, heuristic_step_count, shadow_payload,
+                   audited, created_at
+            FROM shadow_scoring_logs
+            {where}
+            ORDER BY quality_attenuated DESC, created_at DESC
+            LIMIT ?
+        """
+        params.append(max(1, int(limit)))
+        with self._lock, self._connection() as conn:
+            rows = conn.execute(sql, params).fetchall()
+        records = []
+        for row in rows:
+            try:
+                payload = json.loads(row["shadow_payload"])
+            except (TypeError, ValueError):
+                payload = {}
+            records.append({
+                "taskId": row["task_id"],
+                "protocolId": row["protocol_id"],
+                "experimentTier": row["experiment_tier"],
+                "videoPath": row["video_path"],
+                "modelId": row["model_id"],
+                "overallScore": row["overall_score"],
+                "maxScore": row["max_score"],
+                "qualityProxyCount": row["quality_proxy_count"],
+                "qualityAttenuated": bool(row["quality_attenuated"]),
+                "minQualityProxyScore": row["min_quality_proxy_score"],
+                "heuristicStepCount": row["heuristic_step_count"],
+                "audited": bool(row["audited"]),
+                "createdAt": row["created_at"],
+                "payload": payload,
+            })
+        return records
+
+    def summarize_shadow_scoring(self):
+        """Aggregate shadow scoring counts & quality proxy alerts per experiment for internal QA."""
+        with self._lock, self._connection() as conn:
+            rows = conn.execute(
+                """
+                SELECT protocol_id,
+                       MAX(experiment_tier) AS experiment_tier,
+                       COUNT(*) AS total_count,
+                       SUM(CASE WHEN audited = 1 THEN 1 ELSE 0 END) AS audited_count,
+                       SUM(CASE WHEN quality_attenuated = 1 THEN 1 ELSE 0 END) AS attenuated_count,
+                       SUM(CASE WHEN quality_proxy_count > 0 THEN 1 ELSE 0 END) AS proxy_checked_count,
+                       AVG(overall_score) AS avg_score,
+                       MIN(min_quality_proxy_score) AS min_proxy_score,
+                       MAX(created_at) AS latest_at
+                FROM shadow_scoring_logs
+                GROUP BY protocol_id
+                ORDER BY total_count DESC, protocol_id ASC
+                """
+            ).fetchall()
+        by_experiment = []
+        total_records = 0
+        audited_records = 0
+        attenuated_records = 0
+        for row in rows:
+            t = int(row["total_count"] or 0)
+            a = int(row["audited_count"] or 0)
+            q = int(row["attenuated_count"] or 0)
+            total_records += t
+            audited_records += a
+            attenuated_records += q
+            by_experiment.append({
+                "protocolId": row["protocol_id"],
+                "experimentTier": row["experiment_tier"],
+                "totalRecords": t,
+                "auditedRecords": a,
+                "unauditedRecords": t - a,
+                "attenuatedRecords": q,
+                "proxyCheckedRecords": int(row["proxy_checked_count"] or 0),
+                "avgOverallScore": round(float(row["avg_score"]), 2) if row["avg_score"] is not None else None,
+                "minQualityProxyScore": round(float(row["min_proxy_score"]), 3) if row["min_proxy_score"] is not None else None,
+                "latestAt": row["latest_at"],
+            })
+        return {
+            "totalRecords": total_records,
+            "auditedRecords": audited_records,
+            "unauditedRecords": total_records - audited_records,
+            "attenuatedRecords": attenuated_records,
+            "byExperiment": by_experiment,
+        }
 
     def update(self, task_id, *, status=None, progress=None, message=None, result=_UNSET):
         """Throttle progress only; state, phase messages and results commit immediately."""

@@ -102,6 +102,10 @@ def run_protocol_analysis(
             result=result,
             message=evaluation["scoringNote"] or "自动打分完成",
         )
+        try:
+            store.record_shadow_scoring(task_id, evaluation, video_path=video_path)
+        except Exception as shadow_err:
+            logging.warning("Shadow scoring persistence failed for %s: %s", task_id, shadow_err)
     except Exception as error:
         logging.exception("Experiment evaluation failed for %s", task_id)
         store.record_failure(task_id, str(error))
@@ -190,6 +194,11 @@ def create_experiment_blueprint(
         except ValueError as error:
             return jsonify(error=str(error)), 409 if "revision" in str(error) else 400
         return jsonify(evaluation=updated, revision=revision)
+
+    @blueprint.get("/api/internal/shadow-scoring/summary")
+    def shadow_scoring_summary():
+        """Internal QA telemetry summary of silent shadow-scoring logs (not exposed in teacher UI)."""
+        return jsonify(store.summarize_shadow_scoring())
 
     return blueprint
 

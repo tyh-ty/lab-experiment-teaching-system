@@ -124,6 +124,7 @@ BACKEND_TEST_FILES = [
     "test_experiment_evaluation.py",
     "test_teacher_agreement.py",
     "test_batch2_maturity.py",
+    "test_shadow_scoring.py",
     "test_analysis_tasks.py",
     "test_specialist_master_switch.py",
     "test_universal_v5_routing.py",

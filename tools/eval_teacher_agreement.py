@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_DB = ROOT / "backend/output/analysis_tasks.db"
+DEFAULT_DB = ROOT / "backend/output/analysis-tasks.sqlite3"
 
 
 def _step_tier(score: float | None, max_score: float) -> str | None:
@@ -237,12 +237,61 @@ def render_markdown(report: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def export_gold_sets(
+    pairs: list[dict[str, Any]],
+    report: dict[str, Any],
+    gold_dir: Path,
+) -> list[Path]:
+    """Write per-experiment gold-set QA summaries compatible with verify_release_gate.py."""
+    grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for item in pairs:
+        exp_id = str(item["auto"].get("protocolId") or item["teacher"].get("protocolId") or "unknown")
+        grouped[exp_id].append(item)
+
+    gold_dir.mkdir(parents=True, exist_ok=True)
+    written: list[Path] = []
+    for exp_id, items in sorted(grouped.items()):
+        metrics = report.get("by_experiment", {}).get(exp_id)
+        if not metrics or metrics.get("n_tasks", 0) <= 0:
+            continue
+        samples = [
+            {
+                "taskId": it.get("taskId"),
+                "videoPath": it.get("videoPath"),
+                "autoOverallScore": it["auto"].get("overallScore"),
+                "teacherOverallScore": it["teacher"].get("overallScore"),
+            }
+            for it in items
+        ]
+        payload = {
+            "experiment": exp_id,
+            "reviewed_tasks": metrics["n_tasks"],
+            "kappa_3tier": metrics["step_kappa_3tier"],
+            "kappa_binary": metrics["step_kappa_binary"],
+            "overall_mae": metrics["overall_score_mae"],
+            "overall_bias": metrics["overall_score_bias"],
+            "error_buckets": metrics["error_buckets"],
+            "gate_status": metrics["gate_status"],
+            "samples": samples,
+        }
+        out_path = gold_dir / f"{exp_id}.json"
+        out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        written.append(out_path)
+    return written
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--db", type=Path, default=DEFAULT_DB, help="Path to analysis_tasks.db")
+    ap.add_argument("--db", type=Path, default=DEFAULT_DB, help="Path to analysis-tasks.sqlite3")
     ap.add_argument("--json", type=Path, default=None, help="Optional JSON file containing [{auto, teacher}, ...] pairs")
     ap.add_argument("--out-json", type=Path, default=ROOT / "output/teacher-agreement/report.json")
     ap.add_argument("--out-md", type=Path, default=ROOT / "output/teacher-agreement/DASHBOARD.md")
+    ap.add_argument(
+        "--write-gold-dir",
+        type=Path,
+        default=None,
+        help="Optional directory to emit per-experiment gold JSONs for verify_release_gate.py",
+    )
     ap.add_argument("--min-tasks", type=int, default=10)
     ap.add_argument("--kappa-gate", type=float, default=0.70)
     ap.add_argument("--mae-gate", type=float, default=8.0)
@@ -263,6 +312,8 @@ def main() -> None:
     args.out_json.parent.mkdir(parents=True, exist_ok=True)
     args.out_md.parent.mkdir(parents=True, exist_ok=True)
     args.out_json.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    if args.write_gold_dir is not None:
+        export_gold_sets(pairs, report, args.write_gold_dir)
     md = render_markdown(report)
     args.out_md.write_text(md, encoding="utf-8")
     print(md)
