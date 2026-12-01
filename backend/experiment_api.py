@@ -1,4 +1,4 @@
-"""Experiment-oriented analysis and persisted teacher step reviews."""
+"""Experiment analysis with automatic scoring and optional teacher overrides."""
 
 from collections.abc import Callable
 import logging
@@ -14,7 +14,9 @@ from experiment_evaluation import (
     build_protocol,
     evaluate_experiment,
 )
+from quality_proxies import enrich_evaluation_with_quality_proxies
 from analysis_tasks import AnalysisTaskStore
+from task_api import read_task
 
 
 def run_protocol_analysis(
@@ -30,18 +32,18 @@ def run_protocol_analysis(
         store.update(
             task_id,
             status="processing",
-            message=f"按《{protocol['name']}》生成步骤评价",
+            message=f"按《{protocol['name']}》识别动作并打分",
             progress=5,
         )
         observed = {
             "observations": [],
-            "modelInfo": {"note": "当前动作候选未覆盖此实验，按所选步骤进行教师复核"},
+            "modelInfo": {"note": "自定义实验还没有步骤与动作的对应关系"},
         }
         if protocol["inferenceSupported"]:
             if observer is None:
-                from experiment_inference import observe_video
+                from experiment_inference import observer_for
 
-                observer = observe_video
+                observer = observer_for(protocol)
             try:
                 observed = observer(
                     video_path,
@@ -58,25 +60,29 @@ def run_protocol_analysis(
                     "observations": [],
                     "modelInfo": {
                         "error": str(error),
-                        "note": "动作识别未完成，保留本实验评分表供教师回看，未自动赋分",
+                        "note": "动作识别未完成，未能自动打分",
                     },
                 }
         evaluation = evaluate_experiment(
-            protocol, observed["observations"], observed.get("modelInfo")
+            protocol,
+            observed["observations"],
+            observed.get("modelInfo"),
+            min_usable_confidence=protocol.get("minUsableConfidence"),
         )
+        evaluation = enrich_evaluation_with_quality_proxies(evaluation, video_path)
         result = {
             "experiment": protocol["id"],
             "experimentName": protocol["name"],
             "experimentEvaluation": evaluation,
             "reviewRevision": 0,
-            "overallScore": None,
+            "overallScore": evaluation["overallScore"],
             "steps": evaluation["steps"],
             "keyframes": [],
             "videoPath": video_path,
         }
         if auxiliary_analyzer is not None:
             store.update(
-                task_id, progress=96, message="补充表情与安全检测，逐步分数由教师确认"
+                task_id, progress=96, message="补充表情与安全检测"
             )
             # Use only observed step intervals; absent steps have no video time.
             observed_steps = [
@@ -94,11 +100,11 @@ def run_protocol_analysis(
             status="completed",
             progress=100,
             result=result,
-            message="实验步骤评价已生成，请逐步复核评分",
+            message=evaluation["scoringNote"] or "自动打分完成",
         )
     except Exception as error:
         logging.exception("Experiment evaluation failed for %s", task_id)
-        store.update(task_id, status="error", message=str(error))
+        store.record_failure(task_id, str(error))
 
 
 def create_experiment_blueprint(
@@ -132,11 +138,26 @@ def create_experiment_blueprint(
                 experiment_name=body.get("experimentName"),
                 steps=body.get("customSteps") or body.get("keySteps"),
             )
+            raw_settings = body.get("settings")
+            if raw_settings is not None:
+                if not isinstance(raw_settings, dict):
+                    raise ValueError("settings 必须为对象")
+                raw_conf = raw_settings.get("confidenceThreshold")
+                if raw_conf is not None:
+                    if isinstance(raw_conf, bool) or not isinstance(raw_conf, (int, float)):
+                        raise ValueError("confidenceThreshold 必须为数字")
+                    conf_val = float(raw_conf)
+                    if not (0.10 <= conf_val <= 0.90):
+                        raise ValueError("confidenceThreshold 必须介于 0.10 与 0.90 之间")
+                    protocol["minUsableConfidence"] = conf_val
         except (ValueError, OSError) as error:
             return jsonify(error=str(error)), 400
         task_id = uuid.uuid4().hex
         store.create(
-            task_id, video_path=str(video), message=f"已选择实验：{protocol['name']}"
+            task_id,
+            video_path=str(video),
+            message=f"已选择实验：{protocol['name']}",
+            protocol=protocol,
         )
         threading.Thread(
             target=runner, args=(task_id, str(video), protocol), daemon=True
@@ -145,12 +166,12 @@ def create_experiment_blueprint(
 
     @blueprint.get("/api/analyze/experiment/<task_id>")
     def status(task_id):
-        task = store.get(task_id)
+        task = read_task(store, task_id)
         return (jsonify(task), 200) if task else (jsonify(error="任务不存在"), 404)
 
     @blueprint.post("/api/analyze/experiment/<task_id>/review")
     def review(task_id):
-        task = store.get(task_id)
+        task = read_task(store, task_id)
         if task is None:
             return jsonify(error="任务不存在"), 404
         if task["status"] != "completed" or not isinstance(task.get("result"), dict):
@@ -171,3 +192,30 @@ def create_experiment_blueprint(
         return jsonify(evaluation=updated, revision=revision)
 
     return blueprint
+
+
+def resume_recoverable_tasks(
+    store: AnalysisTaskStore,
+    runner: Callable[[str, str, dict[str, Any]], Any],
+    *,
+    thread_factory: Callable[..., threading.Thread] = threading.Thread,
+    max_requeue: int = 1,
+) -> list[str]:
+    """Requeue and restart interrupted experiment tasks whose video + protocol are intact.
+
+    Respects the per-task max_requeue cap (default 1) to prevent crash-looping poison videos.
+    """
+    resumed: list[str] = []
+    for item in store.find_recoverable_interrupted(max_requeue=max_requeue):
+        protocol = item.get("protocol")
+        if not isinstance(protocol, dict) or not protocol.get("id"):
+            continue
+        task_id = item["taskId"]
+        video_path = item["videoPath"]
+        if not store.requeue_interrupted(task_id, max_requeue=max_requeue):
+            continue
+        thread_factory(
+            target=runner, args=(task_id, video_path, protocol), daemon=True
+        ).start()
+        resumed.append(task_id)
+    return resumed

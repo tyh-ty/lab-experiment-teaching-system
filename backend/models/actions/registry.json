@@ -1,6 +1,192 @@
 {
   "mechanics": {
     "name": "单摆周期测量",
-    "directory": "actions/mechanics"
+    "directory": "actions/mechanics",
+    "tier": "tier1_auto",
+    "active_model": "pendulum-round5-fusion",
+    "rollback_model": "universal-v3-dino058",
+    "teacher_kappa_threshold": 0.70,
+    "max_overall_mae": 8.0,
+    "gold_set_path": "output/teacher-agreement/gold/mechanics.json"
+  },
+  "electricity": {
+    "name": "电学实验 - 电路连接与测量",
+    "directory": "electricity-real33-b3d400-joint",
+    "tier": "tier1_auto",
+    "active_model": "real33_joint_w20",
+    "rollback_model": "universal-v3-dino058",
+    "teacher_kappa_threshold": 0.70,
+    "max_overall_mae": 8.0,
+    "gold_set_path": "output/teacher-agreement/gold/electricity.json"
+  },
+  "parallelogram": {
+    "name": "验证力的平行四边形定则",
+    "directory": "physics-force-v5-wave5",
+    "tier": "tier1_auto",
+    "active_model": "wave5_v5",
+    "rollback_model": "physics-force-specialist",
+    "teacher_kappa_threshold": 0.70,
+    "max_overall_mae": 8.0,
+    "gold_set_path": "output/teacher-agreement/gold/parallelogram.json"
+  },
+  "microscope": {
+    "name": "显微镜操作与细胞观察",
+    "directory": "microscope-v5-wave5",
+    "tier": "tier1_auto",
+    "active_model": "wave5_v5",
+    "rollback_model": "microscope-specialist",
+    "teacher_kappa_threshold": 0.70,
+    "max_overall_mae": 8.0,
+    "gold_set_path": "output/teacher-agreement/gold/microscope.json"
+  },
+  "titration": {
+    "name": "酸碱中和滴定",
+    "directory": "wetlab-v5-wave4",
+    "tier": "tier1_auto",
+    "active_model": "wave4_v5",
+    "rollback_model": "wetlab-specialist",
+    "teacher_kappa_threshold": 0.70,
+    "max_overall_mae": 8.0,
+    "gold_set_path": "output/teacher-agreement/gold/titration.json"
+  },
+  "dna": {
+    "name": "DNA 提取",
+    "directory": "wetlab-v5-wave4",
+    "tier": "tier1_auto",
+    "active_model": "wave4_v5",
+    "rollback_model": "wetlab-specialist",
+    "teacher_kappa_threshold": 0.70,
+    "max_overall_mae": 8.0,
+    "gold_set_path": "output/teacher-agreement/gold/dna.json"
+  },
+  "enzyme": {
+    "name": "温度对酶活性的影响",
+    "directory": "bio-v5-wave7",
+    "tier": "tier1_auto",
+    "active_model": "wave7_v5",
+    "rollback_model": "universal-v5",
+    "teacher_kappa_threshold": 0.70,
+    "max_overall_mae": 8.0,
+    "gold_set_path": "output/teacher-agreement/gold/enzyme.json"
+  },
+  "chromatography": {
+    "name": "色谱实验",
+    "directory": "universal-v5",
+    "tier": "tier1_candidate",
+    "active_model": "v5_vjepa2",
+    "rollback_model": "universal-v3-dino058",
+    "teacher_kappa_threshold": 0.70,
+    "max_overall_mae": 8.0,
+    "gold_set_path": "output/teacher-agreement/gold/chromatography.json"
+  },
+  "hooke_spring": {
+    "name": "弹簧弹力与形变量（胡克定律）",
+    "directory": "physics-force-v5-wave5",
+    "tier": "tier2_assisted",
+    "active_model": "wave5_v5",
+    "rollback_model": "universal-v3-dino058",
+    "teacher_kappa_threshold": 0.70,
+    "max_overall_mae": 8.0,
+    "gold_set_path": null
+  },
+  "optics": {
+    "name": "光学实验 - 折射率测量",
+    "directory": "optics-v5-wave6",
+    "tier": "tier2_assisted",
+    "active_model": "wave6_v5",
+    "rollback_model": "universal-v3-dino058",
+    "teacher_kappa_threshold": 0.70,
+    "max_overall_mae": 8.0,
+    "gold_set_path": null
+  },
+  "thermodynamics": {
+    "name": "热学实验 - 比热容测量",
+    "directory": "wetlab-v5-wave4",
+    "tier": "tier2_assisted",
+    "active_model": "wave4_v5",
+    "rollback_model": "wetlab-specialist",
+    "teacher_kappa_threshold": 0.70,
+    "max_overall_mae": 8.0,
+    "gold_set_path": null
+  },
+  "cell": {
+    "name": "植物细胞质壁分离及复原",
+    "directory": "bio-v5-wave7",
+    "tier": "tier2_assisted",
+    "active_model": "wave7_v5",
+    "rollback_model": "universal-v5",
+    "teacher_kappa_threshold": 0.70,
+    "max_overall_mae": 8.0,
+    "gold_set_path": null
+  },
+  "organic": {
+    "name": "乙酸乙酯制备",
+    "directory": "chem-v5-wave7",
+    "tier": "tier2_assisted",
+    "active_model": "wave7_v5",
+    "rollback_model": "universal-v5",
+    "teacher_kappa_threshold": 0.70,
+    "max_overall_mae": 8.0,
+    "gold_set_path": null
+  },
+  "precipitation": {
+    "name": "沉淀反应",
+    "directory": "chem-v5-wave7",
+    "tier": "tier2_assisted",
+    "active_model": "wave7_v5",
+    "rollback_model": "universal-v5",
+    "teacher_kappa_threshold": 0.70,
+    "max_overall_mae": 8.0,
+    "gold_set_path": null
+  },
+  "redox": {
+    "name": "氧化还原反应",
+    "directory": "chem-v5-wave7",
+    "tier": "tier2_assisted",
+    "active_model": "wave7_v5",
+    "rollback_model": "universal-v5",
+    "teacher_kappa_threshold": 0.70,
+    "max_overall_mae": 8.0,
+    "gold_set_path": null
+  },
+  "alum_preparation": {
+    "name": "制作明矾",
+    "directory": "universal-v3-dino058",
+    "tier": "tier2_assisted",
+    "active_model": "v3_dino_mstcn2",
+    "rollback_model": "universal-v3-dino058",
+    "teacher_kappa_threshold": 0.70,
+    "max_overall_mae": 8.0,
+    "gold_set_path": null
+  },
+  "hydra_acid": {
+    "name": "探究酸对水螅的影响",
+    "directory": "universal-v3-dino058",
+    "tier": "tier2_assisted",
+    "active_model": "v3_dino_mstcn2",
+    "rollback_model": "universal-v3-dino058",
+    "teacher_kappa_threshold": 0.70,
+    "max_overall_mae": 8.0,
+    "gold_set_path": null
+  },
+  "hydra_anesthesia": {
+    "name": "利用硫酸镁粉末麻醉水螅",
+    "directory": "universal-v3-dino058",
+    "tier": "tier2_assisted",
+    "active_model": "v3_dino_mstcn2",
+    "rollback_model": "universal-v3-dino058",
+    "teacher_kappa_threshold": 0.70,
+    "max_overall_mae": 8.0,
+    "gold_set_path": null
+  },
+  "planaria_cutting": {
+    "name": "切割涡虫",
+    "directory": "universal-v3-dino058",
+    "tier": "tier2_assisted",
+    "active_model": "v3_dino_mstcn2",
+    "rollback_model": "universal-v3-dino058",
+    "teacher_kappa_threshold": 0.70,
+    "max_overall_mae": 8.0,
+    "gold_set_path": null
   }
 }

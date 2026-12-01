@@ -7,6 +7,9 @@
 """
 
 import json
+import logging
+import os
+import re
 import time
 import io
 import base64
@@ -20,56 +23,92 @@ from flask_cors import CORS
 import threading
 import uuid
 
+logger = logging.getLogger(__name__)
+
 # ============================================================
 # 异步任务系统
 # ============================================================
-from analysis_tasks import AnalysisTaskStore
+from task_api import create_task_store, create_task_blueprint
 
-task_store = AnalysisTaskStore(Path(__file__).resolve().parent / "output" / "analysis-tasks.sqlite3")
-task_store.interrupt_incomplete()
+task_store = create_task_store(Path(__file__).resolve().parent, acquire_lock=True)
+UPLOAD_ROOT = Path(__file__).resolve().parents[1] / "frontend" / "public" / "uploads"
+
+_DEFAULT_CORS_ORIGINS = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "http://localhost:5000",
+    "http://127.0.0.1:5000",
+    re.compile(r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$"),
+]
+
+
+def _resolve_cors_origins():
+    raw = os.environ.get("LAB_CORS_ORIGINS", "").strip()
+    if not raw:
+        return _DEFAULT_CORS_ORIGINS
+    return [item.strip() for item in raw.split(",") if item.strip()]
+
+
+def _resolve_max_upload_bytes(default_mb: int = 500) -> int:
+    raw = os.environ.get("LAB_MAX_UPLOAD_MB", "").strip()
+    if not raw:
+        return default_mb * 1024 * 1024
+    try:
+        mb = int(raw)
+        if mb > 0:
+            return mb * 1024 * 1024
+    except ValueError:
+        logger.warning("Invalid LAB_MAX_UPLOAD_MB=%r; using default %dMB", raw, default_mb)
+    return default_mb * 1024 * 1024
+
 
 app = Flask(__name__)
-CORS(app)
+app.config["MAX_CONTENT_LENGTH"] = _resolve_max_upload_bytes()
+CORS(app, origins=_resolve_cors_origins())
 
-from experiment_api import create_experiment_blueprint, run_protocol_analysis
+
+@app.errorhandler(413)
+def _handle_request_entity_too_large(_error):
+    return jsonify({"error": "上传文件超过大小限制"}), 413
+
+
+from experiment_api import (
+    create_experiment_blueprint,
+    resume_recoverable_tasks,
+    run_protocol_analysis,
+)
+
+def _run_experiment_protocol_task(task_id, video, protocol):
+    return run_protocol_analysis(
+        task_store, task_id, video, protocol, auxiliary_analyzer=run_emotion_safety_analysis
+    )
+
 app.register_blueprint(create_experiment_blueprint(
-    task_store, Path(__file__).resolve().parents[1] / "frontend" / "public" / "uploads",
-    runner=lambda task_id, video, protocol: run_protocol_analysis(
-        task_store, task_id, video, protocol, auxiliary_analyzer=run_emotion_safety_analysis)))
+    task_store, UPLOAD_ROOT,
+    runner=_run_experiment_protocol_task))
 
 # ============================================================
 # 模型加载
 # ============================================================
-MODEL_DIR = Path(r"E:\skeleton_models")
-PROJECT_DIR = Path(r"E:\课题组（具身智能）\物理实验骨架")
-# 便携模式：绝对路径不存在时回退到本文件所在目录（打包分发用）
+from backend_helpers import (
+    deduplicate_detections_nms,
+    resolve_backend_paths,
+    score_generic_step,
+    score_semantic_step,
+)
+
 _BASE = Path(__file__).resolve().parent
-if not MODEL_DIR.exists():
-    MODEL_DIR = _BASE / "models" / "skeleton_models"
-if not PROJECT_DIR.exists():
-    PROJECT_DIR = _BASE
-# 器材模型：原工作站放在项目目录，便携包放在 backend/models/
-WEIGHTS_DIR = PROJECT_DIR if (PROJECT_DIR / "lab_detector_v5.pt").exists() else _BASE / "models"
+MODEL_DIR, PROJECT_DIR, WEIGHTS_DIR = resolve_backend_paths(_BASE)
 
 print("Loading models...")
 
-# MediaPipe Pose + Hands
-from mediapipe.tasks.python import vision as mp_vision
-from mediapipe.tasks.python import BaseOptions
-from mediapipe.tasks.python.vision.core.image import Image as MPImage, ImageFormat as MPImageFormat
-from mediapipe.tasks.python.vision.core.vision_task_running_mode import VisionTaskRunningMode
+# Skeleton & Hands Provider (LAB_SKELETON_BACKEND: mediapipe [default] | rtmw)
+from skeleton_provider import get_skeleton_provider, POSE_NAMES, HAND_NAMES
 
-pose_opt = mp_vision.PoseLandmarkerOptions(
-    base_options=BaseOptions(model_asset_path=str(MODEL_DIR / "pose_landmarker.task")),
-    running_mode=VisionTaskRunningMode.IMAGE, num_poses=3,
-    min_pose_detection_confidence=0.5, min_pose_presence_confidence=0.5, min_tracking_confidence=0.5)
-pose_lm = mp_vision.PoseLandmarker.create_from_options(pose_opt)
-
-hand_opt = mp_vision.HandLandmarkerOptions(
-    base_options=BaseOptions(model_asset_path=str(MODEL_DIR / "hand_landmarker.task")),
-    running_mode=VisionTaskRunningMode.IMAGE, num_hands=2,
-    min_hand_detection_confidence=0.5, min_hand_presence_confidence=0.5, min_tracking_confidence=0.5)
-hand_lm = mp_vision.HandLandmarker.create_from_options(hand_opt)
+skeleton_provider = get_skeleton_provider(model_dir=MODEL_DIR)
+pose_lm = getattr(skeleton_provider, "pose_lm", None)
+hand_lm = getattr(skeleton_provider, "hand_lm", None)
+print(f"  Skeleton provider loaded: {skeleton_provider.backend_name}")
 
 # 器材检测模型：23类主模型（展示）+ 物理专用模型（打分专用，物理器材精度更高）
 from ultralytics import YOLO
@@ -111,34 +150,10 @@ obj_general = YOLO(str(WEIGHTS_DIR / "yolov8s.pt"))
 
 print("All models loaded!")
 
-# ============================================================
-# 关键点定义
-# ============================================================
-POSE_NAMES = [
-    "nose", "left_eye_inner", "left_eye", "left_eye_outer",
-    "right_eye_inner", "right_eye", "right_eye_outer",
-    "left_ear", "right_ear", "mouth_left", "mouth_right",
-    "left_shoulder", "right_shoulder", "left_elbow", "right_elbow",
-    "left_wrist", "right_wrist", "left_pinky", "right_pinky",
-    "left_index", "right_index", "left_thumb", "right_thumb",
-    "left_hip", "right_hip", "left_knee", "right_knee",
-    "left_ankle", "right_ankle", "left_heel", "right_heel",
-    "left_foot_index", "right_foot_index",
-]
-HAND_NAMES = [
-    "wrist", "thumb_cmc", "thumb_mcp", "thumb_ip", "thumb_tip",
-    "index_finger_mcp", "index_finger_pip", "index_finger_dip", "index_finger_tip",
-    "middle_finger_mcp", "middle_finger_pip", "middle_finger_dip", "middle_finger_tip",
-    "ring_finger_mcp", "ring_finger_pip", "ring_finger_dip", "ring_finger_tip",
-    "pinky_mcp", "pinky_pip", "pinky_dip", "pinky_tip",
-]
-
 
 def process_frame(frame_bgr, frame_idx, fps):
     """处理单帧，返回检测结果"""
     h, w = frame_bgr.shape[:2]
-    frame_rgb = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)
-    mp_image = MPImage(image_format=MPImageFormat.SRGB, data=frame_rgb)
 
     result = {
         "frameId": f"frame_{frame_idx:06d}",
@@ -146,38 +161,24 @@ def process_frame(frame_bgr, frame_idx, fps):
         "actions": [],
         "objects": [],
         "pose": None,
+        "poses": [],
         "hands": [],
     }
 
-    # Pose
+    # Pose + Multi-person Poses + Hands via unified skeleton_provider
     try:
-        pr = pose_lm.detect(mp_image)
-        if pr.pose_landmarks:
-            for plm in pr.pose_landmarks:
-                pose_data = {}
-                for i, name in enumerate(POSE_NAMES):
-                    lm = plm[i]
-                    if lm.visibility > 0.5:
-                        pose_data[name] = {"x": round(lm.x, 3), "y": round(lm.y, 3), "vis": round(lm.visibility, 3)}
-                if pose_data:
-                    result["pose"] = pose_data
-                    break
-    except:
-        pass
-
-    # Hands
-    try:
-        hr = hand_lm.detect(mp_image)
-        if hr.hand_landmarks:
-            for i, hlm in enumerate(hr.hand_landmarks):
-                side = hr.handedness[i][0].category_name
-                hand_data = {"side": side, "landmarks": {}}
-                for j, name in enumerate(HAND_NAMES):
-                    lm = hlm[j]
-                    hand_data["landmarks"][name] = {"x": round(lm.x, 3), "y": round(lm.y, 3)}
-                result["hands"].append(hand_data)
-    except:
-        pass
+        skel = skeleton_provider.detect(frame_bgr)
+        result["pose"] = skel.get("pose")
+        result["poses"] = skel.get("poses", [])
+        result["hands"] = skel.get("hands", [])
+    except Exception as exc:
+        logger.warning(
+            "Skeleton detection failed on frame %s (backend=%s, model_dir=%s): %s",
+            frame_idx,
+            getattr(skeleton_provider, "backend_name", "unknown"),
+            MODEL_DIR,
+            exc,
+        )
 
     # Objects (physics detector)
     try:
@@ -283,46 +284,8 @@ def process_frame(frame_bgr, frame_idx, fps):
 # 异步任务 API
 # ============================================================
 
-@app.route('/api/analyze/async', methods=['POST'])
-def analyze_async():
-    """提交视频异步分析，立即返回 taskId"""
-    video_path = None
-    if request.is_json:
-        video_path = request.get_json().get("videoPath")
-    elif 'video' in request.files:
-        video_file = request.files['video']
-        tmp_path = PROJECT_DIR / "output" / f"upload_{uuid.uuid4().hex[:8]}.mp4"
-        video_file.save(str(tmp_path))
-        video_path = str(tmp_path)
-
-    if not video_path or not Path(video_path).exists():
-        return jsonify({"error": "Video not found"}), 400
-
-    step = max(1, int(request.args.get("step", 5)))
-    task_id = uuid.uuid4().hex[:12]
-
-    task_store.create(task_id, message='任务已提交，等待处理...', video_path=video_path)
-
-    # 启动后台线程处理
-    thread = threading.Thread(target=_run_analysis_task, args=(task_id, video_path, step), daemon=True)
-    thread.start()
-
-    return jsonify({"taskId": task_id, "status": "pending"})
 
 
-@app.route('/api/analyze/async/<task_id>', methods=['GET'])
-def analyze_task_status(task_id):
-    """查询异步任务状态 / 结果"""
-    task = task_store.get(task_id)
-    if not task:
-        return jsonify({"error": "Task not found"}), 404
-    return jsonify({
-        "taskId": task_id,
-        "status": task["status"],
-        "progress": task["progress"],
-        "message": task.get("message", ""),
-        "result": task.get("result"),
-    })
 
 
 def _run_analysis_task(task_id, video_path, step):
@@ -396,10 +359,7 @@ def _run_analysis_task(task_id, video_path, step):
 
     except Exception as e:
         traceback.print_exc()
-        task_store.update(task_id,
-            status='error',
-            message=str(e),
-        )
+        task_store.record_failure(task_id, str(e))
 
 
 def _merge_actions(action_frames, fps, gap_threshold=2.0):
@@ -435,51 +395,6 @@ def _merge_actions(action_frames, fps, gap_threshold=2.0):
 # 语义关键帧 API
 # ============================================================
 
-@app.route('/api/analyze/semantic-keyframes', methods=['POST'])
-def semantic_keyframes():
-    """提交语义关键帧分析（异步），返回 taskId
-    body: {
-      videoPath,
-      keySteps: ["步骤1", "步骤2", ...],   # 前端实验的步骤描述（优先，自动映射动作类型）
-      customSteps: [{name, actionType}],    # 用户自定义实验（结构化）
-      experiment: spring|parallelogram|custom
-    }
-    逻辑：keySteps/customSteps 存在 → 通用分析器按步骤打分；
-          否则 → 内置状态机（spring/parallelogram）
-    """
-    video_path = None
-    custom_steps = None
-    key_steps = None
-    analysis_config = None
-    if request.is_json:
-        data = request.get_json()
-        video_path = data.get("videoPath")
-        experiment = data.get("experiment", "spring")
-        custom_steps = data.get("customSteps")
-        key_steps = data.get("keySteps")
-        analysis_config = data.get("analysisConfig")
-
-    if not video_path or not Path(video_path).exists():
-        return jsonify({"error": "Video not found"}), 400
-
-    # 关键步骤优先：把 keySteps 自动映射成动作类型后走通用分析器
-    if key_steps:
-        custom_steps = key_steps_to_custom_steps(key_steps)
-        experiment = "custom"
-    if experiment == "custom":
-        if not custom_steps or len(custom_steps) < 2:
-            return jsonify({"error": "至少需要2个步骤"}), 400
-
-    task_id = uuid.uuid4().hex[:12]
-    task_store.create(task_id, message='语义关键帧检测已提交')
-
-    if experiment == "custom":
-        thread = threading.Thread(target=_run_generic_analysis,
-                                  args=(task_id, video_path, custom_steps, analysis_config), daemon=True)
-    else:
-        thread = threading.Thread(target=_run_semantic_keyframes, args=(task_id, video_path, experiment), daemon=True)
-    thread.start()
-    return jsonify({"taskId": task_id, "status": "pending"})
 
 
 # ============================================================
@@ -654,48 +569,44 @@ def _run_semantic_keyframes(task_id, video_path, experiment="spring"):
             prev_gray = gray
 
             # 物体检测（状态机打分：平行四边形数测力计，弹簧实验器材匹配）
-            # 每 3 帧跑一次 YOLO + 小图推理，提速
-            # 打分用物理专用模型（physics_detector_v3），无专用模型时回退主模型
+            # 每 3 帧跑一次 YOLO + 小图推理，并在多模型合并后执行跨模型同类 IoU-NMS 去重
             objs = []
             if experiment in ("parallelogram", "spring") and processed % 3 == 0:
                 try:
                     small = cv2.resize(frame, (480, int(480 * h / w)))
+                    raw_dets = []
+
+                    def _collect_dets(model, allowed_skip=None):
+                        if model is None:
+                            return
+                        res_list = model(small, conf=0.4, verbose=False, imgsz=416)
+                        for r in res_list:
+                            if r.boxes is None:
+                                continue
+                            for box in r.boxes:
+                                conf = float(box.conf[0])
+                                if conf <= 0.4:
+                                    continue
+                                nm = model.names.get(int(box.cls[0]), "")
+                                if not nm or (allowed_skip and nm in allowed_skip):
+                                    continue
+                                x1, y1, x2, y2 = [float(v) for v in box.xyxy[0].tolist()]
+                                raw_dets.append({
+                                    "class": nm,
+                                    "confidence": conf,
+                                    "bbox": [x1, y1, x2, y2],
+                                })
+
                     det_model = physics_obj_model if physics_obj_model is not None else obj_model
-                    yr = det_model(small, conf=0.4, verbose=False, imgsz=416)
-                    for r in yr:
-                        if r.boxes is None: continue
-                        for box in r.boxes:
-                            conf = float(box.conf[0])
-                            if conf > 0.4:
-                                objs.append(det_model.names.get(int(box.cls[0]), ""))
-                    # 23类主模型也参与打分：只追加非物理类（物理类由专用模型负责，避免测力计重复计数）
+                    _collect_dets(det_model)
                     if obj_model is not None and obj_model is not det_model:
-                        physics_names = set(det_model.names.values())
-                        yr_lab = obj_model(small, conf=0.4, verbose=False, imgsz=416)
-                        for r in yr_lab:
-                            if r.boxes is None: continue
-                            for box in r.boxes:
-                                if float(box.conf[0]) > 0.4:
-                                    nm = obj_model.names.get(int(box.cls[0]), "")
-                                    if nm not in physics_names:
-                                        objs.append(nm)
-                    if chem_model is not None:
-                        yr2 = chem_model(small, conf=0.4, verbose=False, imgsz=416)
-                        for r in yr2:
-                            if r.boxes is None: continue
-                            for box in r.boxes:
-                                conf = float(box.conf[0])
-                                if conf > 0.4:
-                                    objs.append(chem_model.names.get(int(box.cls[0]), ""))
-                    if chem_bio_model is not None:
-                        yr3 = chem_bio_model(small, conf=0.4, verbose=False, imgsz=416)
-                        for r in yr3:
-                            if r.boxes is None: continue
-                            for box in r.boxes:
-                                conf = float(box.conf[0])
-                                if conf > 0.4:
-                                    objs.append(chem_bio_model.names.get(int(box.cls[0]), ""))
-                except:
+                        _collect_dets(obj_model)
+                    _collect_dets(chem_model)
+                    _collect_dets(chem_bio_model)
+
+                    deduped = deduplicate_detections_nms(raw_dets, iou_thresh=0.45)
+                    objs = [d["class"] for d in deduped]
+                except Exception:
                     pass
             # 直接检测 dynamometer 类（v3 模型已训练）
             dyna_count = sum(1 for o in objs if o == "dynamometer")
@@ -705,11 +616,8 @@ def _run_semantic_keyframes(task_id, video_path, experiment="spring"):
             has_hands = False
             if experiment == "parallelogram" and processed % 3 == 0:
                 try:
-                    from mediapipe.tasks.python.vision.core.image import Image as MI2, ImageFormat as MIF2
-                    mp_img2 = MI2(image_format=MIF2.SRGB, data=cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
-                    hr2 = hand_lm.detect(mp_img2)
-                    has_hands = bool(hr2.hand_landmarks)
-                except:
+                    has_hands = skeleton_provider.has_hands(frame)
+                except Exception:
                     pass
 
             # 状态机（按实验类型分支）
@@ -844,66 +752,30 @@ def _run_semantic_keyframes(task_id, video_path, experiment="spring"):
             "S4_STABLE": ["dynamometer", "ruler", "weight"],
         }
 
-        # 各步骤评分
+        # 各步骤评分（证据累计，取消默认 60 分保底基础分，并标明需人工复核）
         steps_scored = []
         for sdef in step_defs:
             st = sdef["state"]
             dur = state_durations.get(st, 0)
-            if st not in seen_states:
-                score = 0
-                status = "missing"
-                comment = "未检测到此步骤"
-                issue = "未检测到此步骤"
-            else:
-                score = 60  # 基础分：检测到该步骤
-                status = "detected"
-                comment = ""
-                issue = None
-                # 合理时长加分（最低标准 0s，仅上限约束）
-                if dur <= 30:
-                    score += 20
-                    comment = f"时长合理 ({dur:.1f}s)"
-                else:
-                    score += 10
-                    comment = f"时长偏长 ({dur:.1f}s)"
-                # 正确顺序加分
-                if order_ok:
-                    score += 20
-                    comment += "，顺序正确"
-                if st == "S4_STABLE" and cycle_count >= 2:
-                    score += 10
-                    comment += f"，完成{cycle_count}轮测量"
-                if experiment == "parallelogram" and st == "S2_DUAL_PULL" and cycle_count >= 2:
-                    score += 10
-                    comment += f"，完成{cycle_count}轮实验"
-                status = "correct" if score >= 90 else ("warning" if score >= 70 else "error")
-
-            # 器材分：弹簧实验按步骤预期器材（专用+主+化学+化生四模型联合检测）
-            if experiment == "spring" and st in seen_states:
-                expected = spring_step_objects.get(st, [])
-                if expected:
-                    seen_obj = state_objects.get(st, [])
-                    hit = next((o for o in expected if o in seen_obj), None)
-                    if hit:
-                        score += 10
-                        comment += f"，器材分 +10（检测到{hit}）"
-                    else:
-                        score -= 8
-                        comment += "，器材分 -8（未检测到预期器材）"
-                status = "correct" if score >= 90 else ("warning" if score >= 70 else "error")
-
-            # 时长合理不算问题；时长偏长/偏短才是问题
-            issue = None
-            if "时长偏" in comment:
-                issue = comment.replace("，顺序正确", "")
+            scored = score_semantic_step(
+                seen=(st in seen_states),
+                duration=dur,
+                order_ok=order_ok,
+                cycle_count=cycle_count,
+                experiment=experiment,
+                state=st,
+                seen_objects=state_objects.get(st, []),
+                expected_objects=spring_step_objects.get(st, []) if experiment == "spring" else None,
+            )
             steps_scored.append({
                 "state": st,
                 "name": sdef["name"],
-                "score": min(score, 100),
+                "score": scored["score"],
+                "scoreDetail": scored["scoreDetail"],
                 "duration": round(dur, 1),
-                "status": status,
-                "comment": comment,
-                "issue": issue,
+                "status": scored["status"],
+                "comment": scored["comment"],
+                "issue": scored["issue"],
             })
 
         # 从关键帧时间序列为每个步骤补 start/end（供情感曲线步骤对齐）
@@ -983,6 +855,8 @@ def _run_semantic_keyframes(task_id, video_path, experiment="spring"):
             "keyframeCount": len(keyframes), "keyframes": keyframes,
             "steps": steps_scored,
             "overallScore": round(total_score, 1),
+            "requiresReview": True,
+            "scoringMode": "heuristic_legacy",
             "cycleCount": cycle_count,
             "summary": summary,
         }
@@ -1010,10 +884,7 @@ def _run_semantic_keyframes(task_id, video_path, experiment="spring"):
         )
     except Exception as e:
         traceback.print_exc()
-        task_store.update(task_id,
-            status='error',
-            message=str(e),
-        )
+        task_store.record_failure(task_id, str(e))
 
 
 # ============================================================
@@ -1139,7 +1010,6 @@ def key_steps_to_custom_steps(key_steps):
         steps.append({
             "name": text if isinstance(text, str) else str(text),
             "actionType": map_step_to_action(text),
-            "keywords": "",
         })
     return steps
 
@@ -1249,24 +1119,55 @@ def score_duration(dur, action_type, analysis_config=None):
     return 5, f"时长偏短 ({dur:.1f}s, 标准{dmin}-{dmax:.0f}s)"
 
 
+from custom_experiment_auth import verify_user_headers
+
+
+def _require_authenticated_user():
+    user_id = verify_user_headers(request.headers)
+    if not user_id:
+        return None, (jsonify({"error": "未通过身份校验，请通过前端服务访问"}), 401)
+    return user_id, None
+
+
+@app.route('/api/experiments/protocols', methods=['GET'])
+def list_builtin_protocols():
+    """返回所有预置实验的权威评分协议目录（与 experiment_evaluation._PROTOCOLS 单一数据源同步）"""
+    from experiment_evaluation import _PROTOCOLS, build_protocol
+
+    items = []
+    for exp_id in _PROTOCOLS:
+        proto = build_protocol(exp_id)
+        items.append({
+            "id": proto["id"],
+            "name": proto["name"],
+            "rubricVersion": proto["version"],
+            "steps": [
+                {
+                    "id": s["id"],
+                    "name": s["name"],
+                    "maxScore": s["maxScore"],
+                    "assessable": bool(s["acceptedLabels"]),
+                }
+                for s in proto["steps"]
+            ],
+        })
+    return jsonify({"protocols": items})
+
+
 @app.route('/api/experiments/custom', methods=['GET'])
 def list_custom_experiments():
-    """列出某用户某学科的自定义实验
-    query: userId（可选，缺省返回全部用户）
-    query: subject（可选，physics/chemistry/biology，缺省返回全部学科）
-    """
-    user_id = request.args.get("userId", "")
-    subject = request.args.get("subject", "")
+    """列出当前已认证用户的自定义实验（禁止不带身份拉取全部用户数据）"""
+    user_id, auth_error = _require_authenticated_user()
+    if auth_error is not None:
+        return auth_error
+    subject = request.args.get("subject", "").strip()
 
-    conditions = []
-    params = []
-    if user_id:
-        conditions.append("user_id = ?")
-        params.append(user_id)
+    conditions = ["user_id = ?"]
+    params = [user_id]
     if subject:
         conditions.append("subject = ?")
         params.append(subject)
-    where = ("WHERE " + " AND ".join(conditions)) if conditions else ""
+    where = "WHERE " + " AND ".join(conditions)
 
     with CUSTOM_EXP_LOCK:
         conn = _db()
@@ -1287,20 +1188,22 @@ def list_custom_experiments():
 
 @app.route('/api/experiments/custom', methods=['POST'])
 def create_custom_experiment():
-    """创建自定义实验
-    body: {userId, subject, name, description, steps: [{name, actionType, keywords}]}
-    """
-    data = request.get_json()
-    user_id = (data.get("userId") or "anonymous").strip()[:64]
+    """创建自定义实验（创建者严格取自验签后的服务端身份头）"""
+    user_id, auth_error = _require_authenticated_user()
+    if auth_error is not None:
+        return auth_error
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "请求必须为 JSON 对象"}), 400
     subject = (data.get("subject") or "physics").strip()[:32]
-    name = data.get("name", "").strip()
+    name = (data.get("name") or "").strip()
     steps = data.get("steps", [])
     if not name:
         return jsonify({"error": "实验名称不能为空"}), 400
-    if not steps or len(steps) < 2:
+    if not isinstance(steps, list) or len(steps) < 2:
         return jsonify({"error": "至少需要2个步骤"}), 400
     for s in steps:
-        if not s.get("name"):
+        if not isinstance(s, dict) or not (s.get("name") or "").strip():
             return jsonify({"error": "步骤名称不能为空"}), 400
         at = s.get("actionType", "operate")
         if at not in ACTION_TYPE_SIGNALS:
@@ -1311,11 +1214,10 @@ def create_custom_experiment():
         "user_id": user_id,
         "subject": subject,
         "name": name,
-        "description": data.get("description", ""),
+        "description": (data.get("description") or "").strip(),
         "steps": [{
-            "name": s["name"],
+            "name": s["name"].strip(),
             "actionType": s.get("actionType", "operate"),
-            "keywords": s.get("keywords", ""),
         } for s in steps],
         "created_at": time.strftime("%Y-%m-%d %H:%M:%S"),
     }
@@ -1341,19 +1243,21 @@ def create_custom_experiment():
 
 @app.route('/api/experiments/custom/<exp_id>', methods=['PUT'])
 def update_custom_experiment(exp_id):
-    """更新自定义实验（仅创建者可改）
-    body: {userId, name, description, steps}
-    """
-    data = request.get_json()
-    user_id = (data.get("userId") or "").strip()[:64]
-    name = data.get("name", "").strip()
+    """更新自定义实验（仅验签后的创建者本人可改）"""
+    user_id, auth_error = _require_authenticated_user()
+    if auth_error is not None:
+        return auth_error
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "请求必须为 JSON 对象"}), 400
+    name = (data.get("name") or "").strip()
     steps = data.get("steps", [])
     if not name:
         return jsonify({"error": "实验名称不能为空"}), 400
-    if not steps or len(steps) < 2:
+    if not isinstance(steps, list) or len(steps) < 2:
         return jsonify({"error": "至少需要2个步骤"}), 400
     for s in steps:
-        if not s.get("name"):
+        if not isinstance(s, dict) or not (s.get("name") or "").strip():
             return jsonify({"error": "步骤名称不能为空"}), 400
         at = s.get("actionType", "operate")
         if at not in ACTION_TYPE_SIGNALS:
@@ -1362,27 +1266,22 @@ def update_custom_experiment(exp_id):
     with CUSTOM_EXP_LOCK:
         conn = _db()
         try:
-            # 校验所有权
-            row = conn.execute(
-                "SELECT user_id FROM custom_experiments WHERE id = ?", (exp_id,)).fetchone()
-            if row is None:
-                return jsonify({"error": "实验不存在"}), 404
-            if user_id and row["user_id"] != user_id:
-                return jsonify({"error": "无权修改此实验"}), 403
-
             steps_json = json.dumps([{
                 "name": s["name"].strip(),
                 "actionType": s.get("actionType", "operate"),
-                "keywords": s.get("keywords", ""),
             } for s in steps], ensure_ascii=False)
 
-            conn.execute(
-                "UPDATE custom_experiments SET name = ?, description = ?, steps = ? WHERE id = ?",
-                (name, data.get("description", "").strip(), steps_json, exp_id))
+            cur = conn.execute(
+                "UPDATE custom_experiments SET name = ?, description = ?, steps = ? "
+                "WHERE id = ? AND user_id = ?",
+                (name, (data.get("description") or "").strip(), steps_json, exp_id, user_id))
             conn.commit()
+            if cur.rowcount == 0:
+                return jsonify({"error": "实验不存在或无权修改"}), 404
 
             updated = conn.execute(
-                "SELECT * FROM custom_experiments WHERE id = ?", (exp_id,)).fetchone()
+                "SELECT * FROM custom_experiments WHERE id = ? AND user_id = ?",
+                (exp_id, user_id)).fetchone()
         finally:
             conn.close()
 
@@ -1395,17 +1294,16 @@ def update_custom_experiment(exp_id):
 
 @app.route('/api/experiments/custom/<exp_id>', methods=['DELETE'])
 def delete_custom_experiment(exp_id):
-    """删除实验（仅创建者可删）"""
-    user_id = request.args.get("userId", "")
+    """删除自定义实验（仅验签后的创建者本人可删）"""
+    user_id, auth_error = _require_authenticated_user()
+    if auth_error is not None:
+        return auth_error
     with CUSTOM_EXP_LOCK:
         conn = _db()
         try:
-            if user_id:
-                cur = conn.execute(
-                    "DELETE FROM custom_experiments WHERE id = ? AND user_id = ?",
-                    (exp_id, user_id))
-            else:
-                cur = conn.execute("DELETE FROM custom_experiments WHERE id = ?", (exp_id,))
+            cur = conn.execute(
+                "DELETE FROM custom_experiments WHERE id = ? AND user_id = ?",
+                (exp_id, user_id))
             conn.commit()
             deleted = cur.rowcount
         finally:
@@ -1435,10 +1333,19 @@ def run_emotion_safety_analysis(video_path, steps=None, max_samples=60):
     safety_objects = []     # [{time, label, confidence}]
     posture_timeline = []   # [{time, posture, label, confidence}]
     behavior_windows = []   # [{time, behavior, label, confidence}]
+    behavior_errors = []
+    behavior_windows_succeeded = 0
 
     pose_window = []  # 行为时序窗口（最多12帧）
+    poses_window = []  # 多人骨架时序窗口（LAB_POSTURE_BACKEND=rtmw 时生效）
     previous_emotion_probs = None
     previous_emotion_ts = None
+
+    posture_backend = os.environ.get("LAB_POSTURE_BACKEND", "mediapipe").strip().lower() or "mediapipe"
+    if posture_backend == "rtmw" and skeleton_provider.backend_name != "rtmw":
+        posture_provider = get_skeleton_provider("rtmw")
+    else:
+        posture_provider = skeleton_provider
 
     for fidx in sample_indices:
         cap.set(cv2.CAP_PROP_POS_FRAMES, fidx)
@@ -1483,11 +1390,9 @@ def run_emotion_safety_analysis(video_path, steps=None, max_samples=60):
                     current_step_name = steps[best_idx - 1].get("name", f"步骤 {best_idx}")
                     current_step_idx = best_idx
 
-        # Pose
-        from mediapipe.tasks.python.vision.core.image import Image as EI, ImageFormat as EIF
-        mp_img = EI(image_format=EIF.SRGB, data=cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
-        pr = pose_lm.detect(mp_img)
-        pose_lms = pr.pose_landmarks[0] if pr.pose_landmarks else None
+        # Pose (single + multi-person via skeleton provider)
+        frame_poses = posture_provider.detect_pose_landmarks(frame)
+        pose_lms = frame_poses[0] if frame_poses else None
 
         # 情感（ViT + MediaPipe 面部动作校正 + 连续帧平滑）
         try:
@@ -1529,30 +1434,37 @@ def run_emotion_safety_analysis(video_path, steps=None, max_samples=60):
                     posture_timeline.append({
                         "time": ts, "posture": kind, "label": label,
                         "confidence": round(conf, 3)})
-            except:
-                pass
+            except Exception as exc:
+                logger.warning("Posture inference failed at t=%.1fs: %s", ts, exc)
 
             # 行为窗口
             pose_window.append(pose_lms)
+            poses_window.append(frame_poses)
             if len(pose_window) >= 12:
                 try:
-                    feats = es.extract_behavior_features(pose_window)
-                    kind, conf, label, summary = es._behavior_model.predict(feats)
+                    kind, conf, label, summary = es.predict_behavior(pose_window, poses_history=poses_window)
+                    behavior_windows_succeeded += 1
                     if kind != "normal" and conf >= 0.55:
                         behavior_windows.append({
                             "time": ts, "behavior": kind, "label": label,
                             "confidence": round(conf, 3)})
-                except:
-                    pass
+                except Exception as exc:
+                    behavior_mode = os.environ.get("LAB_BEHAVIOR_MODEL", "mlp").strip().lower() or "mlp"
+                    logger.warning(
+                        "Behavior inference failed at t=%.1fs (mode=%s): %s",
+                        ts, behavior_mode, exc,
+                    )
+                    behavior_errors.append(str(exc))
                 pose_window = pose_window[-6:]  # 半重叠滑动
+                poses_window = poses_window[-6:]
 
         # 安全物品 YOLO
         try:
             dets = es._safety_model.detect(frame)
             for d in dets:
                 safety_objects.append({"time": ts, **d})
-        except:
-            pass
+        except Exception as exc:
+            logger.warning("Safety object detection failed at t=%.1fs: %s", ts, exc)
 
     cap.release()
 
@@ -1666,26 +1578,15 @@ def run_emotion_safety_analysis(video_path, steps=None, max_samples=60):
             "stepSummary": step_summaries,
             "note": "结果仅表示视频中的可见面部动作候选，不代表真实心理状态；证据不足时输出不确定",
         },
-        "safetyAnalysis": {
-            "gloveDetection": {
-                "detected": len(glove_frames) > 0,
-                "frames": len(glove_frames),
-                "coverage": round(len(glove_frames) / n_samples * 100, 1),
-                "detail": "防护手套佩戴检测" if len(glove_frames) > 0 else "未检测到防护手套",
-            },
-            "beverageAlerts": [
-                {"time": c["time"], "label": c["label"], "confidence": c["confidence"]}
-                for c in cup_frames[:10]
-            ],
-            "beverageCount": len(cup_frames),
-            "postureRisk": {
-                "count": len(posture_risk_frames),
-                "timeline": [{"time": p["time"], "confidence": p["confidence"]}
-                             for p in posture_risk_frames[:10]],
-            },
-            "behaviorAlerts": behavior_windows[:10],
-            "status": "risk" if (behavior_windows or len(cup_frames) > 2 or len(posture_risk_frames) > 3) else "safe",
-        },
+        "safetyAnalysis": es.aggregate_safety_analysis(
+            glove_frames=glove_frames,
+            cup_frames=cup_frames,
+            posture_risk_frames=posture_risk_frames,
+            behavior_windows=behavior_windows,
+            n_samples=n_samples,
+            behavior_errors=behavior_errors,
+            behavior_windows_succeeded=behavior_windows_succeeded,
+        ),
     }
 
 
@@ -1763,11 +1664,8 @@ def _run_generic_analysis(task_id, video_path, custom_steps, analysis_config=Non
             objs = []
             if processed % 4 == 0:
                 try:
-                    from mediapipe.tasks.python.vision.core.image import Image as GI, ImageFormat as GIF
-                    mp_img = GI(image_format=GIF.SRGB, data=cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
-                    hr = hand_lm.detect(mp_img)
-                    has_hands = bool(hr.hand_landmarks)
-                except:
+                    has_hands = skeleton_provider.has_hands(frame)
+                except Exception:
                     pass
                 try:
                     small = cv2.resize(frame, (480, int(480 * h / w)))
@@ -1870,48 +1768,37 @@ def _run_generic_analysis(task_id, video_path, custom_steps, analysis_config=Non
                     break
 
             if match_ep is None:
-                step_scores.append({"name": step["name"], "score": 0, "status": "missing",
-                                    "duration": 0, "comment": "", "issue": "未检测到此步骤"})
+                missed = score_generic_step(
+                    matched=False, match_degraded=False, dur_bonus=0, dur_comment="",
+                    obj_bonus=0, obj_comment="", hand_penalty=0,
+                )
+                step_scores.append({
+                    "name": step["name"], "score": missed["score"], "scoreDetail": missed["scoreDetail"],
+                    "status": missed["status"], "duration": 0, "comment": missed["comment"],
+                    "issue": missed["issue"],
+                })
                 continue
 
             dur = match_ep["end"] - match_ep["start"]
-            score = 60  # 基础分
-            # 分数构成明细
-            detail_parts = ["基础分 +60（检测到该步骤）"]
-            # 时长打分（按动作类型自动调整标准，可被 analysis_config 覆盖）
-            dur_bonus, comment = score_duration(dur, at, analysis_config)
-            score += dur_bonus
-            detail_parts.append(f"时长分 {dur_bonus:+d}（{comment}）")
-            # 问题收集（时长合理不算问题）
-            issues = []
-            if "时长偏" in comment:
-                issues.append(comment)
-            if match_degraded:
-                # 手部严格程度决定扣分
-                strictness = (analysis_config or {}).get("handStrictness", "normal")
-                penalty = HAND_STRICTNESS_PENALTY.get(strictness, -10)
-                score += penalty
-                detail_parts.append(f"手部分 {penalty:+d}（未检测到手部）")
-                if penalty < 0:
-                    comment += "（未检测到手部）"
-                    issues.append("未检测到手部")
-            else:
-                score += 10  # 匹配成功加分
-                detail_parts.append("匹配分 +10（信号完全匹配）")
-            # 对象感知区分：检查片段中是否出现该动作的预期器材
+            dur_bonus, dur_comment = score_duration(dur, at, analysis_config)
+            strictness = (analysis_config or {}).get("handStrictness", "normal")
+            hand_penalty = HAND_STRICTNESS_PENALTY.get(strictness, -10) if match_degraded else 0
             obj_bonus, obj_comment = object_hint_adjustment(at, match_ep.get("objects", []))
-            score += obj_bonus
-            comment += obj_comment
-            detail_parts.append(f"器材分 {obj_bonus:+d}{obj_comment}")
-            if "未检测到预期器材" in obj_comment:
-                issues.append("未检测到预期器材")
-            status = "correct" if score >= 85 else ("warning" if score >= 65 else "error")
+            scored = score_generic_step(
+                matched=True,
+                match_degraded=match_degraded,
+                dur_bonus=dur_bonus,
+                dur_comment=dur_comment,
+                obj_bonus=obj_bonus,
+                obj_comment=obj_comment,
+                hand_penalty=hand_penalty,
+            )
 
-            step_scores.append({"name": step["name"], "score": min(score, 100),
-                                "scoreDetail": "；".join(detail_parts),
-                                "status": status, "duration": round(dur, 1),
-                                "comment": comment,
-                                "issue": "；".join(issues) if issues else None,
+            step_scores.append({"name": step["name"], "score": scored["score"],
+                                "scoreDetail": scored["scoreDetail"],
+                                "status": scored["status"], "duration": round(dur, 1),
+                                "comment": scored["comment"],
+                                "issue": scored["issue"],
                                 "start": match_ep["start"], "end": match_ep["end"]})
             keyframes.append({"index": i+1, "time": match_ep["start"], "endTime": match_ep["end"],
                               "state": f"CUSTOM_{i+1}", "label": step["name"]})
@@ -1935,6 +1822,8 @@ def _run_generic_analysis(task_id, video_path, custom_steps, analysis_config=Non
             "keyframeCount": len(keyframes), "keyframes": keyframes,
             "steps": step_scores,
             "overallScore": overall,
+            "requiresReview": True,
+            "scoringMode": "heuristic_legacy",
             "cycleCount": 0,
             "summary": f"通用分析完成。检测到 {len(episodes)} 个动作片段，"
                        f"与 {len(custom_steps)} 个自定义步骤对齐，总体评分 {overall:.0f}/100。",
@@ -1952,10 +1841,7 @@ def _run_generic_analysis(task_id, video_path, custom_steps, analysis_config=Non
         )
     except Exception as e:
         traceback.print_exc()
-        task_store.update(task_id,
-            status='error',
-            message=str(e),
-        )
+        task_store.record_failure(task_id, str(e))
 
 
 # ============================================================
@@ -2097,7 +1983,21 @@ def frame_perception_full():
         return jsonify({"error": str(e)}), 500
 
 
+app.register_blueprint(create_task_blueprint(
+    task_store, PROJECT_DIR / "output",
+    analysis_runner=_run_analysis_task,
+    semantic_runner=_run_semantic_keyframes,
+    generic_runner=_run_generic_analysis,
+    map_steps=key_steps_to_custom_steps,
+    upload_root=UPLOAD_ROOT,
+))
+
+
 if __name__ == "__main__":
+    if os.environ.get("LAB_AUTO_RESUME_INTERRUPTED", "").strip().lower() in {"1", "true", "on", "yes"}:
+        resumed_ids = resume_recoverable_tasks(task_store, _run_experiment_protocol_task)
+        if resumed_ids:
+            print(f"[watchdog] Auto-resumed {len(resumed_ids)} interrupted task(s): {', '.join(resumed_ids)}")
     print("\n" + "=" * 50)
     print("Physics Lab Skeleton Detection API")
     print("=" * 50)

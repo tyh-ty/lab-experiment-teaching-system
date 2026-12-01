@@ -37,10 +37,23 @@ echo Backend Python: %PY%
 if /i "%~1"=="--check" exit /b 0
 
 echo [1/2] Starting backend (port 5001)...
+if not defined LAB_ENABLE_SPECIALISTS set "LAB_ENABLE_SPECIALISTS=1"
+if not defined LAB_WETLAB_MODEL set "LAB_WETLAB_MODEL=wave4_v5"
+if not defined LAB_PHYSICS_FORCE_MODEL set "LAB_PHYSICS_FORCE_MODEL=wave5_v5"
+if not defined LAB_MICROSCOPE_MODEL set "LAB_MICROSCOPE_MODEL=wave5_v5"
+if not defined LAB_OPTICS_MODEL set "LAB_OPTICS_MODEL=wave6_v5"
+if not defined LAB_CHEM_MODEL set "LAB_CHEM_MODEL=wave7_v5"
+if not defined LAB_BIO_MODEL set "LAB_BIO_MODEL=wave7_v5"
+if not defined LAB_PENDULUM_REUSE_HAND_BOXES set "LAB_PENDULUM_REUSE_HAND_BOXES=1"
+if not defined LAB_AUTO_RESUME_INTERRUPTED set "LAB_AUTO_RESUME_INTERRUPTED=1"
+echo Specialists Master Switch: LAB_ENABLE_SPECIALISTS=%LAB_ENABLE_SPECIALISTS%
 start "backend" /D "%~dp0backend" cmd /k ""%PY%" backend_api.py"
 
 echo [2/2] Starting frontend (port 5000)...
-start "frontend" /D "%~dp0frontend" cmd /k "npx pnpm install && npx next dev -p 5000 --turbo"
+rem 依赖已装好时跳过 install，避免卡在 npx pnpm 导致前端起不来
+set "FRONTEND_CMD=npx next dev -p 5000 --turbo"
+if not exist "%~dp0frontend\node_modules\.bin\next.cmd" set "FRONTEND_CMD=npx pnpm install && !FRONTEND_CMD!"
+start "frontend" /D "%~dp0frontend" cmd /k "!FRONTEND_CMD!"
 
 echo.
 echo Waiting for services to initialize...
