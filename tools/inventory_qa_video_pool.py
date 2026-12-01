@@ -158,12 +158,52 @@ def _read_sqlite_shadow_counts(db_path: Path) -> dict[str, dict[str, int]]:
         conn.close()
 
 
+def _load_wave_blind_ids() -> dict[str, set[str]]:
+    """Load explicit blind/eval holdout video IDs from wave1/wave2/wave3 metadata."""
+    ml_dir = ROOT / "ml"
+    backend_dir = ROOT / "backend"
+    for p in (ml_dir, backend_dir):
+        if str(p) not in sys.path:
+            sys.path.insert(0, str(p))
+
+    out: dict[str, set[str]] = defaultdict(set)
+    try:
+        import run_wave1_physics_force as w1
+
+        for r in w1.load_wave1_records():
+            if r.get("split") in ("blind", "eval") and r.get("bvid"):
+                out[str(r["experiment"])].add(str(r["bvid"]))
+    except Exception:
+        pass
+    try:
+        import run_wave2_wetlab as w2
+
+        for r in w2.load_wave2_records():
+            if r.get("split") in ("blind", "eval") and r.get("bvid"):
+                out[str(r["experiment"])].add(str(r["bvid"]))
+    except Exception:
+        pass
+    try:
+        import run_wave3_all as w3
+
+        for exp_id, recs in w3.load_wave3_records().items():
+            for r in recs:
+                if r.get("split") in ("blind", "eval") and r.get("bvid"):
+                    out[str(exp_id)].add(str(r["bvid"]))
+    except Exception:
+        pass
+    return out
+
+
 def build_inventory(db_path: Path = DEFAULT_DB) -> dict[str, Any]:
     registry = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
+    wave_blind_ids = _load_wave_blind_ids()
     by_exp_videos: dict[str, dict[str, dict[str, str]]] = defaultdict(dict)
 
     for rel_dir, exp_id, bucket in REAL_VIDEO_SOURCES:
         for vid_path, stem, resolved_bucket in _scan_dir_videos(ROOT / rel_dir, bucket):
+            if stem in wave_blind_ids.get(exp_id, set()):
+                resolved_bucket = f"{resolved_bucket}_blind"
             if stem not in by_exp_videos[exp_id]:
                 by_exp_videos[exp_id][stem] = {
                     "path": str(vid_path.relative_to(ROOT)).replace("\\", "/"),
@@ -188,9 +228,12 @@ def build_inventory(db_path: Path = DEFAULT_DB) -> dict[str, Any]:
         registry.items(), key=lambda kv: (tier_order.get(kv[1].get("tier", ""), 9), kv[0])
     ):
         vids = by_exp_videos.get(exp_id, {})
-        holdout_count = sum(
-            1 for v in vids.values() if "holdout" in v["bucket"] or "blind" in v["bucket"]
-        )
+        holdout_items = [
+            {"videoId": stem, "path": info["path"], "bucket": info["bucket"]}
+            for stem, info in sorted(vids.items())
+            if "holdout" in info["bucket"] or "blind" in info["bucket"]
+        ]
+        holdout_count = len(holdout_items)
         gold_rel = entry.get("gold_set_path")
         gold_exists = bool(gold_rel and (ROOT / gold_rel).is_file())
         sc = sqlite_counts.get(exp_id, {"shadowTotal": 0, "shadowAttenuated": 0, "committedQaAudits": 0})
@@ -204,6 +247,7 @@ def build_inventory(db_path: Path = DEFAULT_DB) -> dict[str, Any]:
                 "activeModel": entry.get("active_model"),
                 "playableUniqueRealVideos": len(vids),
                 "holdoutOrBlindVideos": holdout_count,
+                "holdoutVideos": holdout_items,
                 "shadowTotal": sc["shadowTotal"],
                 "shadowAttenuated": sc["shadowAttenuated"],
                 "committedQaAudits": sc["committedQaAudits"],

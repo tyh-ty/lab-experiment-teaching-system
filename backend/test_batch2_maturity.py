@@ -113,6 +113,28 @@ def test_cleanup_storage_protects_active_tasks_and_removes_expired(tmp_path):
     assert active_cache.is_dir()
     assert real["freedBytes"] >= 4096
 
+    # Unaudited completed shadow-scoring video must also be protected until formally QA-audited.
+    shadow_vid = upload_dir / "unaudited_shadow.mp4"
+    shadow_vid.write_bytes(b"s" * 2048)
+    os.utime(shadow_vid, (old_ts, old_ts))
+    proto = build_protocol("microscope")
+    ev = evaluate_experiment(proto, [])
+    store.create("t_shadow_keep", video_path=str(shadow_vid), message="queued", protocol=proto)
+    store.record_shadow_scoring("t_shadow_keep", ev, video_path=str(shadow_vid))
+    store.update("t_shadow_keep", status="completed", progress=100, result={"experimentEvaluation": ev}, message="done")
+
+    kept = cleanup_storage(db_path=db_path, upload_dir=upload_dir, max_age_days=30, dry_run=False)
+    assert shadow_vid.is_file()
+    assert kept["protectedShadowVideos"] == 1
+
+    # Once formally committed to shadow_qa_audits, expired video becomes eligible for cleanup.
+    store.commit_shadow_qa_audits(
+        [{"taskId": "t_shadow_keep", "protocolId": "microscope", "videoPath": str(shadow_vid), "auto": ev, "teacher": ev}]
+    )
+    cleaned = cleanup_storage(db_path=db_path, upload_dir=upload_dir, max_age_days=30, dry_run=False)
+    assert not shadow_vid.is_file()
+    assert cleaned["protectedShadowVideos"] == 0
+
 
 def test_quality_proxies_distinguish_sharp_vs_black_microscope_and_titration_color_shift(tmp_path):
     # 1. Microscope sharp synthetic checkerboard vs black frame
