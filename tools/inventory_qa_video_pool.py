@@ -195,25 +195,66 @@ def _load_wave_blind_ids() -> dict[str, set[str]]:
     return out
 
 
+def _load_calibration_video_stems() -> dict[str, set[str]]:
+    """Return video stems used during quality_proxies.py calibration for transparency."""
+    cal_path = ROOT / "output/quality-proxy-calibration/report.json"
+    out: dict[str, set[str]] = defaultdict(set)
+    if not cal_path.is_file():
+        return out
+    try:
+        data = json.loads(cal_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return out
+    for exp_id in ("microscope", "titration"):
+        for rec in (data.get(exp_id) or {}).get("records", []):
+            vp = rec.get("video")
+            if isinstance(vp, str) and vp:
+                out[exp_id].add(Path(vp).stem)
+    return out
+
+
 def build_inventory(db_path: Path = DEFAULT_DB) -> dict[str, Any]:
     registry = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
     wave_blind_ids = _load_wave_blind_ids()
+    calibration_stems = _load_calibration_video_stems()
     by_exp_videos: dict[str, dict[str, dict[str, str]]] = defaultdict(dict)
+    trained_stems: dict[str, set[str]] = defaultdict(set)
 
     for rel_dir, exp_id, bucket in REAL_VIDEO_SOURCES:
         for vid_path, stem, resolved_bucket in _scan_dir_videos(ROOT / rel_dir, bucket):
             if stem in wave_blind_ids.get(exp_id, set()):
                 resolved_bucket = f"{resolved_bucket}_blind"
-            if stem not in by_exp_videos[exp_id]:
-                by_exp_videos[exp_id][stem] = {
-                    "path": str(vid_path.relative_to(ROOT)).replace("\\", "/"),
-                    "bucket": resolved_bucket,
-                }
-            elif "holdout" in resolved_bucket or "blind" in resolved_bucket:
-                by_exp_videos[exp_id][stem]["bucket"] = resolved_bucket
+            is_holdout = ("holdout" in resolved_bucket) or ("blind" in resolved_bucket)
+            if not is_holdout:
+                # Source-ID level leakage guard: if a video stem appears in any non-holdout/train bucket,
+                # never promote it into holdoutVideos even if an `-ood` sibling folder also exists.
+                trained_stems[exp_id].add(stem)
+                if stem not in by_exp_videos[exp_id]:
+                    by_exp_videos[exp_id][stem] = {
+                        "path": str(vid_path.relative_to(ROOT)).replace("\\", "/"),
+                        "bucket": resolved_bucket,
+                    }
+                else:
+                    by_exp_videos[exp_id][stem]["bucket"] = resolved_bucket
+            else:
+                if stem in trained_stems[exp_id]:
+                    continue
+                if stem not in by_exp_videos[exp_id]:
+                    by_exp_videos[exp_id][stem] = {
+                        "path": str(vid_path.relative_to(ROOT)).replace("\\", "/"),
+                        "bucket": resolved_bucket,
+                    }
+                else:
+                    # Replace with the actual holdout path rather than keeping a non-holdout path.
+                    by_exp_videos[exp_id][stem] = {
+                        "path": str(vid_path.relative_to(ROOT)).replace("\\", "/"),
+                        "bucket": resolved_bucket,
+                    }
 
     for exp_id, vids in _scan_independent_five().items():
         for stem, vid_path in vids.items():
+            if stem in trained_stems[exp_id]:
+                continue
             if stem not in by_exp_videos[exp_id]:
                 by_exp_videos[exp_id][stem] = {
                     "path": str(vid_path.relative_to(ROOT)).replace("\\", "/"),
@@ -228,10 +269,17 @@ def build_inventory(db_path: Path = DEFAULT_DB) -> dict[str, Any]:
         registry.items(), key=lambda kv: (tier_order.get(kv[1].get("tier", ""), 9), kv[0])
     ):
         vids = by_exp_videos.get(exp_id, {})
+        cal_set = calibration_stems.get(exp_id, set())
         holdout_items = [
-            {"videoId": stem, "path": info["path"], "bucket": info["bucket"]}
+            {
+                "videoId": stem,
+                "path": info["path"],
+                "bucket": info["bucket"],
+                "usedInQualityProxyCalibration": stem in cal_set,
+            }
             for stem, info in sorted(vids.items())
-            if "holdout" in info["bucket"] or "blind" in info["bucket"]
+            if ("holdout" in info["bucket"] or "blind" in info["bucket"])
+            and stem not in trained_stems[exp_id]
         ]
         holdout_count = len(holdout_items)
         gold_rel = entry.get("gold_set_path")

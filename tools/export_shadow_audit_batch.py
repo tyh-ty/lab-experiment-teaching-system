@@ -283,6 +283,8 @@ def sample_shadow_batch(
                 ),
                 "minQualityProxyScore": meta["min_quality_proxy_score"],
             }
+        # Deterministically shuffle items by hash(taskId) so auditors cannot infer alert vs routine order.
+        items.sort(key=lambda it: hashlib.sha256(str(it["taskId"]).encode("utf-8")).hexdigest())
     finally:
         conn.close()
 
@@ -595,14 +597,16 @@ def main() -> int:
         unaudited_only=not args.include_audited,
         include_auto_hint=args.include_auto_hint,
     )
-    # Write clean blind form (without internal auditManifest) for auditors, and save risk/reason metadata to sidecar.
+    # Write clean blind form (excluding both auditManifest AND inventory alert/routine counts) for auditors.
     manifest_payload = {
         "generatedAt": batch["generatedAt"],
         "sourceDb": batch["sourceDb"],
         "inventory": batch["inventory"],
         "auditManifest": batch["auditManifest"],
     }
-    blind_form_payload = {k: v for k, v in batch.items() if k != "auditManifest"}
+    blind_form_payload = {
+        k: v for k, v in batch.items() if k not in ("auditManifest", "inventory")
+    }
     _atomic_write_json(out_path, blind_form_payload)
     _atomic_write_json(_manifest_sidecar_path(out_path), manifest_payload)
     print(f"Exported {len(batch['items'])} blind shadow audit items -> {out_path}")

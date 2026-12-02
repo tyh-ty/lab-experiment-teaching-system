@@ -41,10 +41,30 @@ def _probe_duration_s(video_path: Path) -> float | None:
         cap.release()
 
 
+def _has_existing_scores(form_path: Path) -> bool:
+    if not form_path.is_file():
+        return False
+    try:
+        payload = json.loads(form_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    for it in payload.get("items", []):
+        teacher = it.get("teacher") if isinstance(it, dict) else None
+        if not isinstance(teacher, dict):
+            continue
+        if teacher.get("overallScore") is not None:
+            return True
+        for st in teacher.get("steps", []):
+            if isinstance(st, dict) and st.get("score") is not None:
+                return True
+    return False
+
+
 def generate_blind_qa_packs(
     *,
     out_dir: Path = ROOT / "output/qa-blind-batches",
     target_per_experiment: int = 10,
+    force_overwrite: bool = False,
 ) -> dict[str, Any]:
     inv = build_inventory()
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -91,6 +111,11 @@ def generate_blind_qa_packs(
 
         exp_dir = out_dir / exp_id
         exp_dir.mkdir(parents=True, exist_ok=True)
+        form_path = exp_dir / "blind_form.json"
+        if not force_overwrite and _has_existing_scores(form_path):
+            raise ValueError(
+                f"Refusing to overwrite filled blind form {form_path}; use a new --out-dir or pass --force-overwrite"
+            )
         form_payload = {
             "generatedAt": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
             "protocolId": exp_id,
@@ -101,7 +126,7 @@ def generate_blind_qa_packs(
             "additionalVideosNeeded": max(0, target_per_experiment - len(holdouts)),
             "items": items,
         }
-        (exp_dir / "blind_form.json").write_text(
+        form_path.write_text(
             json.dumps(form_payload, ensure_ascii=False, indent=2), encoding="utf-8"
         )
 
@@ -174,8 +199,13 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out-dir", type=Path, default=ROOT / "output/qa-blind-batches")
     ap.add_argument("--target", type=int, default=10)
+    ap.add_argument("--force-overwrite", action="store_true", help="Allow overwriting filled blind_form.json files")
     args = ap.parse_args()
-    res = generate_blind_qa_packs(out_dir=args.out_dir, target_per_experiment=args.target)
+    res = generate_blind_qa_packs(
+        out_dir=args.out_dir,
+        target_per_experiment=args.target,
+        force_overwrite=args.force_overwrite,
+    )
     print((args.out_dir / "SUMMARY.md").read_text(encoding="utf-8"))
     return 0
 

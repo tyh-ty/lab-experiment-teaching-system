@@ -135,6 +135,19 @@ def test_cleanup_storage_protects_active_tasks_and_removes_expired(tmp_path):
     assert not shadow_vid.is_file()
     assert cleaned["protectedShadowVideos"] == 0
 
+    # Fail-closed check: corrupt/unreadable DB MUST abort cleanup without deleting any uploads.
+    corrupt_db = tmp_path / "corrupt.sqlite3"
+    corrupt_db.write_bytes(b"not-a-valid-sqlite-database")
+    survivor = upload_dir / "survivor.mp4"
+    survivor.write_bytes(b"z" * 1024)
+    os.utime(survivor, (old_ts, old_ts))
+    try:
+        cleanup_storage(db_path=corrupt_db, upload_dir=upload_dir, max_age_days=30, dry_run=False)
+        assert False, "Expected RuntimeError when DB cannot be read"
+    except RuntimeError:
+        pass
+    assert survivor.is_file()
+
 
 def test_quality_proxies_distinguish_sharp_vs_black_microscope_and_titration_color_shift(tmp_path):
     # 1. Microscope sharp synthetic checkerboard vs black frame

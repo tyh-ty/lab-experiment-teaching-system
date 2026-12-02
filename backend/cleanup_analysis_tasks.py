@@ -82,6 +82,7 @@ def _load_db_references(
                     for r in conn.execute("SELECT DISTINCT protocol_id FROM shadow_scoring_logs").fetchall()
                 ]
                 for pid in protocols:
+                    # Recency-first (avoid permanent pinning by old alerts) and deduplicate by resolved path BEFORE capping.
                     srows = conn.execute(
                         f"""
                         SELECT s.video_path
@@ -89,18 +90,25 @@ def _load_db_references(
                         JOIN analysis_tasks t ON t.task_id = s.task_id
                         WHERE s.protocol_id = ? AND t.status = 'completed' AND {unaudited_cond}
                           AND s.video_path IS NOT NULL
-                        ORDER BY s.quality_attenuated DESC, s.created_at DESC
-                        LIMIT ?
+                        ORDER BY s.created_at DESC
                         """,
-                        (pid, int(max_shadow_videos_per_protocol)),
+                        (pid,),
                     ).fetchall()
+                    kept_for_proto: set[Path] = set()
                     for sr in srows:
                         try:
-                            protected_shadow_videos.add(Path(sr["video_path"]).resolve())
+                            resolved_vp = Path(sr["video_path"]).resolve()
                         except OSError:
-                            pass
-    except sqlite3.Error:
-        return active_ids, active_videos, referenced_results, protected_shadow_videos
+                            continue
+                        if resolved_vp in kept_for_proto:
+                            continue
+                        kept_for_proto.add(resolved_vp)
+                        protected_shadow_videos.add(resolved_vp)
+                        if len(kept_for_proto) >= int(max_shadow_videos_per_protocol):
+                            break
+    except sqlite3.Error as exc:
+        # Fail closed: never proceed to delete files with an empty/incomplete protection set.
+        raise RuntimeError(f"Failed to read task database {db_path}; aborting cleanup safely: {exc}") from exc
     finally:
         conn.close()
 
@@ -168,18 +176,20 @@ def cleanup_storage(
                 if not dry_run:
                     shutil.rmtree(child, ignore_errors=True)
 
-    # 3. Clean expired uploads and enforce upload quota (oldest first), never touching active task videos
+    # 3. Clean expired uploads and enforce upload quota (oldest first), never touching protected videos
+    protected_bytes = 0
     if upload_dir.is_dir():
         candidates: list[tuple[float, int, Path]] = []
         for p in sorted(upload_dir.iterdir()):
             if not p.is_file() or p.suffix.lower() not in VIDEO_SUFFIXES:
                 continue
-            resolved = p.resolve()
-            if resolved in protected_videos:
-                continue
             try:
                 st = p.stat()
             except OSError:
+                continue
+            resolved = p.resolve()
+            if resolved in protected_videos:
+                protected_bytes += st.st_size
                 continue
             if st.st_mtime < cutoff_ts:
                 freed_bytes += st.st_size
@@ -189,8 +199,8 @@ def cleanup_storage(
             else:
                 candidates.append((st.st_mtime, st.st_size, p))
 
-        # Enforce total upload size cap on remaining non-active videos (oldest first)
-        total_remaining = sum(sz for _, sz, _ in candidates)
+        # Enforce total upload size cap including protected video bytes, deleting only non-protected oldest first.
+        total_remaining = protected_bytes + sum(sz for _, sz, _ in candidates)
         if max_upload_bytes > 0 and total_remaining > max_upload_bytes:
             candidates.sort(key=lambda item: item[0])
             for _, sz, p in candidates:
@@ -208,6 +218,7 @@ def cleanup_storage(
         "maxUploadGb": max_upload_gb,
         "protectedActiveTasks": len(active_ids),
         "protectedShadowVideos": len(protected_shadow_videos),
+        "protectedUploadBytes": protected_bytes,
         "removedOrphanResults": removed_orphan_results,
         "removedInferenceDirs": removed_inference_dirs,
         "removedUploads": removed_uploads,
