@@ -151,7 +151,13 @@ def main() -> int:
             elapsed_s: float | None = None
             resumed = False
 
-            if not args.force_rerun and existing and existing.get("status") == "completed" and existing_shadow is not None:
+            if (
+                not args.force_rerun
+                and existing
+                and existing.get("status") == "completed"
+                and existing_shadow is not None
+                and str(existing.get("videoPath") or existing_shadow.get("videoPath") or "") == video_path
+            ):
                 resumed = True
                 task = existing
             else:
@@ -215,8 +221,14 @@ def main() -> int:
 
     by_exp_summary: dict[str, Any] = {}
     for exp_id, recs in by_exp_records.items():
-        completed = [r for r in recs if r["status"] == "completed" and not r.get("modelError")]
-        errors = [r for r in recs if r["status"] != "completed" or r.get("modelError")]
+        completed = [
+            r for r in recs
+            if r["status"] == "completed" and not r.get("modelError") and r.get("shadowRecorded")
+        ]
+        errors = [
+            r for r in recs
+            if r["status"] != "completed" or r.get("modelError") or not r.get("shadowRecorded")
+        ]
         scores = [float(r["overallScore"]) for r in completed if isinstance(r["overallScore"], (int, float))]
         lats = [float(r["elapsedSeconds"]) for r in completed if isinstance(r["elapsedSeconds"], (int, float))]
         by_exp_summary[exp_id] = {
@@ -252,21 +264,45 @@ def main() -> int:
     md = render_report(summary)
     (args.out_dir / "REPORT.md").write_text(md, encoding="utf-8")
 
-    # Export strictly blind shadow audit batch + sidecar manifest from the populated QA SQLite DB.
-    batch = esab.sample_shadow_batch(db_path, per_experiment=args.limit_per_exp)
-    blind_out = args.out_dir / "blind_audit_batch.json"
-    esab._atomic_write_json(blind_out, {k: v for k, v in batch.items() if k != "auditManifest"})
+    # Export strictly blind shadow audit batch scoped ONLY to this run's task IDs,
+    # physically separated from score reports & internal manifest sidecar.
+    run_task_ids = {r["taskId"] for r in records}
+    batch = esab.sample_shadow_batch(db_path, per_experiment=max(args.limit_per_exp, 50), unaudited_only=False)
+    scoped_items = [it for it in batch["items"] if it["taskId"] in run_task_ids]
+    scoped_manifest = {
+        tid: meta for tid, meta in batch["auditManifest"].items() if tid in run_task_ids
+    }
+    auditor_dir = args.out_dir / "blind_for_auditors"
+    auditor_dir.mkdir(parents=True, exist_ok=True)
+    blind_out = auditor_dir / "blind_audit_batch.json"
     esab._atomic_write_json(
-        esab._manifest_sidecar_path(blind_out),
+        blind_out,
+        {
+            "generatedAt": batch["generatedAt"],
+            "perExperimentQuota": args.limit_per_exp,
+            "blindForm": True,
+            "items": scoped_items,
+        },
+    )
+    manifest_out = args.out_dir / "blind_audit_batch.manifest.json"
+    esab._atomic_write_json(
+        manifest_out,
         {
             "generatedAt": batch["generatedAt"],
             "sourceDb": batch["sourceDb"],
-            "inventory": batch["inventory"],
-            "auditManifest": batch["auditManifest"],
+            "experiments": experiments,
+            "expectedTaskCount": len(run_task_ids),
+            "exportedTaskCount": len(scoped_items),
+            "auditManifest": scoped_manifest,
         },
     )
-    print(f"\n[Done] Wrote {args.out_dir / 'REPORT.md'} and blind audit batch ({len(batch['items'])} items) -> {blind_out}", flush=True)
-    return 0 if err_v == 0 else 1
+    missing_from_export = len(run_task_ids) - len(scoped_items)
+    print(
+        f"\n[Done] Wrote {args.out_dir / 'REPORT.md'} and isolated blind batch "
+        f"({len(scoped_items)}/{len(run_task_ids)} items) -> {blind_out}",
+        flush=True,
+    )
+    return 0 if (err_v == 0 and missing_from_export == 0) else 1
 
 
 if __name__ == "__main__":
